@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>5.7 Menu items for archived articles and redirects</title>
+	<meta name="description" content="Old ride reports move to a Ride Archive page, and the Main Menu gets a Members link that asks visitors to log in first.">
+	<meta name="tutorial-tour" content="menu-items-for-archived-articles-and-redirects.json">
+	<meta name="tutorial-tour-steps" content="32">
+</head>
+<body>
+<main>
+<h1>5.7 Menu items for archived articles and redirects</h1>
+
+<p>After a few seasons the Ride Reports page gets long. Last year's reports should move out of the way, but members
+like to read them back. And the club wants a Members link in the main menu that everyone can see, but that only opens
+for members. In this tutorial you make a page for the old reports and a Members link that asks visitors to log in
+first.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:5.2">5.2 Build the main menu and choose the home page</a> and <a href="sb:5.3">5.3 Submenus</a></li>
+	<li><a href="cm:5.3">CM 5.3 Archive Articles</a></li>
+	<li><a href="cm:7.4">CM 7.4 View Access Restrictions</a>: what the access level Registered means.</li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the Main Menu of <a href="sb:5.3">5.3</a>, with Rides and its submenu, and these extra articles:</p>
+<ul>
+	<li>In Ride Reports: <em>Report: Autumn Ride 2025</em> and <em>Report: Winter Ride 2025</em>. On the tab
+		<strong>Publishing</strong>, set their <strong>Created Date</strong> to a date in October and December 2025.</li>
+	<li>In Members: <em>Ride Calendar 2027</em>, with <strong>Access</strong> set to <em>Registered</em>.</li>
+</ul>
+
+<h2>Steps</h2>
+<h3>Archive last year's reports</h3>
+<ol>
+	<li>Click <strong>Content &gt; Articles</strong>.</li>
+	<li>Tick the checkboxes in front of <em>Report: Autumn Ride 2025</em> and <em>Report: Winter Ride 2025</em>.</li>
+	<li>Click <strong>Actions</strong>, then <strong>Archive</strong>. <strong>Result:</strong> The two reports have the
+		status Archived. They no longer show on the Ride Reports page.</li>
+</ol>
+
+<h3>Make a page for the archive</h3>
+<ol>
+	<li>Click <strong>Menus &gt; Main Menu</strong>, then <strong>New</strong>.</li>
+	<li>Fill in:
+		<ul>
+			<li><strong>Title</strong>: <em>Ride Archive</em></li>
+			<li><strong>Menu Item Type</strong>: <strong>Articles &gt; Archived Articles</strong></li>
+			<li><strong>Category</strong>: remove <em>- All Categories -</em> and choose <em>Ride Reports</em>, so that only
+				archived ride reports show here</li>
+			<li><strong>Parent Item</strong>: <em>Rides</em></li>
+		</ul>
+	</li>
+	<li>Click <strong>Save &amp; Close</strong>. <strong>Result:</strong> <em>Ride Archive</em> is under Rides, after
+		Planned Rides and Ride Reports.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the menu item Ride Archive with Menu Item Type Archived Articles and Category Ride Reports.</figcaption>
+</figure>
+
+<h3>Make the members page</h3>
+<p>A menu item with the access level Registered is hidden for visitors who are not logged in. So the members page goes
+into a menu of its own, and the Main Menu gets a public link to it.</p>
+<ol>
+	<li>Click <strong>Menus &gt; Manage</strong>, then <strong>New</strong>.</li>
+	<li>Type the <strong>Title</strong> <em>Members Menu</em> and the <strong>Unique Name</strong> <em>membersmenu</em>,
+		and click <strong>Save &amp; Close</strong>.</li>
+	<li>Click <strong>Menus &gt; Members Menu</strong>, then <strong>New</strong>.</li>
+	<li>Fill in:
+		<ul>
+			<li><strong>Title</strong>: <em>Members</em></li>
+			<li><strong>Menu Item Type</strong>: <strong>Articles &gt; Category Blog</strong></li>
+			<li><strong>Choose a Category</strong>: <em>Members</em></li>
+			<li><strong>Access</strong> (on the right): <em>Registered</em></li>
+		</ul>
+	</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<p>The Members Menu has no module yet. Later in the series it gets one that only logged-in members see.</p>
+
+<h3>Link to the members page from the Main Menu</h3>
+<ol>
+	<li>Click <strong>Menus &gt; Main Menu</strong>, then <strong>New</strong>.</li>
+	<li>Fill in:
+		<ul>
+			<li><strong>Title</strong>: <em>Members</em></li>
+			<li><strong>Menu Item Type</strong>: <strong>System Links &gt; Menu Item Alias</strong></li>
+			<li><strong>Menu Item</strong>: click <strong>Select</strong>, then <em>Members</em> of the Members Menu</li>
+		</ul>
+		The <strong>Access</strong> of this alias stays <em>Public</em>, so everyone sees the link.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the menu item Members in the Main Menu, of the type Menu Item Alias, pointing to Members in the Members Menu.</figcaption>
+</figure>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open the site in a browser window where you are not logged in (for example a private window).</li>
+	<li>Click <strong>Rides</strong>, then <strong>Ride Archive</strong>. <strong>Result:</strong> The two reports of 2025,
+		with fields to filter them by month and year.
+		<figure class="screenshot-todo">
+			<figcaption>Screenshot: the Ride Archive page with the month and year filter.</figcaption>
+		</figure>
+	</li>
+	<li>Click <strong>Members</strong>. <strong>Result:</strong> Joomla shows the message <em>Please login first</em> and a
+		login form.</li>
+	<li>Log in with the username and password of your Super User. <strong>Result:</strong> Joomla goes straight on to the
+		members page, with the Ride Calendar 2027.</li>
+</ol>
+<p>Archived articles disappear from the normal pages, but an Archived Articles menu item keeps them available. And a
+public alias of a Registered menu item gives everyone a link to a members-only page: visitors are asked to log in, and
+then go on to the page they wanted.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Archived articles</strong>: articles with the status Archived; they no longer show in blogs and lists, but
+		are still on the site.</li>
+	<li><strong>Archived Articles menu item</strong>: a page that lists archived articles, by month and year.</li>
+	<li><strong>Menu item alias</strong>: a menu item that leads to another menu item, possibly in another menu.</li>
+	<li><strong>Login redirect for guests</strong>: a visitor who opens a page they have no access to is sent to the login
+		form, and after logging in goes on to that page.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/menus/menus-menu-item-type-archived-articles">User Guide: Archived Articles</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/menus/menus-auto-redirect-guests-to-login">User Guide: Auto Redirect Guests to Login</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/modules/modules-articles-archived-module">User Guide: Articles - Archived module</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots: the menu items Ride Archive and Members (alias), the Ride Archive page.</li>
+		<li>The Members Menu gets its module (only for logged-in users) in the chapter on users; check that that tutorial
+			does it, and that it does not make a second Members Menu.</li>
+		<li>The setup asks for a Created Date in 2025 so the archive shows a past month; check that this is clear enough,
+			or drop it.</li>
+		<li>Logging in on the site in the Playground needs the Playground's password; the tour stops at the login form.</li>
+		<li>The tour has not been run in a Playground yet.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

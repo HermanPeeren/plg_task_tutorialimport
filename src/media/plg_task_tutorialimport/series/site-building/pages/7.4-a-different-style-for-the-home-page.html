@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>7.4 A different style for the home page</title>
+	<meta name="description" content="The home page of the club site uses the full width of the screen and other headings; all other pages keep their look.">
+	<meta name="tutorial-tour" content="a-different-style-for-the-home-page.json">
+	<meta name="tutorial-tour-steps" content="15">
+</head>
+<body>
+<main>
+<h1>7.4 A different style for the home page</h1>
+
+<p>The home page of the club is its shop window: it may look a bit different from the other pages. In this tutorial you
+let the home page use the full width of the screen and give it other headings, while all other pages keep the look you
+gave them in 7.1.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:7.1">7.1 Cassiopeia: logo, colours and fonts</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the club site of <a href="sb:7.1">7.1</a>: the style <em>Cassiopeia - Default</em> with the club logo and
+System Fonts, and the menu item <em>Home</em> in the Main Menu.</p>
+
+<h2>Steps</h2>
+<h3>Make a second style</h3>
+<ol>
+	<li>Click <strong>System</strong>, then <strong>Site Template Styles</strong> in the box <strong>Templates</strong>.</li>
+	<li>Click <strong>Cassiopeia - Default</strong>. You start from its settings, so the new style also has the logo,
+		fonts and colours.</li>
+	<li>At <strong>Style Name</strong>, replace the name with <em>Cassiopeia - Home</em>.</li>
+	<li>Click the tab <strong>Advanced</strong> and change:
+		<ul>
+			<li><strong>Heading Font Stack</strong>: <em>Slab Serif</em></li>
+			<li><strong>Layout</strong>: <strong>Fluid</strong>: the page uses the full width of the screen</li>
+		</ul>
+	</li>
+	<li>Click the arrow next to <strong>Save &amp; Close</strong>, then <strong>Save as Copy</strong>.
+		<strong>Result:</strong> The message <em>Style saved.</em> You are now editing the new style <em>Cassiopeia -
+		Home</em>; <em>Cassiopeia - Default</em> stays as it was.</li>
+</ol>
+<p>Take care: with <strong>Save &amp; Close</strong> instead of <strong>Save as Copy</strong> you would have changed
+the default style, and with it all pages.</p>
+
+<h3>Use the style on the home page</h3>
+<ol>
+	<li>Click the tab <strong>Menu Assignment</strong>. <strong>Result:</strong> All menu items of the site, per menu,
+		with a checkbox.</li>
+	<li>Tick <em>Home</em> in the Main Menu.</li>
+	<li>Click <strong>Save &amp; Close</strong>. <strong>Result:</strong> The list has two styles of Cassiopeia.
+		<em>Cassiopeia - Default</em> has the star: it is used on all pages. In the column <strong>Pages</strong>,
+		<em>Cassiopeia - Home</em> says <em>Assigned on 1 page</em>.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the list of site template styles with Cassiopeia - Default (default) and Cassiopeia - Home (assigned on 1 page).</figcaption>
+</figure>
+<p>You can also do this from the other side: on the tab <strong>Details</strong> of a menu item, the field
+<strong>Template Style</strong> chooses the style for that page.</p>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open the home page of the site. <strong>Result:</strong> The page uses the full width of the screen, and the
+		headings have another font.</li>
+	<li>Click <strong>About Us</strong>. <strong>Result:</strong> The page has the width and the headings of the default
+		style again.
+		<figure class="screenshot-todo">
+			<figcaption>Screenshot: the home page in the style Cassiopeia - Home next to the About Us page in Cassiopeia - Default.</figcaption>
+		</figure>
+	</li>
+</ol>
+<p>You made a second template style as a copy of the first, changed two settings, and assigned it to the home page
+only. A template can have as many styles as you need; one is the default, the others are used on the pages they are
+assigned to.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Template styles</strong>: one template with different sets of settings. Each style has its own name and
+		settings; one style per template list is the default.</li>
+	<li><strong>Assigning a style to menu items</strong>: the tab <strong>Menu Assignment</strong> of a style, or the
+		field <strong>Template Style</strong> of a menu item, decides which pages use a style other than the
+		default.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/templates/template-tips-home-page-in-different-style">User Guide: Home Page in a Different Style</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/templates/template-tips-switching-templates">User Guide: Switching Templates</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots: the list of styles, the home page next to another page.</li>
+		<li>In <a href="sb:7.5">7.5</a> the site switches to a child template; the style Cassiopeia - Home then still uses
+			Cassiopeia. Decide whether 7.5 should also make a Home style for the child.</li>
+		<li>The guided tour is not yet tested in the Joomla Playground.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

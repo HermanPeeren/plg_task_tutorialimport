@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>4.2 Friendly URLs</title>
+	<meta name="description" content="The pages of the club site get short, readable addresses such as /about-us.">
+	<meta name="tutorial-tour" content="friendly-urls.json">
+	<meta name="tutorial-tour-steps" content="10">
+</head>
+<body>
+<main>
+<h1>4.2 Friendly URLs</h1>
+
+<p>A member who tells a friend about the club site should be able to say the address of a page out loud:
+<em>greenwaycycling.example/about-us</em>, not a string of question marks and numbers. In this tutorial you look at the
+addresses Joomla makes for your pages, and you make them as short as they can be.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:4.1">4.1 Name your site and put it offline while you build</a></li>
+	<li><a href="cm:2.1">CM 2.1 Article &amp; Menu-Item</a>: how to make an article and a menu item for it.</li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need one page to look at. Make an article <em>About Us</em> with the text <em>The Greenway Cycling Club is a
+small local club. Every weekend we ride together.</em> and a menu item <em>About Us</em> of the type
+<strong>Articles &gt; Single Article</strong> for it in the <strong>Main Menu</strong>, as in
+<a href="cm:2.1">CM 2.1</a>. If the site is offline (<a href="sb:4.1">4.1</a>), log in on the offline page so that you
+can see the site.</p>
+
+<h2>Steps</h2>
+<h3>Look at an address</h3>
+<ol>
+	<li>In the header of the Administrator, click the name of your site to open the site in a new tab.</li>
+	<li>Click <strong>About Us</strong> in the Main Menu. <strong>Result:</strong> The address ends in
+		<em>/index.php/about-us</em>. The last part is the <strong>Alias</strong> of the menu item.</li>
+</ol>
+
+<h3>Compare with the address without SEF</h3>
+<ol>
+	<li>In the Administrator, click <strong>System</strong>, then <strong>Global Configuration</strong> in the panel
+		<strong>Setup</strong>. <strong>Result:</strong> The Global Configuration opens on the tab <strong>Site</strong>.</li>
+	<li>Under <strong>SEO</strong>, <strong>Search Engine Friendly URLs</strong> is <em>Yes</em>: new Joomla sites have it
+		switched on. Set it to <strong>No</strong> and click <strong>Save</strong>.</li>
+	<li>In the tab with your site, reload the home page and click <strong>About Us</strong> again.
+		<strong>Result:</strong> The address now ends in something like
+		<em>index.php?option=com_content&amp;view=article&amp;id=1&amp;catid=2&amp;Itemid=102</em>. It is the same
+		page, but nobody can read or remember this address.</li>
+	<li>Back in the Global Configuration, set <strong>Search Engine Friendly URLs</strong> to <strong>Yes</strong> again
+		and click <strong>Save</strong>.</li>
+</ol>
+<figure class="image"><img src="images/4.2/seo-settings.png" alt="The SEO part of the Global Configuration" width="1280" height="720" loading="lazy">
+<figcaption>The SEO settings in the Global Configuration.</figcaption></figure>
+
+<h3>Remove index.php from the addresses</h3>
+<p>The web server must send every address it does not know to Joomla's <em>index.php</em>. On Apache (the web server of
+WAMP, XAMPP, MAMP and most hosts) a file named <em>.htaccess</em> does this. Joomla comes with one, under another name.</p>
+<ol>
+	<li>In the folder of your site (for example <em>C:\wamp\www\greenway</em>), find the file <em>htaccess.txt</em>.</li>
+	<li>Rename it to <em>.htaccess</em>, with a dot in front and no <em>.txt</em> at the end. On Windows, switch on
+		<strong>File name extensions</strong> in the <strong>View</strong> menu of the File Explorer first, so you can
+		see the whole name.</li>
+	<li>Make sure the Apache module <em>rewrite_module</em> (mod_rewrite) is switched on. In WAMP, click the WAMP icon, then
+		<strong>Apache &gt; Apache modules</strong>, and check that <em>rewrite_module</em> is ticked.</li>
+	<li>In the Global Configuration, set <strong>Use URL Rewriting</strong> to <strong>Yes</strong>.
+		<strong>Result:</strong> A note shows which file to rename for your web server.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<p>On a server with nginx there is no <em>.htaccess</em>: the rewriting goes into the configuration of nginx (see
+<a href="https://guide.joomla.org/user-manual/seo/seo-sef-urls-on-nginx">SEF URLs on nginx</a>). On IIS, rename
+<em>web.config.txt</em> to <em>web.config</em>.</p>
+
+<h3>View the result</h3>
+<ol>
+	<li>Reload the home page of your site and click <strong>About Us</strong>. <strong>Result:</strong> The address ends
+		in <em>/about-us</em>.
+		<figure class="screenshot-todo">
+			<figcaption>Screenshot: the About Us page with the address ending in /about-us in the address bar.</figcaption>
+		</figure>
+	</li>
+	<li>If you get an error page instead (<em>Not Found</em> or <em>Internal Server Error</em>), the web server does not
+		use the <em>.htaccess</em> file. Set <strong>Use URL Rewriting</strong> back to <strong>No</strong>, check the name
+		of the file and the rewrite module, and try again.</li>
+</ol>
+<p>Your pages now have short addresses made of the aliases of their menu items. Choose clear, short aliases when you make
+menu items, and your addresses stay readable.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser. The Playground has no
+		Apache web server, so the tour shows Search Engine Friendly URLs, but not the renaming of <em>htaccess.txt</em>.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Search Engine Friendly URLs (SEF)</strong>: Joomla builds the address of a page from the aliases of the
+		menu item and the content, instead of from technical parameters.</li>
+	<li><strong>URL rewriting</strong>: the web server sends addresses without <em>index.php</em> to Joomla, so that part
+		can be left out.</li>
+	<li><strong>.htaccess</strong>: a settings file for the Apache web server in the folder of the site; Joomla ships it
+		as <em>htaccess.txt</em>.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/seo/seo-search-engine-friendly-urls">User Guide: Search Engine Friendly URLs</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/seo/seo-sef-urls-on-apache">User Guide: SEF URLs on Apache</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/seo/seo-sef-urls-on-nginx">User Guide: SEF URLs on nginx</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/configuration/configuration-the-htaccess-file">User Guide: The .htaccess file</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>This tutorial replaces Content Management 8.1 SEF URLs (draft by Tom van der Laan). The CM version should then
+			be replaced by a link to this SB tutorial.</li>
+		<li>Screenshot of the About Us page with the short address.</li>
+		<li>The instructions for the mod_rewrite module are for WAMP; add the equivalent for XAMPP and MAMP, or link to
+			chapter 2 where the local server is installed.</li>
+		<li>Check the exact non-SEF address (id, catid and Itemid differ per site).</li>
+		<li>Whether URL rewriting works in the Joomla Playground is not checked; the tour tells the reader to leave it off.</li>
+		<li>The tour has not been run in a Playground yet.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

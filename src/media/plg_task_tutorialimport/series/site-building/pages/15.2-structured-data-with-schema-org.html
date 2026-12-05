@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>15.2 Structured data with schema.org</title>
+	<meta name="description" content="Tell search engines that the club site belongs to the Greenway Cycling Club and that a planned ride is an event with a date and a place.">
+	<meta name="tutorial-tour" content="structured-data-with-schema-org.json">
+	<meta name="tutorial-tour-steps" content="16">
+</head>
+<body>
+<main>
+<h1>15.2 Structured data with schema.org</h1>
+
+<p>A person reading the page of a planned ride sees at once that it is about a ride on a certain day, starting at
+the town hall. A search engine has to guess. In this tutorial you tell it, in a format that all large search engines
+understand: who runs the club site, and that the page <em>Spring Ride to the Coast</em> is about an event with a date
+and a place.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:15">15 Search engines</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the article <em>Spring Ride to the Coast</em> in the category <em>Planned Rides</em> (under
+<em>Rides</em>), with a short text about the ride: the date, the distance and the start at the town hall.</p>
+
+<h2>Steps</h2>
+<h3>Who runs the site</h3>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Manage</strong> click <strong>Plugins</strong>.</li>
+	<li>Type <em>Schema.org</em> in the search field and press Enter. <strong>Result:</strong> The plugin
+	<strong>System - Schema.org</strong> and a plugin for every type of content it knows, such as <strong>Schema.org -
+	Event</strong> and <strong>Schema.org - Organization</strong>. They are all enabled.</li>
+	<li>Click <strong>System - Schema.org</strong>. <strong>Result:</strong> Its settings open.</li>
+	<li>Fill in:
+	<ul>
+		<li><strong>Base Type:</strong> <em>Organization</em> (the site belongs to a club, not to one person)</li>
+		<li><strong>Name:</strong> <em>Greenway Cycling Club</em></li>
+		<li><strong>Image:</strong> the logo of the club, if you have one (see <a href="sb:7.1">7.1</a>)</li>
+		<li><strong>Social Media Accounts:</strong> the addresses of the club's pages on social media, if any</li>
+	</ul>
+	</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<figure class="image"><img src="images/15.2/schemaorg-plugin.png" alt="The settings of the plugin System - Schema.org" width="1280" height="720" loading="lazy">
+<figcaption>The settings of the plugin System - Schema.org, with Base Type.</figcaption></figure>
+
+<h3>The ride is an event</h3>
+<ol>
+	<li>Click <strong>Content &gt; Articles</strong> and click <strong>Spring Ride to the Coast</strong>.</li>
+	<li>Click the tab <strong>Schema</strong>.</li>
+	<li>Set <strong>Schema Type</strong> to <em>Event</em>. <strong>Result:</strong> The fields of an event
+	appear.</li>
+	<li>Fill in:
+	<ul>
+		<li><strong>Name:</strong> <em>Spring Ride to the Coast</em></li>
+		<li><strong>Description:</strong> <em>A club ride of 80 km to the coast and back.</em></li>
+		<li><strong>Start Date:</strong> the date of the ride</li>
+		<li>Under <strong>Location</strong>: <strong>Name:</strong> <em>Town hall</em>; under
+		<strong>Address</strong>: <strong>Street Address</strong>, <strong>Locality</strong> and <strong>Postal
+		Code</strong> of the town hall</li>
+		<li>Under <strong>Organizer</strong>: <strong>Type:</strong> <em>Organization</em>; <strong>Name:</strong>
+		<em>Greenway Cycling Club</em></li>
+	</ul>
+	</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<figure class="screenshot-todo"><figcaption>Screenshot: the tab Schema of the article with the type Event filled
+in.</figcaption></figure>
+
+<h3>View the result</h3>
+<ol>
+	<li>View the site, open the article <em>Spring Ride to the Coast</em> and show the page source.
+	<strong>Result:</strong> In the <em>head</em> is a <em>&lt;script type="application/ld+json"&gt;</em>
+	with the club as an <em>Organization</em>, the site as a <em>WebSite</em>, the page as a <em>WebPage</em> and the
+	ride as an <em>Event</em> with its date and place.</li>
+	<li>When the site is online (chapter <a href="sb:17">17</a>), you can paste the address of the page in a test tool
+	of a search engine for structured data, which shows what it understood of the page.</li>
+</ol>
+<p>Every page of the site now says that it belongs to the Greenway Cycling Club, and the page of the ride says that
+it is an event with a date and a place. Search engines can use that to show the ride with its date in their
+results. Do the same for the other planned rides; for an article in the category <em>News</em> the type
+<em>BlogPosting</em> or <em>Article</em> fits.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Structured data</strong>: a description of a page in a fixed format (JSON-LD, with the vocabulary of
+	schema.org) that search engines read.</li>
+	<li><strong>Schema.org plugins</strong>: the plugin System - Schema.org adds the data about the site and the tab
+	Schema to articles and other items; a plugin per type (Article, BlogPosting, Book, Event, JobPosting,
+	Organization, Person, Recipe, Custom) adds the fields of that type.</li>
+	<li><strong>Base type: Organization or Person</strong>: who the whole site belongs to.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/schema-org">User Guide: Schema.org</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/schema-org/an-introduction-to-schema-org">User Guide: An Introduction to Schema.org</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/schema-org/schema-org-system-plugin">User Guide: Schema.org System Plugin</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/schema-org/article-event-type">User Guide: Event Type</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/schema-org/article-organization-type">User Guide: Organization Type</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/schema-org/article-blogposting-type">User Guide: BlogPosting Type</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/schema-org/accessing-schema-org-custom-fields">User Guide: Accessing Schema.org Custom Fields</a></li>
+	<li>Other types: <a href="https://guide.joomla.org/user-manual/schema-org/article-book-type">Book</a>,
+	<a href="https://guide.joomla.org/user-manual/schema-org/article-jobposting-type">JobPosting</a>,
+	<a href="https://guide.joomla.org/user-manual/schema-org/article-recipe-type">Recipe</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshot of the tab Schema with an event.</li>
+		<li>Test the Guided Tour in the Playground, in particular the step with the event fields.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

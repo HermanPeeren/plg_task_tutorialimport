@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>Windows</title>
+	<meta name="description" content="WampServer runs on your Windows computer with PHP 8.3 or later, MySQL or MariaDB, and phpMyAdmin.">
+</head>
+<body>
+<main>
+<h1>Windows</h1>
+
+<p>On Windows you install WampServer: one free program with the Apache web server, PHP, MySQL, MariaDB and phpMyAdmin.
+An icon in the notification area of the taskbar shows whether it runs.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:2">2 A web server on your own computer</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>A 64-bit Windows 10 or 11 computer and an account with administrator rights.</p>
+
+<h2>Steps</h2>
+<h3>Install the Visual C++ packages</h3>
+<p>WampServer needs the Microsoft Visual C++ Redistributable packages. Without them it does not start.</p>
+<ol>
+	<li>Go to <a href="https://wampserver.aviatechno.net">wampserver.aviatechno.net</a>, the download site of WampServer. Under <strong>Visual C++ Redistributable Packages</strong>, download the package with all VC Redist packages.</li>
+	<li>Unpack it and run the installer it contains. <strong>Result:</strong> The Visual C++ packages are installed or updated.</li>
+</ol>
+
+<h3>Install WampServer</h3>
+<ol>
+	<li>On the same site, download the latest <strong>WampServer 64 bit</strong> (version 3.3 or later).</li>
+	<li>Run the downloaded file. Choose the language of the installer and accept the licence.</li>
+	<li>Keep the folder <em>C:\wamp64</em>. <strong>Result:</strong> The installer copies the files.</li>
+	<li>When asked, keep the default browser and text editor, or choose the ones you use. Finish the installation.</li>
+</ol>
+
+<h3>Start WampServer</h3>
+<ol>
+	<li>Open the Start menu and click <strong>Wampserver64</strong>. <strong>Result:</strong> A <em>W</em> icon appears in the notification area of the taskbar (click the small arrow there if you do not see it). It turns red, then orange, then green.</li>
+	<li>Wait until the icon is green: Apache and the database servers run.</li>
+</ol>
+
+<h3>Choose PHP 8.3 or later</h3>
+<ol>
+	<li>Left-click the WampServer icon. Point to <strong>PHP</strong>, then <strong>Version</strong>. <strong>Result:</strong> The PHP versions that came with WampServer are listed; the active one has a tick.</li>
+	<li>Click version 8.3 or later, if it is not ticked already. <strong>Result:</strong> The icon turns orange while Apache restarts, then green again.</li>
+</ol>
+<figure class="screenshot-todo"><figcaption>Screenshot: the WampServer menu with PHP &gt; Version open and PHP 8.3 ticked</figcaption></figure>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open your browser and go to <em>http://localhost</em>. <strong>Result:</strong> The WampServer home page opens. Under <strong>Server Configuration</strong> it shows the versions of Apache, PHP, MySQL and MariaDB.</li>
+	<li>Check that the PHP version is 8.3 or later.</li>
+	<li>Go to <em>http://localhost/phpmyadmin/</em>. <strong>Result:</strong> The login page of phpMyAdmin opens. You use it in <a href="sb:2.2">2.2 Create a database for your site</a>.</li>
+</ol>
+<figure class="screenshot-todo"><figcaption>Screenshot: the WampServer home page at http://localhost, with the versions under Server Configuration</figcaption></figure>
+<p>WampServer runs on your computer. Your sites go into the folder <code>C:\wamp64\www</code>: the club site will be in
+<code>C:\wamp64\www\greenway</code>, at <code>http://localhost/greenway</code>.</p>
+<p>WampServer does not start by itself when you start Windows. Before you work on the site, start
+<strong>Wampserver64</strong> from the Start menu and wait for the green icon.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>No tour: this happens outside Joomla.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>WampServer</strong>: a package for Windows with Apache, PHP, MySQL, MariaDB and phpMyAdmin (WAMP: Windows, Apache, MySQL, PHP).</li>
+	<li><strong>PHP version</strong>: WampServer has several PHP versions; you choose which one Apache uses.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/local-setup/hosting-local-hosting-on-windows">User Guide: Local Hosting on Windows</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/local-setup/laragon-setup-windows">User Guide: Laragon Setup (Windows)</a>, another tool for Windows</li>
+	<li><a href="https://guide.joomla.org/user-manual/test-installations/test-installations-permissions-windows">User Guide: Permissions on Windows</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>OPEN CHOICE (series plan: "BearsAMP or WampServer or Laragon; tbd"). This draft uses WampServer: free, no licence key, and its <code>www</code> folder gives the address <code>http://localhost/greenway</code> used in the series. Laragon has a User Guide page but its recent versions ask for a licence; BearsAMP is not checked yet.</li>
+		<li>Check against a fresh installation of the current WampServer: the download site and the name of the VC Redist package, the installer questions, the menu labels (<strong>PHP</strong> &gt; <strong>Version</strong>) and the home page heading <strong>Server Configuration</strong>.</li>
+		<li>Check which PHP extensions Joomla's installer reports as missing on a fresh WampServer (intl, gd, zip) and add a step for <strong>PHP</strong> &gt; <strong>PHP extensions</strong> if needed.</li>
+		<li>Check whether MySQL or MariaDB listens on port 3306 by default, for the database host in 2.2 and 3.1.</li>
+		<li>Screenshot: the WampServer menu with PHP &gt; Version.</li>
+		<li>Screenshot: the WampServer home page with the versions.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

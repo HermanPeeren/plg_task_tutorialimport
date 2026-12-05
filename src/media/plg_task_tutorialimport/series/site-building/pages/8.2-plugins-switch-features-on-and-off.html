@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>8.2 Plugins: switch features on and off</title>
+	<meta name="description" content="Visitors can rate the ride reports with stars, and the Previous and Next buttons under the articles are gone.">
+	<meta name="tutorial-tour" content="plugins-switch-features-on-and-off.json">
+	<meta name="tutorial-tour-steps" content="20">
+</head>
+<body>
+<main>
+<h1>8.2 Plugins: switch features on and off</h1>
+
+<p>Members like to tell each other which rides were the best. In this tutorial you let visitors give the ride reports
+one to five stars. You also remove the Previous and Next buttons under the ride reports, which jump to an unrelated
+article more often than not.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:8">8 Extensions</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the category <em>Ride Reports</em> (under <em>Rides</em>, from <a href="sb:5.1">5.1 Build the category
+tree</a>) with at least two published articles in it, for example <em>Around the Lakes</em> and <em>Coffee Ride to the
+Coast</em>, and a menu item that shows them (from <a href="sb:5.2">5.2 Build the main menu and choose the home
+page</a>).</p>
+
+<h2>Steps</h2>
+<h3>Find the plugin</h3>
+<ol>
+	<li>Click <strong>System</strong> in the menu on the left, then in the panel <strong>Manage</strong> click
+	<strong>Plugins</strong>. <strong>Result:</strong> The list of plugins appears. The column <strong>Type</strong> shows
+	where a plugin works: <em>content</em> plugins change articles, <em>system</em> plugins the whole site,
+	<em>authentication</em> plugins the login, and so on.</li>
+	<li>Type <em>vote</em> in the search field and press Enter. <strong>Result:</strong> Only <strong>Content - Vote</strong>
+	is left. It has a grey cross in the column <strong>Status</strong>: it is disabled.</li>
+</ol>
+<p>Instead of searching you can also click <strong>Filter Options</strong> and choose a type at <strong>- Select Type
+-</strong>, for example <em>content</em>, to see all plugins of that type.</p>
+
+<h3>Switch it on and set its options</h3>
+<ol>
+	<li>Click the grey cross in the column <strong>Status</strong>. <strong>Result:</strong> The message <em>Plugin
+	enabled.</em> appears and the cross has become a green tick.</li>
+	<li>Click <strong>Content - Vote</strong>. <strong>Result:</strong> The plugin opens, with its options.</li>
+	<li>Set <strong>Position</strong> to <em>Bottom</em>, so the stars come under the article, then click <strong>Save
+	&amp; Close</strong>.</li>
+</ol>
+
+<h3>Show the votes</h3>
+<p>The plugin makes voting possible; the articles still have to show it.</p>
+<ol>
+	<li>Click <strong>Content &gt; Articles</strong>, then <strong>Options</strong> in the toolbar. <strong>Result:</strong>
+	<strong>Articles: Options</strong> opens on the tab <strong>Articles</strong>.</li>
+	<li>Set <strong>Voting</strong> to <em>Show</em>. This option only appears when the plugin is enabled.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<p>You can also set <strong>Voting</strong> for one menu item or one article only, on their tab <strong>Options</strong>.
+For the club, all articles may have stars.</p>
+
+<h3>Switch a feature off</h3>
+<ol>
+	<li>Click <strong>System</strong>, then <strong>Plugins</strong> in the panel <strong>Manage</strong>.</li>
+	<li>Replace the search term by <em>page navigation</em> and press Enter. <strong>Result:</strong> <strong>Content -
+	Page Navigation</strong> is left, with a green tick.</li>
+	<li>Click the green tick. <strong>Result:</strong> The message <em>Plugin disabled.</em> appears.</li>
+</ol>
+<figure class="screenshot-todo"><figcaption>Screenshot: the list of plugins with Content - Vote enabled</figcaption></figure>
+
+<h3>View the result</h3>
+<ol>
+	<li>View the site and open the ride report <em>Around the Lakes</em>. <strong>Result:</strong> Under the article are
+	the rating stars, a list to choose your vote and a <strong>Rate</strong> button. The Previous and Next buttons are gone.</li>
+	<li>Choose <em>Vote 5</em> and click <strong>Rate</strong>. <strong>Result:</strong> The article shows the rating and
+	the number of votes.</li>
+</ol>
+<figure class="screenshot-todo"><figcaption>Screenshot: a ride report with the stars under it</figcaption></figure>
+<p>You switched a feature on by enabling a plugin and setting its options, and switched another one off by disabling a
+plugin. Nothing in the articles themselves changed.</p>
+<p>Leave plugins of the types <em>authentication</em>, <em>system</em> and <em>user</em> alone unless you know what they
+do: disabling the wrong one can lock you out of your own site.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Plugin</strong>: an extension that works in the background and adds one feature, such as voting.</li>
+	<li><strong>Plugin type</strong>: the group a plugin belongs to (content, system, user, authentication, ...); it says
+	when the plugin does its work.</li>
+	<li><strong>Enable/disable</strong>: switching a plugin, and with it a feature, on or off.</li>
+	<li><strong>Plugin options</strong>: the settings of a plugin, such as the position of the stars.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/plugins/plugins-about-plugins">User Guide: About Plugins</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/plugins/plugins-plugin-joomla-update-notification">User Guide: Plugin Joomla Update Notification</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshot of the plugin list with Content - Vote enabled.</li>
+		<li>Screenshot of a ride report with the stars.</li>
+		<li>The tour has not yet been played through in the Playground.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

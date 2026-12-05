@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>6.3 A module inside an article</title>
+	<meta name="description" content="The About Us page of the club site shows the next planned rides inside its text.">
+	<meta name="tutorial-tour" content="a-module-inside-an-article.json">
+	<meta name="tutorial-tour-steps" content="13">
+</head>
+<body>
+<main>
+<h1>6.3 A module inside an article</h1>
+
+<p>Someone who reads about the club on the About Us page wants to know when they can ride along. In this tutorial you
+put a list of the next three planned rides right in the text of that page, under an invitation to join.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:6.2">6.2 Core site modules for your example site</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the club site of <a href="sb:6.2">6.2</a>, with the article <em>About Us</em> and a few articles in the
+category <em>Planned Rides</em>.</p>
+
+<h2>Steps</h2>
+<h3>Make the list of rides</h3>
+<ol>
+	<li>Click <strong>Content &gt; Site Modules</strong>, then <strong>New</strong>, then <strong>Articles</strong>.
+		<strong>Result:</strong> The form for a new module of the type Articles opens.</li>
+	<li>Fill in:
+		<ul>
+			<li><strong>Title</strong>: <em>Next Rides</em></li>
+			<li><strong>Category</strong>: <em>Planned Rides</em></li>
+			<li><strong>Articles to Display</strong>: <em>3</em></li>
+			<li>Leave <strong>Position</strong> empty: this module only shows where you put it in an article.</li>
+		</ul>
+	</li>
+	<li>Leave the tab <strong>Menu Assignment</strong> at <em>On all pages</em>: a module in an article only shows if it
+		is assigned to the page of that article.</li>
+	<li>Click <strong>Save &amp; Close</strong>. <strong>Result:</strong> The list shows <em>Next Rides</em> without a
+		position.</li>
+</ol>
+
+<h3>Put the module in the article</h3>
+<ol>
+	<li>Click <strong>Content &gt; Articles</strong>, then <strong>About Us</strong>. <strong>Result:</strong> The
+		article opens in the editor.</li>
+	<li>Click at the end of the text, press Enter and type <em>Ride along with us. These are the next rides:</em>. Press
+		Enter again.</li>
+	<li>In the toolbar of the editor, click <strong>CMS Content</strong>, then <strong>Module</strong>.
+		<strong>Result:</strong> A window with the list of site modules opens.</li>
+	<li>Click the title <strong>Next Rides</strong>. <strong>Result:</strong> The window closes. The text now has a code
+		like <em>&#123;loadmoduleid 19&#125;</em>: the number is the ID of the module on your site.
+		<figure class="screenshot-todo">
+			<figcaption>Screenshot: the article About Us in the editor, with the code loadmoduleid under the invitation.</figcaption>
+		</figure>
+	</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open the site and click <strong>About Us</strong>. <strong>Result:</strong> Under the invitation, the list
+		<em>Next Rides</em> with the titles of three planned rides. Click one of them: the ride opens.
+		<figure class="screenshot-todo">
+			<figcaption>Screenshot: the About Us page with the list Next Rides inside the article.</figcaption>
+		</figure>
+	</li>
+</ol>
+<p>You made a module without a position and placed it inside an article with a short code. The plugin <em>Content -
+Load Modules</em> replaces the code with the module when the page is shown.</p>
+<p>There are two other codes. <em>&#123;loadposition rides&#125;</em> shows all modules that you gave the position
+<em>rides</em>, a name of your own that you type in the field <strong>Position</strong>; the window of the button
+<strong>Module</strong> inserts this code if you click the position of a module. <em>&#123;loadmodule articles,Next
+Rides&#125;</em> shows a module by its type, without <em>mod_</em>, and its title.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>loadmoduleid</strong>: the code <em>&#123;loadmoduleid</em> with the ID of a module<em>&#125;</em> in an article
+		shows that module there.</li>
+	<li><strong>loadposition</strong>: the code <em>&#123;loadposition</em> with the name of a position<em>&#125;</em> shows all
+		modules of that position there; you can make up a position name for it.</li>
+	<li><strong>loadmodule</strong>: the code <em>&#123;loadmodule</em> with the module type and the title<em>&#125;</em> shows one
+		module by its type and title.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/modules/modules-how-do-you-put-a-module-inside-an-article-3f">User Guide: How do you put a module inside an article?</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots: the article in the editor with the code, the About Us page with Next Rides.</li>
+		<li>Check in Joomla 6.2 that the editor button is under <strong>CMS Content</strong> in TinyMCE.</li>
+		<li>The guided tour is not yet tested in the Joomla Playground.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>10.1 Your first custom field</title>
+	<meta name="description" content="Every ride article has its start location and distance under the title, entered in fields of their own.">
+	<meta name="tutorial-tour" content="your-first-custom-field.json">
+	<meta name="tutorial-tour-steps" content="19">
+</head>
+<body>
+<main>
+<h1>10.1 Your first custom field</h1>
+
+<p>Before every ride, members want to know two things: where do we start, and how far do we go? In this tutorial you
+give the ride articles a place for the start location and one for the distance. Whoever writes about a ride fills them
+in, and the site shows them right under the title of every ride.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:10">10 Custom fields</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>The categories <em>Rides</em>, <em>Planned Rides</em> and <em>Ride Reports</em> (from <a href="sb:5.1">5.1 Build
+the category tree</a>) and at least one article in them, for example the ride report <em>Around the Lakes</em>.</p>
+
+<h2>Steps</h2>
+<h3>The field for the start location</h3>
+<ol>
+	<li>Click <strong>Content &gt; Fields</strong>. <strong>Result:</strong> The page <strong>Articles: Fields</strong>
+	opens; it is empty.</li>
+	<li>Click <strong>New</strong>. <strong>Result:</strong> The form <strong>Articles: New Field</strong> opens on the tab
+	<strong>General</strong>.</li>
+	<li>Fill in:
+	<ul>
+		<li><strong>Title:</strong> <em>Start Location</em></li>
+		<li><strong>Type:</strong> <em>Text (text)</em>, which is already selected</li>
+		<li><strong>Category:</strong> <em>Rides</em>, <em>Planned Rides</em> and <em>Ride Reports</em>, so the field
+		appears only for ride articles</li>
+	</ul>
+	Leave <strong>Name</strong> and <strong>Label</strong> empty: Joomla makes the name <em>start-location</em> from the
+	title, and uses the title as the label.</li>
+	<li>Click the tab <strong>Options</strong>. Under <strong>Display Options</strong>, set <strong>Automatic
+	Display</strong> to <em>After Title</em>. <strong>Result:</strong> The value will show right under the title of the
+	article.</li>
+	<li>Click <strong>Save &amp; New</strong> (the arrow next to <strong>Save &amp; Close</strong>).</li>
+</ol>
+
+<h3>The field for the distance</h3>
+<ol>
+	<li>On the tab <strong>General</strong>, fill in:
+	<ul>
+		<li><strong>Title:</strong> <em>Distance</em></li>
+		<li><strong>Filter:</strong> <em>Integer</em>, so only a whole number is saved</li>
+		<li><strong>Category:</strong> <em>Rides</em>, <em>Planned Rides</em> and <em>Ride Reports</em></li>
+	</ul>
+	</li>
+	<li>Click the tab <strong>Options</strong> and fill in:
+	<ul>
+		<li><strong>Suffix:</strong> <em>km</em>; it is shown after the value</li>
+		<li><strong>Automatic Display:</strong> <em>After Title</em></li>
+	</ul>
+	</li>
+	<li>Click <strong>Save &amp; Close</strong>. <strong>Result:</strong> Both fields are in the list.</li>
+</ol>
+<figure class="screenshot-todo"><figcaption>Screenshot: Articles: Fields with Start Location and Distance</figcaption></figure>
+
+<h3>Fill in the fields</h3>
+<ol>
+	<li>Click <strong>Content &gt; Articles</strong> and open the ride report <em>Around the Lakes</em>.
+	<strong>Result:</strong> The article form has a new tab <strong>Fields</strong>.</li>
+	<li>Click the tab <strong>Fields</strong> and fill in:
+	<ul>
+		<li><strong>Start Location:</strong> <em>Station Square</em></li>
+		<li><strong>Distance:</strong> <em>62</em></li>
+	</ul>
+	</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<p>Open an article in another category, for example in <em>News</em>: it has no tab <strong>Fields</strong>, because the
+fields only belong to the ride categories.</p>
+
+<h3>View the result</h3>
+<ol>
+	<li>View the site and open <em>Around the Lakes</em>. <strong>Result:</strong> Under the title you see
+	<em>Start Location: Station Square</em> and <em>Distance: 62 km</em>.</li>
+</ol>
+<figure class="screenshot-todo"><figcaption>Screenshot: the ride report with the start location and distance under the title</figcaption></figure>
+<p>You made two text fields for the ride categories, chose where they appear and added a suffix, and filled them in for
+one ride. Every new ride article now asks for the same two details.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Custom field</strong>: an extra input in the article form, with its value shown on the site.</li>
+	<li><strong>Text field</strong>: the field type for a single line of text.</li>
+	<li><strong>Category assignment</strong>: a field appears only for items in the chosen categories.</li>
+	<li><strong>Display options</strong>: where the value shows (<strong>Automatic Display</strong>), with a label,
+	prefix or suffix.</li>
+	<li><strong>Filter</strong>: what Joomla accepts as value, such as only a whole number.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/fields/fields-fields-and-field-groups">User Guide: Fields and Field Groups</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-text-field">User Guide: Text Field</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-parameters">User Guide: Adding Custom Fields: Parameters</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots of the list of fields and of the ride report on the site.</li>
+		<li>The tour has not yet been played through in the Playground.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

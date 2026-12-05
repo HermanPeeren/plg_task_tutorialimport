@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>5.2 Build the main menu and choose the home page</title>
+	<meta name="description" content="The Main Menu of the club site leads to Home, About Us, Rides and News, and the home page shows the latest news and the next ride.">
+	<meta name="tutorial-tour" content="build-the-main-menu-and-choose-the-home-page.json">
+	<meta name="tutorial-tour-steps" content="22">
+</head>
+<body>
+<main>
+<h1>5.2 Build the main menu and choose the home page</h1>
+
+<p>The club site has its first texts, but a visitor can only see the home page. In this tutorial you give the site its
+main navigation: a page about the club, a page with all rides and a news page. You also decide what visitors see first
+when they arrive.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:5.1">5.1 Build the category tree</a></li>
+	<li><a href="cm:2.1">CM 2.1 Article &amp; Menu-Item</a> and <a href="cm:2.4">CM 2.4 Featured Articles</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the categories of <a href="sb:5.1">5.1</a> and these articles in them (a title and a sentence or two each is
+enough; see <a href="cm:2.1">CM 2.1</a>):</p>
+<ul>
+	<li>About: <em>About Us</em>, <em>History</em>, <em>The Board</em></li>
+	<li>News: <em>Welcome to Our New Website</em> (featured)</li>
+	<li>Planned Rides: <em>Sunday Ride Along the River</em> (featured), <em>Saturday Ride to the Hills</em></li>
+	<li>Ride Reports: <em>Report: Spring Tour</em>, <em>Report: Tulip Ride</em></li>
+</ul>
+<p>To make an article featured, click the circle in its <strong>Featured</strong> column in <strong>Content &gt;
+Articles</strong> (<a href="cm:2.4">CM 2.4</a>). If you made an <em>About Us</em> menu item in
+<a href="sb:4.2">4.2</a>, open it, set <strong>Select Article</strong> to the <em>About Us</em> article in the category
+About, and skip the first menu item below.</p>
+
+<h2>Steps</h2>
+<h3>Look at the home page</h3>
+<ol>
+	<li>Click <strong>Menus &gt; Main Menu</strong>. <strong>Result:</strong> The menu items of the Main Menu: a new site
+		has only <em>Home</em>.</li>
+	<li>Look at the column <strong>Home</strong>. <strong>Result:</strong> The star in the row of <em>Home</em> shows that it
+		is the default page: the page visitors see first. Its menu item type, <em>Featured Articles</em>, shows the featured
+		articles, the latest news and the next ride.</li>
+</ol>
+<p>To make another page the home page, you would click the grey star of its menu item, or set <strong>Default
+Page</strong> to <strong>Yes</strong> in the menu item. For the club, the featured articles are just right.</p>
+
+<h3>Add the menu items</h3>
+<ol>
+	<li>Click <strong>New</strong>. <strong>Result:</strong> The form for a new menu item in the Main Menu opens.</li>
+	<li>Fill in:
+		<ul>
+			<li><strong>Title</strong>: <em>About Us</em></li>
+			<li><strong>Menu Item Type</strong>: click <strong>Select</strong>, then <strong>Articles &gt; Single Article</strong></li>
+			<li><strong>Select Article</strong>: click <strong>Select</strong>, then <em>About Us</em></li>
+		</ul>
+	</li>
+	<li>Click the arrow next to <strong>Save &amp; Close</strong>, then <strong>Save &amp; New</strong>.</li>
+	<li>Fill in:
+		<ul>
+			<li><strong>Title</strong>: <em>News</em></li>
+			<li><strong>Menu Item Type</strong>: <strong>Articles &gt; Category Blog</strong></li>
+			<li><strong>Choose a Category</strong>: click <strong>Select</strong>, then <em>News</em></li>
+		</ul>
+	</li>
+	<li>Click the arrow next to <strong>Save &amp; Close</strong>, then <strong>Save &amp; New</strong>.</li>
+	<li>Fill in:
+		<ul>
+			<li><strong>Title</strong>: <em>Rides</em></li>
+			<li><strong>Menu Item Type</strong>: <strong>Articles &gt; Category Blog</strong></li>
+			<li><strong>Choose a Category</strong>: <em>Rides</em></li>
+		</ul>
+	</li>
+	<li>The rides are in the subcategories of Rides. Click the tab <strong>Blog Layout</strong> and set
+		<strong>Include Subcategories</strong> to <strong>All</strong>.</li>
+	<li>Click <strong>Save &amp; Close</strong>. <strong>Result:</strong> The Main Menu has Home, About Us, News and Rides.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the new menu item Rides, tab Blog Layout, with Include Subcategories set to All.</figcaption>
+</figure>
+
+<h3>Put the menu items in order</h3>
+<ol>
+	<li>Rides should come before News. In front of each row is a handle (vertical dots). Drag <em>Rides</em> by its handle
+		and drop it above <em>News</em>. <strong>Result:</strong> The order is Home, About Us, Rides, News.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the menu items of the Main Menu, with the star of the home page and the drag handles.</figcaption>
+</figure>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open the site. <strong>Result:</strong> The home page shows the featured articles; the Main Menu on the right shows
+		Home, About Us, Rides and News.</li>
+	<li>Click <strong>About Us</strong>, then <strong>Rides</strong>, then <strong>News</strong>. <strong>Result:</strong>
+		About Us shows one article; Rides shows the planned rides and the ride reports together; News shows the news.
+		<figure class="screenshot-todo">
+			<figcaption>Screenshot: the Rides page of the club site with the Main Menu.</figcaption>
+		</figure>
+	</li>
+</ol>
+<p>The club site now has its main navigation. Each menu item made a page, and its type decided what that page shows: one
+article, or all articles of a category. In the next tutorial, About Us and Rides get pages under them.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Menu item type</strong>: what the page of a menu item shows, such as a Single Article, a Category Blog or
+		Featured Articles.</li>
+	<li><strong>Default (home) menu item</strong>: the menu item with the star; its page is the home page of the site.</li>
+	<li><strong>Menu item order</strong>: the order of the menu items in the list is the order on the site; you change it by
+		dragging.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/getting-started/getting-started-adding-a-menu-item">User Guide: Adding a Menu Item</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/menus/menus-menu-items">User Guide: Menu Items</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/menus/menus-menu-item-types">User Guide: Menu Item Types</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/menus/menus-menu-item-order">User Guide: Menu Item Order</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/articles/articles-articles-featured">User Guide: Featured Articles</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots: the Blog Layout tab of Rides, the menu items with the home star, the Rides page on the site.</li>
+		<li>Contact and Members are not in the Main Menu yet: Members comes in <a href="sb:5.7">5.7</a>, Contact in the
+			chapter on contacts. Check that those tutorials add them.</li>
+		<li>The setup asks the reader to write eight short articles; consider offering them as a download or as sample
+			data, or move them to the end of <a href="sb:5.1">5.1</a>.</li>
+		<li>The tour has not been run in a Playground yet; check that dragging works with the tour popup open.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

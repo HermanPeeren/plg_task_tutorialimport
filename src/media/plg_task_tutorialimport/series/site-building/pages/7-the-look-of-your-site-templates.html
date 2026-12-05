@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>7 The look of your site: templates</title>
+	<meta name="description" content="Give the club site its own look with the template Cassiopeia: logo, fonts, colours, own CSS, a favicon, a style for the home page, a child template, overrides and alternative layouts.">
+</head>
+<body>
+<main>
+<h1>7 The look of your site: templates</h1>
+
+<p>The Greenway Cycling Club site has its content, its menus and its modules, but it still looks like every new
+Joomla site. In this chapter you make it the club’s own: the club logo and colour, other fonts, a small icon in the
+browser tab, a wider home page, and small changes to what some parts of the page show. You do it all with Cassiopeia,
+the site template that comes with Joomla, so that the site stays safe when Joomla is updated.</p>
+
+<h2>What you will be able to do</h2>
+<p>After this chapter you can:</p>
+<ul>
+	<li>change the logo, fonts, colours and layout of Cassiopeia without writing code;</li>
+	<li>add CSS of your own that a Joomla update does not overwrite;</li>
+	<li>give the site a favicon;</li>
+	<li>use one look on the home page and another on the other pages;</li>
+	<li>make a template of your own on top of Cassiopeia;</li>
+	<li>change the HTML of a part of the page, and offer a second version of it to choose from.</li>
+</ul>
+
+<h2>The ideas behind it</h2>
+<p>Joomla keeps the content of a site apart from how it looks. How it looks is the job of the
+<strong>template</strong>.</p>
+<ul>
+	<li>A <strong>template</strong> makes the HTML around the content: the header, the module positions, the footer, and
+		the CSS and JavaScript of the page. The site has its own template, <strong>Cassiopeia</strong>; the
+		Administrator has another one, <strong>Atum</strong>.</li>
+	<li>A <strong>template style</strong> is a template with a set of settings: logo, fonts, colours, layout. One template
+		can have several styles. One style is the default; other styles can be assigned to some menu items, so those
+		pages look different.</li>
+	<li><strong>user.css</strong> is a file of your own in the css folder of the template. Cassiopeia loads it after its
+		own CSS, so your rules win, and a Joomla update does not touch it.</li>
+	<li>A <strong>child template</strong> is a template with only the files you change; everything else it takes from
+		its <strong>parent</strong>, Cassiopeia. Updates of Cassiopeia then never overwrite your work.</li>
+	<li>An <strong>override</strong> is a copy, in the template, of a file that makes the HTML of a module, a component or
+		a layout. Joomla uses the copy instead of the original, so you can change the output without changing Joomla
+		itself.</li>
+	<li>An <strong>alternative layout</strong> is an extra version of such a file, with a name of its own. You choose it
+		per module, per category or per menu item.</li>
+</ul>
+<figure class="screenshot-todo">
+	<figcaption>Diagram: the files that make a page. The module or component brings its layout; an override in the template folder html replaces it; Cassiopeia brings index.php and its CSS, with user.css on top; a child template sits between and is used first, falling back to Cassiopeia for every file it does not have. A template style holds the settings.</figcaption>
+</figure>
+
+<h2>Tutorials in this chapter</h2>
+<ul>
+	<li><a href="sb:7.1">7.1 Cassiopeia: logo, colours and fonts</a></li>
+	<li><a href="sb:7.2">7.2 Your own CSS: user.css</a></li>
+	<li><a href="sb:7.3">7.3 A favicon for your site</a></li>
+	<li><a href="sb:7.4">7.4 A different style for the home page</a></li>
+	<li><a href="sb:7.5">7.5 A child template</a></li>
+	<li><a href="sb:7.6">7.6 Change the output: a template override</a></li>
+	<li><a href="sb:7.7">7.7 Alternative layouts</a></li>
+</ul>
+<p>The chapter builds on <a href="sb:6">6 Modules and module positions</a>. A ready-made template from another maker
+is the subject of <a href="sb:8.4">8.4 Install a ready-made template</a>.</p>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/templates">User Guide: Templates</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/templates/templates-template-basics">User Guide: Template Basics</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Diagram of the files that make a page: template, style, user.css, child template, overrides and layouts.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

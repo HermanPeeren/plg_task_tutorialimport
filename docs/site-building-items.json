@@ -1,0 +1,1440 @@
+[
+  {
+    "number": "0",
+    "title": "Site Building",
+    "alias": "site-building",
+    "parent": null,
+    "type": "overview + reference",
+    "file": "pages/0-site-building.html",
+    "prerequisites": [],
+    "concepts": "what you will build, the running example site, order of the series, relation to the Content Management series",
+    "existingArticles": [],
+    "comment": "Series intro. Describe the running example site (theme still to be chosen) and that every tutorial adds to it."
+  },
+  {
+    "number": "1",
+    "title": "What does a website need?",
+    "alias": "what-does-a-website-need",
+    "parent": "0",
+    "type": "overview",
+    "file": "pages/1-what-does-a-website-need.html",
+    "prerequisites": [],
+    "concepts": "web server, PHP, database, domain, hosting; local site vs live site; frontend vs backend",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/getting-started/getting-started-introduction-to-joomla",
+      "https://guide.joomla.org/user-manual/getting-started/getting-started-joomla-core-features",
+      "https://guide.joomla.org/user-manual/getting-started/getting-started-hosting-setup",
+      "https://guide.joomla.org/user-manual/reference/reference-where-are-the-web-pages-3f"
+    ],
+    "comment": "Diagram wanted: browser -> web server -> PHP (Joomla) -> database -> HTML page. GAP: Hosting Setup lists requirements for Joomla 4 and 5 only, not 6."
+  },
+  {
+    "number": "1.1",
+    "title": "Take a look at a Joomla site (optional)",
+    "alias": "take-a-look-at-a-joomla-site",
+    "parent": "1",
+    "type": "tutorial",
+    "file": "pages/1.1-take-a-look-at-a-joomla-site.html",
+    "prerequisites": [],
+    "concepts": "CMS, frontend, backend (Administrator), what Joomla looks like out of the box",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/hosting/hosting-free-hosting",
+      "https://guide.joomla.org/user-manual/getting-started/getting-started-logging-in-to-joomla"
+    ],
+    "comment": "Uses a free joomla.com site only to look around; the series does not build on it. Same start as the Content Management series 1."
+  },
+  {
+    "number": "1.2",
+    "title": "Plan your example site",
+    "alias": "plan-your-example-site",
+    "parent": "1",
+    "type": "tutorial",
+    "file": "pages/1.2-plan-your-example-site.html",
+    "prerequisites": [
+      "1"
+    ],
+    "concepts": "site map, pages, content types, menus; articles vs categories",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/getting-started/getting-started-articles-and-categories",
+      "https://guide.joomla.org/user-manual/articles/articles-articles-categories"
+    ],
+    "comment": "On paper: sketch the pages and menus of the running example. Later tutorials refer back to this plan."
+  },
+  {
+    "number": "2",
+    "title": "A web server on your own computer",
+    "alias": "a-web-server-on-your-own-computer",
+    "parent": "0",
+    "type": "overview",
+    "file": "pages/2-a-web-server-on-your-own-computer.html",
+    "prerequisites": [
+      "1"
+    ],
+    "concepts": "local environment: web server, PHP, database; localhost",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/local-setup",
+      "https://guide.joomla.org/user-manual/hosting/local-setup-reference",
+      "https://guide.joomla.org/user-manual/local-setup/hosting-local-hosting-on-windows",
+      "https://guide.joomla.org/user-manual/local-setup/laragon-setup-windows",
+      "https://guide.joomla.org/user-manual/local-setup/hosting-local-hosting-on-linux",
+      "https://guide.joomla.org/user-manual/local-setup/docker-setup",
+      "https://guide.joomla.org/user-manual/local-setup/hosting-installing-joomla-on-a-raspberry-pi",
+      "https://guide.joomla.org/user-manual/test-installations/test-installations-setting-up-apache-php-and-mysql-manually",
+      "https://guide.joomla.org/user-manual/test-installations/test-installations-permissions-linux",
+      "https://guide.joomla.org/user-manual/test-installations/test-installations-permissions-windows",
+      "https://guide.joomla.org/user-manual/hosting-notes/hosting-notes-how-do-unix-file-permissions-work-3f",
+      "https://guide.joomla.org/user-manual/hosting-notes/hosting-notes-how-do-windows-file-permissions-work-3f"
+    ],
+    "comment": "PROVISIONAL; tbd after the environments report. Joomla 6 needs PHP 8.3+."
+  },
+  {
+    "number": "2.1",
+    "title": "Set up a local server",
+    "alias": "set-up-a-local-server",
+    "parent": "2",
+    "type": "tutorial",
+    "file": "pages/2.1-set-up-a-local-server.html",
+    "prerequisites": [
+      "2"
+    ],
+    "concepts": "",
+    "existingArticles": [],
+    "comment": "tbd: one cross-platform tool (FlyEnv?) or one tab per OS"
+  },
+  {
+    "number": "2.1a",
+    "title": "Windows",
+    "alias": "windows",
+    "parent": "2.1",
+    "type": "tutorial tab",
+    "file": "pages/2.1a-windows.html",
+    "prerequisites": [
+      "2"
+    ],
+    "concepts": "",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/local-setup/laragon-setup-windows"
+    ],
+    "comment": "BearsAMP or WampServer or Laragon; tbd"
+  },
+  {
+    "number": "2.1b",
+    "title": "macOS",
+    "alias": "macos",
+    "parent": "2.1",
+    "type": "tutorial tab",
+    "file": "pages/2.1b-macos.html",
+    "prerequisites": [
+      "2"
+    ],
+    "concepts": "",
+    "existingArticles": [],
+    "comment": "MAMP or ServBay; tbd"
+  },
+  {
+    "number": "2.1c",
+    "title": "Linux",
+    "alias": "linux",
+    "parent": "2.1",
+    "type": "tutorial tab",
+    "file": "pages/2.1c-linux.html",
+    "prerequisites": [
+      "2"
+    ],
+    "concepts": "",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/local-setup/hosting-local-hosting-on-linux"
+    ],
+    "comment": "apt LAMP or FlyEnv; tbd"
+  },
+  {
+    "number": "2.2",
+    "title": "Create a database for your site",
+    "alias": "create-a-database-for-your-site",
+    "parent": "2",
+    "type": "tutorial",
+    "file": "pages/2.2-create-a-database-for-your-site.html",
+    "prerequisites": [
+      "2.1"
+    ],
+    "concepts": "database, database user, password, database host; phpMyAdmin",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/getting-started/getting-started-installing-joomla"
+    ],
+    "comment": "GAP: \"Installing Joomla\" links to a \"Creating a Database for Joomla!\" tutorial that is not in the User Guide."
+  },
+  {
+    "number": "3",
+    "title": "Installing Joomla",
+    "alias": "installing-joomla",
+    "parent": "0",
+    "type": "overview",
+    "file": "pages/3-installing-joomla.html",
+    "prerequisites": [
+      "2"
+    ],
+    "concepts": "Joomla package, web installer, Super User, configuration.php, table prefix",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/getting-started/getting-started-installing-joomla",
+      "https://guide.joomla.org/user-manual/hosting-notes/hosting-notes-optional-technical-requirements"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "3.1",
+    "title": "Download and install Joomla",
+    "alias": "download-and-install-joomla",
+    "parent": "3",
+    "type": "tutorial",
+    "file": "pages/3.1-download-and-install-joomla.html",
+    "prerequisites": [
+      "2.2"
+    ],
+    "concepts": "download, unpack in the document root, web installer, Super User account",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/getting-started/getting-started-installing-joomla",
+      "https://guide.joomla.org/user-manual/problems/problems-unable-to-connect-to-the-database",
+      "https://guide.joomla.org/user-manual/problems/problems-unsupported-php-version"
+    ],
+    "comment": "Was 3.1 in the old Site Building tab."
+  },
+  {
+    "number": "3.2",
+    "title": "Find your way in the Administrator",
+    "alias": "find-your-way-in-the-administrator",
+    "parent": "3",
+    "type": "tutorial",
+    "file": "pages/3.2-find-your-way-in-the-administrator.html",
+    "prerequisites": [
+      "3.1"
+    ],
+    "concepts": "Home Dashboard, other dashboards, Guided Tours, Help button, System Information, keyboard shortcuts",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/getting-started/getting-started-logging-in-to-joomla",
+      "https://guide.joomla.org/user-manual/dashboards",
+      "https://guide.joomla.org/user-manual/dashboards/dashboards-home-dashboard",
+      "https://guide.joomla.org/user-manual/dashboards/dashboards-content-dashboard",
+      "https://guide.joomla.org/user-manual/dashboards/dashboards-menu-dashboard",
+      "https://guide.joomla.org/user-manual/dashboards/dashboards-components-dashboard",
+      "https://guide.joomla.org/user-manual/dashboards/dashboards-users-dashboard",
+      "https://guide.joomla.org/user-manual/dashboards/dashboards-system-dashboard",
+      "https://guide.joomla.org/user-manual/dashboards/dashboards-help-dashboard",
+      "https://guide.joomla.org/user-manual/help",
+      "https://guide.joomla.org/user-manual/help/help-guided-tours",
+      "https://guide.joomla.org/user-manual/help/help-administrator-help",
+      "https://guide.joomla.org/user-manual/getting-started/getting-started-keyboard-shortcuts"
+    ],
+    "comment": "After this, a learner can also do the whole Content Management series on the local site."
+  },
+  {
+    "number": "4",
+    "title": "Basic configuration",
+    "alias": "basic-configuration",
+    "parent": "0",
+    "type": "overview",
+    "file": "pages/4-basic-configuration.html",
+    "prerequisites": [
+      "3"
+    ],
+    "concepts": "Global Configuration, settings hierarchy (global > category > menu item > article)",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/configuration",
+      "https://guide.joomla.org/user-manual/configuration/configuration-global-configuration"
+    ],
+    "comment": "Was 3.2/3.3 in the old Site Building tab."
+  },
+  {
+    "number": "4.1",
+    "title": "Name your site and put it offline while you build",
+    "alias": "name-your-site-and-put-it-offline-while-you-build",
+    "parent": "4",
+    "type": "tutorial",
+    "file": "pages/4.1-name-your-site-and-put-it-offline-while-you-build.html",
+    "prerequisites": [
+      "3.2"
+    ],
+    "concepts": "site name, default metadata, site offline",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/configuration/configuration-global-configuration",
+      "https://guide.joomla.org/user-manual/configuration/configuration-site-offline"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "4.2",
+    "title": "Friendly URLs",
+    "alias": "friendly-urls",
+    "parent": "4",
+    "type": "tutorial",
+    "file": "pages/4.2-friendly-urls.html",
+    "prerequisites": [
+      "4.1"
+    ],
+    "concepts": "Search Engine Friendly URLs, URL rewriting, .htaccess",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/seo/seo-search-engine-friendly-urls",
+      "https://guide.joomla.org/user-manual/seo/seo-sef-urls-on-apache",
+      "https://guide.joomla.org/user-manual/seo/seo-sef-urls-on-nginx",
+      "https://guide.joomla.org/user-manual/configuration/configuration-the-htaccess-file"
+    ],
+    "comment": "MOVE from Content Management 8.1 (SEF URLs, draft by Tom van der Laan): switching on SEF is a site-builder task. Extend it with URL rewriting."
+  },
+  {
+    "number": "4.3",
+    "title": "Sending mail from your site",
+    "alias": "sending-mail-from-your-site",
+    "parent": "4",
+    "type": "tutorial",
+    "file": "pages/4.3-sending-mail-from-your-site.html",
+    "prerequisites": [
+      "4.1"
+    ],
+    "concepts": "mailer, From address, test mail, mail catcher (local), mail templates",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/configuration/configuration-smtp-mail-gmail",
+      "https://guide.joomla.org/user-manual/configuration/sending-email-using-oauth-2-0",
+      "https://guide.joomla.org/user-manual/problems/problems-get-locally-hosted-joomla-website-e-mail-functions-to-work",
+      "https://guide.joomla.org/user-manual/mail-templates",
+      "https://guide.joomla.org/user-manual/mail-templates/mail-templates-options",
+      "https://guide.joomla.org/user-manual/mail-templates/mail-templates-editing",
+      "https://guide.joomla.org/user-manual/mail-templates/managing-template-layouts",
+      "https://guide.joomla.org/user-manual/mail-templates/mail-templates-tags-cross-reference"
+    ],
+    "comment": "Locally: catch mail with a mail catcher (depends on the environment, tbd). Live SMTP comes in 17.4."
+  },
+  {
+    "number": "5",
+    "title": "The structure of your site: categories and menus",
+    "alias": "the-structure-of-your-site-categories-and-menus",
+    "parent": "0",
+    "type": "overview",
+    "file": "pages/5-the-structure-of-your-site-categories-and-menus.html",
+    "prerequisites": [
+      "4",
+      "CM 2"
+    ],
+    "concepts": "category tree, menus, menu items, menu item types, home page, menu modules",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/menus",
+      "https://guide.joomla.org/user-manual/menus/menus-menu-items",
+      "https://guide.joomla.org/user-manual/menus/menus-menu-item-types",
+      "https://guide.joomla.org/user-manual/articles/articles-articles-categories"
+    ],
+    "comment": "Builds the structure planned in 1.2. Assumes Content Management chapter 2 (first steps)."
+  },
+  {
+    "number": "5.1",
+    "title": "Build the category tree",
+    "alias": "build-the-category-tree",
+    "parent": "5",
+    "type": "tutorial",
+    "file": "pages/5.1-build-the-category-tree.html",
+    "prerequisites": [
+      "1.2",
+      "CM 2.2"
+    ],
+    "concepts": "nested categories, category for each kind of content",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/articles/articles-articles-categories",
+      "https://guide.joomla.org/user-manual/getting-started/getting-started-adding-a-category"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "5.2",
+    "title": "Build the main menu and choose the home page",
+    "alias": "build-the-main-menu-and-choose-the-home-page",
+    "parent": "5",
+    "type": "tutorial",
+    "file": "pages/5.2-build-the-main-menu-and-choose-the-home-page.html",
+    "prerequisites": [
+      "5.1"
+    ],
+    "concepts": "menu item types, default (home) menu item, menu item order",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/getting-started/getting-started-adding-a-menu-item",
+      "https://guide.joomla.org/user-manual/menus/menus-menu-items",
+      "https://guide.joomla.org/user-manual/menus/menus-menu-item-types",
+      "https://guide.joomla.org/user-manual/menus/menus-menu-item-order",
+      "https://guide.joomla.org/user-manual/articles/articles-articles-featured"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "5.3",
+    "title": "Submenus",
+    "alias": "submenus",
+    "parent": "5",
+    "type": "tutorial",
+    "file": "pages/5.3-submenus.html",
+    "prerequisites": [
+      "5.2"
+    ],
+    "concepts": "submenu, parent item",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/menus/menus-submenus",
+      "https://guide.joomla.org/user-manual/menus/keep-submenus-open"
+    ],
+    "comment": "MOVE from Content Management 10.1 (draft completed)."
+  },
+  {
+    "number": "5.4",
+    "title": "Adding another menu",
+    "alias": "adding-another-menu",
+    "parent": "5",
+    "type": "tutorial",
+    "file": "pages/5.4-adding-another-menu.html",
+    "prerequisites": [
+      "5.2",
+      "CM 9.2"
+    ],
+    "concepts": "menus, menu module",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/menus/menus-adding-a-new-menu",
+      "https://guide.joomla.org/user-manual/menus/menus-menu-positions"
+    ],
+    "comment": "MOVE from Content Management 10.4 (draft by Robin Clapp)."
+  },
+  {
+    "number": "5.5",
+    "title": "Split menu",
+    "alias": "split-menu",
+    "parent": "5",
+    "type": "tutorial",
+    "file": "pages/5.5-split-menu.html",
+    "prerequisites": [
+      "5.3"
+    ],
+    "concepts": "split menu, start level, end level",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/menus/menus-split-menus"
+    ],
+    "comment": "MOVE from Content Management 10.2 (not written yet)."
+  },
+  {
+    "number": "5.6",
+    "title": "Global, category, menu item and article settings",
+    "alias": "global-category-menu-item-and-article-settings",
+    "parent": "5",
+    "type": "tutorial",
+    "file": "pages/5.6-global-category-menu-item-and-article-settings.html",
+    "prerequisites": [
+      "5.2"
+    ],
+    "concepts": "inheritance of display options (Use Global)",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/articles/articles-article-options",
+      "https://guide.joomla.org/user-manual/menus/menus-menu-items"
+    ],
+    "comment": "MOVE from Content Management 10.3 (done)."
+  },
+  {
+    "number": "5.7",
+    "title": "Menu items for archived articles and redirects",
+    "alias": "menu-items-for-archived-articles-and-redirects",
+    "parent": "5",
+    "type": "tutorial",
+    "file": "pages/5.7-menu-items-for-archived-articles-and-redirects.html",
+    "prerequisites": [
+      "5.2",
+      "CM 5.3"
+    ],
+    "concepts": "archived articles menu item, Login redirect for guests",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/menus/menus-menu-item-type-archived-articles",
+      "https://guide.joomla.org/user-manual/menus/menus-auto-redirect-guests-to-login",
+      "https://guide.joomla.org/user-manual/modules/modules-articles-archived-module"
+    ],
+    "comment": "Optional; could be skipped if the running example has no archive."
+  },
+  {
+    "number": "6",
+    "title": "Modules and module positions",
+    "alias": "modules-and-module-positions",
+    "parent": "0",
+    "type": "overview",
+    "file": "pages/6-modules-and-module-positions.html",
+    "prerequisites": [
+      "5",
+      "CM 9"
+    ],
+    "concepts": "module, module type, module position, menu assignment, module style",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/modules",
+      "https://guide.joomla.org/user-manual/modules/modules-site-modules",
+      "https://guide.joomla.org/user-manual/getting-started/getting-started-adding-a-module"
+    ],
+    "comment": "Was 4.2 in the old Site Building tab. Assumes Content Management chapter 9."
+  },
+  {
+    "number": "6.1",
+    "title": "Find the module positions of your template",
+    "alias": "find-the-module-positions-of-your-template",
+    "parent": "6",
+    "type": "tutorial",
+    "file": "pages/6.1-find-the-module-positions-of-your-template.html",
+    "prerequisites": [
+      "6"
+    ],
+    "concepts": "module positions, template preview (positions)",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/modules/modules-module-positions"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "6.2",
+    "title": "Core site modules for your example site",
+    "alias": "core-site-modules-for-your-example-site",
+    "parent": "6",
+    "type": "tutorial",
+    "file": "pages/6.2-core-site-modules-for-your-example-site.html",
+    "prerequisites": [
+      "6.1"
+    ],
+    "concepts": "latest articles, breadcrumbs, login form, other site modules",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/modules/modules-site-modules",
+      "https://guide.joomla.org/user-manual/modules/modules-enabling-the-login-form-module"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "6.3",
+    "title": "A module inside an article",
+    "alias": "a-module-inside-an-article",
+    "parent": "6",
+    "type": "tutorial",
+    "file": "pages/6.3-a-module-inside-an-article.html",
+    "prerequisites": [
+      "6.2"
+    ],
+    "concepts": "loadmodule / loadposition",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/modules/modules-how-do-you-put-a-module-inside-an-article-3f"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "7",
+    "title": "The look of your site: templates",
+    "alias": "the-look-of-your-site-templates",
+    "parent": "0",
+    "type": "overview",
+    "file": "pages/7-the-look-of-your-site-templates.html",
+    "prerequisites": [
+      "6"
+    ],
+    "concepts": "template, template style, Cassiopeia, Atum, user.css, child template, override, layout",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/templates",
+      "https://guide.joomla.org/user-manual/templates/templates-template-basics"
+    ],
+    "comment": "Was chapter 5 in the old Site Building tab."
+  },
+  {
+    "number": "7.1",
+    "title": "Cassiopeia: logo, colours and fonts",
+    "alias": "cassiopeia-logo-colours-and-fonts",
+    "parent": "7",
+    "type": "tutorial",
+    "file": "pages/7.1-cassiopeia-logo-colours-and-fonts.html",
+    "prerequisites": [
+      "7"
+    ],
+    "concepts": "template style options, brand logo",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/templates/templates-cassiopeia-template-customisation",
+      "https://guide.joomla.org/user-manual/templates/templates-template-svg-logos"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "7.2",
+    "title": "Your own CSS: user.css",
+    "alias": "your-own-css-user-css",
+    "parent": "7",
+    "type": "tutorial",
+    "file": "pages/7.2-your-own-css-user-css.html",
+    "prerequisites": [
+      "7.1"
+    ],
+    "concepts": "user.css, CSS classes on modules and menu items, icons",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/templates/templates-cassiopeia-template-customisation",
+      "https://guide.joomla.org/user-manual/templates/template-tips-module-and-menu-styles",
+      "https://guide.joomla.org/user-manual/modules/modules-module-styles",
+      "https://guide.joomla.org/user-manual/templates/standard-icons"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "7.3",
+    "title": "A favicon for your site",
+    "alias": "a-favicon-for-your-site",
+    "parent": "7",
+    "type": "tutorial",
+    "file": "pages/7.3-a-favicon-for-your-site.html",
+    "prerequisites": [
+      "7.1"
+    ],
+    "concepts": "favicon (SVG, ICO)",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/templates/templates-favicons"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "7.4",
+    "title": "A different style for the home page",
+    "alias": "a-different-style-for-the-home-page",
+    "parent": "7",
+    "type": "tutorial",
+    "file": "pages/7.4-a-different-style-for-the-home-page.html",
+    "prerequisites": [
+      "7.1"
+    ],
+    "concepts": "template styles, assigning a style to menu items",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/templates/template-tips-home-page-in-different-style",
+      "https://guide.joomla.org/user-manual/templates/template-tips-switching-templates"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "7.5",
+    "title": "A child template",
+    "alias": "a-child-template",
+    "parent": "7",
+    "type": "tutorial",
+    "file": "pages/7.5-a-child-template.html",
+    "prerequisites": [
+      "7.2"
+    ],
+    "concepts": "child template, parent template, safe updates",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/templates/templates-child-templates",
+      "https://guide.joomla.org/user-manual/templates/templates-cassiopeia-templatedetails-xml"
+    ],
+    "comment": "Was 5.3 in the old Site Building tab."
+  },
+  {
+    "number": "7.6",
+    "title": "Change the output: a template override",
+    "alias": "change-the-output-a-template-override",
+    "parent": "7",
+    "type": "tutorial",
+    "file": "pages/7.6-change-the-output-a-template-override.html",
+    "prerequisites": [
+      "7.5"
+    ],
+    "concepts": "template override, html folder, Template Manager editor",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/templates/templates-template-overrides",
+      "https://guide.joomla.org/user-manual/editors/editors-codemirror-plugin"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "7.7",
+    "title": "Alternative layouts",
+    "alias": "alternative-layouts",
+    "parent": "7",
+    "type": "tutorial",
+    "file": "pages/7.7-alternative-layouts.html",
+    "prerequisites": [
+      "7.6"
+    ],
+    "concepts": "alternative layout for a module, a category or a menu item",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/templates/templates-template-layouts",
+      "https://guide.joomla.org/user-manual/contacts/contacts-category-list-override"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "8",
+    "title": "Extensions",
+    "alias": "extensions",
+    "parent": "0",
+    "type": "overview",
+    "file": "pages/8-extensions.html",
+    "prerequisites": [
+      "3"
+    ],
+    "concepts": "component, module, plugin, template, language, package; JED; Vulnerable Extensions List",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/extensions",
+      "https://guide.joomla.org/user-manual/extensions/extensions-free-and-commercial-extensions",
+      "https://guide.joomla.org/user-manual/plugins",
+      "https://guide.joomla.org/user-manual/plugins/plugins-about-plugins",
+      "https://guide.joomla.org/user-manual/components"
+    ],
+    "comment": "Core only: tutorials teach how to install and manage, not how to use a specific third-party extension."
+  },
+  {
+    "number": "8.1",
+    "title": "Install an extension",
+    "alias": "install-an-extension",
+    "parent": "8",
+    "type": "tutorial",
+    "file": "pages/8.1-install-an-extension.html",
+    "prerequisites": [
+      "8"
+    ],
+    "concepts": "Install from Web, upload package, Discover, uninstall",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/extensions/extensions-installing-an-extension",
+      "https://guide.joomla.org/user-manual/extensions/extensions-free-and-commercial-extensions"
+    ],
+    "comment": "Use a free extension that is needed later anyway (e.g. Akeeba Backup for 17.2) or a ready-made template (8.4)."
+  },
+  {
+    "number": "8.2",
+    "title": "Plugins: switch features on and off",
+    "alias": "plugins-switch-features-on-and-off",
+    "parent": "8",
+    "type": "tutorial",
+    "file": "pages/8.2-plugins-switch-features-on-and-off.html",
+    "prerequisites": [
+      "8"
+    ],
+    "concepts": "plugin types, enable/disable, plugin options",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/plugins/plugins-about-plugins",
+      "https://guide.joomla.org/user-manual/plugins/plugins-plugin-joomla-update-notification"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "8.3",
+    "title": "Is this extension safe?",
+    "alias": "is-this-extension-safe",
+    "parent": "8",
+    "type": "tutorial",
+    "file": "pages/8.3-is-this-extension-safe.html",
+    "prerequisites": [
+      "8.1"
+    ],
+    "concepts": "Vulnerable Extensions List, update sites, removing an extension",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/extensions/extensions-vulnerable-extensions"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "8.4",
+    "title": "Install a ready-made template",
+    "alias": "install-a-ready-made-template",
+    "parent": "8",
+    "type": "tutorial",
+    "file": "pages/8.4-install-a-ready-made-template.html",
+    "prerequisites": [
+      "8.1",
+      "7.1"
+    ],
+    "concepts": "template from JED, switching the default template style",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/templates/template-tips-switching-templates",
+      "https://guide.joomla.org/user-manual/extensions/extensions-installing-an-extension"
+    ],
+    "comment": "Was 5.2 \"Ready made alternatives\" in the old Site Building tab."
+  },
+  {
+    "number": "9",
+    "title": "More than articles: core components",
+    "alias": "more-than-articles-core-components",
+    "parent": "0",
+    "type": "overview",
+    "file": "pages/9-more-than-articles-core-components.html",
+    "prerequisites": [
+      "5"
+    ],
+    "concepts": "component, menu item type of a component",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/components",
+      "https://guide.joomla.org/user-manual/contacts",
+      "https://guide.joomla.org/user-manual/news-feeds",
+      "https://guide.joomla.org/user-manual/smart-search"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "9.1",
+    "title": "A contact page with a contact form",
+    "alias": "a-contact-page-with-a-contact-form",
+    "parent": "9",
+    "type": "tutorial",
+    "file": "pages/9.1-a-contact-page-with-a-contact-form.html",
+    "prerequisites": [
+      "5.2"
+    ],
+    "concepts": "contacts, contact categories, contact form, mail",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/contacts/contacts-contacts"
+    ],
+    "comment": "Needs mail (4.3)."
+  },
+  {
+    "number": "9.2",
+    "title": "Site search with Smart Search",
+    "alias": "site-search-with-smart-search",
+    "parent": "9",
+    "type": "tutorial",
+    "file": "pages/9.2-site-search-with-smart-search.html",
+    "prerequisites": [
+      "5.2"
+    ],
+    "concepts": "index, search module, search menu item",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/smart-search/smart-search-smart-search-quickstart-guide",
+      "https://guide.joomla.org/user-manual/smart-search/smart-search-smart-search-configuration-options",
+      "https://guide.joomla.org/user-manual/smart-search/smart-search-smart-search-frequently-asked-questions",
+      "https://guide.joomla.org/user-manual/smart-search/smart-search-customising-the-smart-search-results-page"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "9.3",
+    "title": "Banners",
+    "alias": "banners",
+    "parent": "9",
+    "type": "tutorial",
+    "file": "pages/9.3-banners.html",
+    "prerequisites": [
+      "6.2"
+    ],
+    "concepts": "banners, clients, banner module",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/components/banners-banners"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "9.4",
+    "title": "News feeds",
+    "alias": "news-feeds",
+    "parent": "9",
+    "type": "tutorial",
+    "file": "pages/9.4-news-feeds.html",
+    "prerequisites": [
+      "5.2"
+    ],
+    "concepts": "news feeds, feed display",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/news-feeds/news-feeds-news-feeds",
+      "https://guide.joomla.org/user-manual/news-feeds/news-feeds-news-display"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "10",
+    "title": "Custom fields",
+    "alias": "custom-fields",
+    "parent": "0",
+    "type": "overview",
+    "file": "pages/10-custom-fields.html",
+    "prerequisites": [
+      "5"
+    ],
+    "concepts": "field, field group, field types, field context (articles, contacts, users)",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/fields",
+      "https://guide.joomla.org/user-manual/fields/fields-fields-and-field-groups",
+      "https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-parameters"
+    ],
+    "comment": "One field type per tutorial is too much; field-type pages stay reference."
+  },
+  {
+    "number": "10.1",
+    "title": "Your first custom field",
+    "alias": "your-first-custom-field",
+    "parent": "10",
+    "type": "tutorial",
+    "file": "pages/10.1-your-first-custom-field.html",
+    "prerequisites": [
+      "10"
+    ],
+    "concepts": "text field on articles, display options",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/fields/fields-fields-and-field-groups",
+      "https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-text-field",
+      "https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-parameters"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "10.2",
+    "title": "Field groups and choice fields",
+    "alias": "field-groups-and-choice-fields",
+    "parent": "10",
+    "type": "tutorial",
+    "file": "pages/10.2-field-groups-and-choice-fields.html",
+    "prerequisites": [
+      "10.1"
+    ],
+    "concepts": "field group, list, radio, checkboxes, calendar, media fields",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-list-field",
+      "https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-radio-field",
+      "https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-checkboxes-field",
+      "https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-calendar-field",
+      "https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-media-field",
+      "https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-list-of-images-field",
+      "https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-color-field",
+      "https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-editor-field",
+      "https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-integer-field",
+      "https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-number-field",
+      "https://guide.joomla.org/user-manual/fields/note-field",
+      "https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-textarea-field",
+      "https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-url-field",
+      "https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-user-field",
+      "https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-usergroup-field",
+      "https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-sql-field"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "10.3",
+    "title": "Repeating fields: subform",
+    "alias": "repeating-fields-subform",
+    "parent": "10",
+    "type": "tutorial",
+    "file": "pages/10.3-repeating-fields-subform.html",
+    "prerequisites": [
+      "10.2"
+    ],
+    "concepts": "subform field",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/fields/fields-subforms"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "10.4",
+    "title": "Fields for contacts and users",
+    "alias": "fields-for-contacts-and-users",
+    "parent": "10",
+    "type": "tutorial",
+    "file": "pages/10.4-fields-for-contacts-and-users.html",
+    "prerequisites": [
+      "10.1",
+      "9.1"
+    ],
+    "concepts": "field context, contact form fields, user profile fields",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/fields/fields-fields-and-field-groups"
+    ],
+    "comment": "Existing how-to: https://guide.joomla.org/how-to-guides/contact-custom-fields"
+  },
+  {
+    "number": "10.5",
+    "title": "Show fields your own way: field overrides",
+    "alias": "show-fields-your-own-way-field-overrides",
+    "parent": "10",
+    "type": "tutorial",
+    "file": "pages/10.5-show-fields-your-own-way-field-overrides.html",
+    "prerequisites": [
+      "10.2",
+      "7.6"
+    ],
+    "concepts": "field layout override",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-overrides"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "11",
+    "title": "Users and access",
+    "alias": "users-and-access",
+    "parent": "0",
+    "type": "overview",
+    "file": "pages/11-users-and-access.html",
+    "prerequisites": [
+      "5"
+    ],
+    "concepts": "users, user groups, access levels, permissions (ACL), registration, frontend login",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/users",
+      "https://guide.joomla.org/user-manual/users/users-access-control"
+    ],
+    "comment": "The tutorials overview page already lists user groups and ACL under Site Building."
+  },
+  {
+    "number": "11.1",
+    "title": "Let visitors register and log in",
+    "alias": "let-visitors-register-and-log-in",
+    "parent": "11",
+    "type": "tutorial",
+    "file": "pages/11.1-let-visitors-register-and-log-in.html",
+    "prerequisites": [
+      "6.2",
+      "4.3"
+    ],
+    "concepts": "user registration, activation, login module, login/logout redirect",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/users/users-user-registration",
+      "https://guide.joomla.org/user-manual/users/users-login-and-logout-redirects",
+      "https://guide.joomla.org/user-manual/users/users-user-password-reset",
+      "https://guide.joomla.org/user-manual/modules/modules-enabling-the-login-form-module"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "11.2",
+    "title": "A members-only area",
+    "alias": "a-members-only-area",
+    "parent": "11",
+    "type": "tutorial",
+    "file": "pages/11.2-a-members-only-area.html",
+    "prerequisites": [
+      "11.1",
+      "CM 7.4"
+    ],
+    "concepts": "user group, viewing access level, guest access",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/users/users-access-control",
+      "https://guide.joomla.org/user-manual/users/users-guest-access",
+      "https://guide.joomla.org/user-manual/users/users-changing-user-groups",
+      "https://guide.joomla.org/user-manual/articles/articles-article-access-restriction"
+    ],
+    "comment": "Existing how-to: https://guide.joomla.org/how-to-guides/login-to-read-more"
+  },
+  {
+    "number": "11.3",
+    "title": "Authors who write only in their own category",
+    "alias": "authors-who-write-only-in-their-own-category",
+    "parent": "11",
+    "type": "tutorial",
+    "file": "pages/11.3-authors-who-write-only-in-their-own-category.html",
+    "prerequisites": [
+      "11.2",
+      "CM 7.6"
+    ],
+    "concepts": "permissions, inheritance, frontend editing",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/users/users-access-control",
+      "https://guide.joomla.org/user-manual/articles/articles-article-permissions"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "11.4",
+    "title": "A simpler backend for your editors",
+    "alias": "a-simpler-backend-for-your-editors",
+    "parent": "11",
+    "type": "tutorial",
+    "file": "pages/11.4-a-simpler-backend-for-your-editors.html",
+    "prerequisites": [
+      "11.3"
+    ],
+    "concepts": "custom administrator menu, dashboards, administrator modules, edit screen options",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/menus/menus-adding-a-custom-administrator-menu",
+      "https://guide.joomla.org/user-manual/modules/modules-administrator-modules",
+      "https://guide.joomla.org/user-manual/articles/articles-article-configure-edit-screen"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "11.5",
+    "title": "Safer logins: multi-factor and passkeys",
+    "alias": "safer-logins-multi-factor-and-passkeys",
+    "parent": "11",
+    "type": "tutorial",
+    "file": "pages/11.5-safer-logins-multi-factor-and-passkeys.html",
+    "prerequisites": [
+      "11.1"
+    ],
+    "concepts": "MFA, WebAuthn/passkeys, password rules, user profile",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/users/users-multi-factor-authentication",
+      "https://guide.joomla.org/user-manual/users/users-webauthn-passwordless-login",
+      "https://guide.joomla.org/user-manual/users/users-user-password-security",
+      "https://guide.joomla.org/user-manual/users/users-user-profile"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "12",
+    "title": "Editors",
+    "alias": "editors",
+    "parent": "0",
+    "type": "overview",
+    "file": "pages/12-editors.html",
+    "prerequisites": [
+      "11"
+    ],
+    "concepts": "editor plugins, TinyMCE sets, HTML filters",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/editors",
+      "https://guide.joomla.org/user-manual/editors/editors-content-editors",
+      "https://guide.joomla.org/user-manual/editors/editors-tinymce-plugin",
+      "https://guide.joomla.org/user-manual/editors/editors-codemirror-plugin",
+      "https://guide.joomla.org/user-manual/editors/editors-html-filters"
+    ],
+    "comment": "Tutorials overview page lists editors under Site Building."
+  },
+  {
+    "number": "12.1",
+    "title": "Give editors the right editor buttons",
+    "alias": "give-editors-the-right-editor-buttons",
+    "parent": "12",
+    "type": "tutorial",
+    "file": "pages/12.1-give-editors-the-right-editor-buttons.html",
+    "prerequisites": [
+      "11.3"
+    ],
+    "concepts": "TinyMCE sets per user group",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/editors/editors-tinymce-plugin"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "12.2",
+    "title": "What HTML may editors use?",
+    "alias": "what-html-may-editors-use",
+    "parent": "12",
+    "type": "tutorial",
+    "file": "pages/12.2-what-html-may-editors-use.html",
+    "prerequisites": [
+      "12.1"
+    ],
+    "concepts": "Text Filters, allowed tags (e.g. iframe for a video)",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/editors/editors-html-filters"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "13",
+    "title": "Publishing workflow",
+    "alias": "publishing-workflow",
+    "parent": "0",
+    "type": "overview",
+    "file": "pages/13-publishing-workflow.html",
+    "prerequisites": [
+      "11"
+    ],
+    "concepts": "workflow, stages, transitions",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/workflows",
+      "https://guide.joomla.org/user-manual/workflows/workflows-workflow"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "13.1",
+    "title": "A review step before publishing",
+    "alias": "a-review-step-before-publishing",
+    "parent": "13",
+    "type": "tutorial",
+    "file": "pages/13.1-a-review-step-before-publishing.html",
+    "prerequisites": [
+      "13",
+      "11.3"
+    ],
+    "concepts": "enable workflows, stages, transitions, notification",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/workflows/workflows-workflow",
+      "https://guide.joomla.org/user-manual/workflows/workflows-workflow-example-1",
+      "https://guide.joomla.org/user-manual/workflows/workflows-workflow-example-2"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "14",
+    "title": "A multilingual site",
+    "alias": "a-multilingual-site",
+    "parent": "0",
+    "type": "overview",
+    "file": "pages/14-a-multilingual-site.html",
+    "prerequisites": [
+      "5"
+    ],
+    "concepts": "language packs, content languages, language filter, associations, overrides",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/languages"
+    ],
+    "comment": "Fits the multilingual documentation story at JWC."
+  },
+  {
+    "number": "14.1",
+    "title": "Install a language",
+    "alias": "install-a-language",
+    "parent": "14",
+    "type": "tutorial",
+    "file": "pages/14.1-install-a-language.html",
+    "prerequisites": [
+      "8.1"
+    ],
+    "concepts": "language pack, site and administrator language",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/extensions/extensions-installing-an-extension",
+      "https://guide.joomla.org/user-manual/languages/languages-setup-a-multilingual-site"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "14.2",
+    "title": "Make the site multilingual",
+    "alias": "make-the-site-multilingual",
+    "parent": "14",
+    "type": "tutorial",
+    "file": "pages/14.2-make-the-site-multilingual.html",
+    "prerequisites": [
+      "14.1"
+    ],
+    "concepts": "content languages, language filter, language switcher, home page per language",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/languages/languages-setup-a-multilingual-site",
+      "https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-multilingual-sites"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "14.3",
+    "title": "Link translations: associations",
+    "alias": "link-translations-associations",
+    "parent": "14",
+    "type": "tutorial",
+    "file": "pages/14.3-link-translations-associations.html",
+    "prerequisites": [
+      "14.2"
+    ],
+    "concepts": "multilingual associations",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/languages/languages-multilingual-associations"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "14.4",
+    "title": "Change a text of Joomla: language overrides",
+    "alias": "change-a-text-of-joomla-language-overrides",
+    "parent": "14",
+    "type": "tutorial",
+    "file": "pages/14.4-change-a-text-of-joomla-language-overrides.html",
+    "prerequisites": [
+      "14.1"
+    ],
+    "concepts": "language strings, overrides",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/languages/languages-language-overrides",
+      "https://guide.joomla.org/user-manual/languages/language-fallbacks",
+      "https://guide.joomla.org/user-manual/languages/languages-debugging-a-translation"
+    ],
+    "comment": "Also useful on a single-language site, could move earlier."
+  },
+  {
+    "number": "15",
+    "title": "Search engines",
+    "alias": "search-engines",
+    "parent": "0",
+    "type": "overview",
+    "file": "pages/15-search-engines.html",
+    "prerequisites": [
+      "4.2"
+    ],
+    "concepts": "SEO basics, metadata, robots, sitemap, structured data (schema.org)",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/seo",
+      "https://guide.joomla.org/user-manual/seo/seo-seo-basics"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "15.1",
+    "title": "Robots and site metadata",
+    "alias": "robots-and-site-metadata",
+    "parent": "15",
+    "type": "tutorial",
+    "file": "pages/15.1-robots-and-site-metadata.html",
+    "prerequisites": [
+      "4.2"
+    ],
+    "concepts": "robots.txt, robots meta, site meta description",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/configuration/configuration-robots-txt-file",
+      "https://guide.joomla.org/user-manual/seo/seo-seo-basics"
+    ],
+    "comment": "CM 12.1 covers article metadata."
+  },
+  {
+    "number": "15.2",
+    "title": "Structured data with schema.org",
+    "alias": "structured-data-with-schema-org",
+    "parent": "15",
+    "type": "tutorial",
+    "file": "pages/15.2-structured-data-with-schema-org.html",
+    "prerequisites": [
+      "15"
+    ],
+    "concepts": "schema.org plugins, Organization, article types",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/schema-org",
+      "https://guide.joomla.org/user-manual/schema-org/an-introduction-to-schema-org",
+      "https://guide.joomla.org/user-manual/schema-org/schema-org-system-plugin",
+      "https://guide.joomla.org/user-manual/schema-org/accessing-schema-org-custom-fields",
+      "https://guide.joomla.org/user-manual/schema-org/article-blogposting-type",
+      "https://guide.joomla.org/user-manual/schema-org/article-book-type",
+      "https://guide.joomla.org/user-manual/schema-org/article-event-type",
+      "https://guide.joomla.org/user-manual/schema-org/article-jobposting-type",
+      "https://guide.joomla.org/user-manual/schema-org/article-organization-type",
+      "https://guide.joomla.org/user-manual/schema-org/article-recipe-type"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "15.3",
+    "title": "A sitemap",
+    "alias": "a-sitemap",
+    "parent": "15",
+    "type": "tutorial",
+    "file": "pages/15.3-a-sitemap.html",
+    "prerequisites": [
+      "15.1"
+    ],
+    "concepts": "sitemap",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/seo/seo-using-a-sitemap"
+    ],
+    "comment": "Check what core offers; a tutorial may not fit if this needs a third-party extension."
+  },
+  {
+    "number": "16",
+    "title": "Privacy",
+    "alias": "privacy",
+    "parent": "0",
+    "type": "overview",
+    "file": "pages/16-privacy.html",
+    "prerequisites": [
+      "11"
+    ],
+    "concepts": "privacy consent, privacy requests, cookies",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/privacy",
+      "https://guide.joomla.org/user-manual/privacy/privacy-privacy-outline"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "16.1",
+    "title": "Privacy policy and consent",
+    "alias": "privacy-policy-and-consent",
+    "parent": "16",
+    "type": "tutorial",
+    "file": "pages/16.1-privacy-policy-and-consent.html",
+    "prerequisites": [
+      "11.1"
+    ],
+    "concepts": "privacy consent plugin, privacy policy article, terms",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/privacy/privacy-privacy-setup",
+      "https://guide.joomla.org/user-manual/privacy/privacy-cookie-notification"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "17",
+    "title": "Going live",
+    "alias": "going-live",
+    "parent": "0",
+    "type": "overview",
+    "file": "pages/17-going-live.html",
+    "prerequisites": [
+      "3"
+    ],
+    "concepts": "hosting plan, domain, control panel, FTP, database on the host, HTTPS",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/hosting",
+      "https://guide.joomla.org/user-manual/getting-started/getting-started-hosting-setup",
+      "https://guide.joomla.org/user-manual/hosting/hosting-cpanel-hosting",
+      "https://guide.joomla.org/user-manual/hosting/hosting-auto-installer-installation",
+      "https://guide.joomla.org/user-manual/hosting-notes",
+      "https://guide.joomla.org/user-manual/hosting-notes/hosting-notes-what-is-the-difference-between-a-sub-domain-parked-domain-and-an-add-on-domain-3f",
+      "https://guide.joomla.org/user-manual/hosting-notes/hosting-notes-nginx",
+      "https://guide.joomla.org/user-manual/hosting-notes/hosting-notes-apache-php-handler"
+    ],
+    "comment": "Was chapter 1 \"Hosting: hiring a server\" in the old Site Building tab. Can be done any time after chapter 3."
+  },
+  {
+    "number": "17.1",
+    "title": "Choose a host and get a domain",
+    "alias": "choose-a-host-and-get-a-domain",
+    "parent": "17",
+    "type": "tutorial",
+    "file": "pages/17.1-choose-a-host-and-get-a-domain.html",
+    "prerequisites": [
+      "17"
+    ],
+    "concepts": "hosting requirements checklist, domain name",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/getting-started/getting-started-hosting-setup",
+      "https://guide.joomla.org/user-manual/hosting/hosting-cpanel-hosting"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "17.2",
+    "title": "Move your local site to the host with Akeeba Backup",
+    "alias": "move-your-local-site-to-the-host-with-akeeba-backup",
+    "parent": "17",
+    "type": "tutorial",
+    "file": "pages/17.2-move-your-local-site-to-the-host-with-akeeba-backup.html",
+    "prerequisites": [
+      "17.1",
+      "8.1"
+    ],
+    "concepts": "backup archive, Kickstart, restore to another location, new database details",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/system/system-backup"
+    ],
+    "comment": "Akeeba Backup is a third-party extension; the User Guide \"Backup\" article already describes it."
+  },
+  {
+    "number": "17.3",
+    "title": "Move your site by hand: files, database and configuration.php",
+    "alias": "move-your-site-by-hand-files-database-and-configuration-php",
+    "parent": "17",
+    "type": "how-to guide",
+    "file": "pages/17.3-move-your-site-by-hand-files-database-and-configuration-php.html",
+    "prerequisites": [
+      "17.1"
+    ],
+    "concepts": "FTP / file manager, phpMyAdmin export/import, configuration.php",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/system/system-backup",
+      "https://guide.joomla.org/user-manual/hosting/hosting-moving-the-site-among-directories-sub-directories",
+      "https://guide.joomla.org/user-manual/configuration/configuration-global-configuration"
+    ],
+    "comment": "Core-only alternative to 17.2, as a how-to guide."
+  },
+  {
+    "number": "17.4",
+    "title": "After going live",
+    "alias": "after-going-live",
+    "parent": "17",
+    "type": "tutorial",
+    "file": "pages/17.4-after-going-live.html",
+    "prerequisites": [
+      "17.2"
+    ],
+    "concepts": "HTTPS, www or not, live mail (SMTP), site online, security basics",
+    "existingArticles": [
+      "https://guide.joomla.org/user-manual/security",
+      "https://guide.joomla.org/user-manual/configuration/configuration-adding-www-to-a-url",
+      "https://guide.joomla.org/user-manual/configuration/configuration-smtp-mail-gmail",
+      "https://guide.joomla.org/user-manual/configuration/configuration-site-offline",
+      "https://guide.joomla.org/user-manual/security/security-best-practices",
+      "https://guide.joomla.org/user-manual/security/security-http-headers",
+      "https://guide.joomla.org/user-manual/configuration/configuration-disallow-directory-listing",
+      "https://guide.joomla.org/user-manual/configuration/configuration-disallow-image-hotlinking",
+      "https://guide.joomla.org/user-manual/configuration/configuration-password-protect-directories",
+      "https://guide.joomla.org/user-manual/system/system-top-10-stupidest-administrator-tricks"
+    ],
+    "comment": "Then continue with the Site Maintenance series."
+  }
+]

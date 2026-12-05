@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>10.2 Field groups and choice fields</title>
+	<meta name="description" content="The ride details are on a tab of their own, with a difficulty to choose, a date from a calendar and a route map image.">
+	<meta name="tutorial-tour" content="field-groups-and-choice-fields.json">
+	<meta name="tutorial-tour-steps" content="27">
+</head>
+<body>
+<main>
+<h1>10.2 Field groups and choice fields</h1>
+
+<p>The rides need a few more details: how hard the ride is, when it starts and what the route looks like. One ride
+leader writes "easy", the next "Easy-going" or "not too hard": for the difficulty, the writer should choose rather than
+type. In this tutorial you add these details and put all ride details together on a tab of their own.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:10.1">10.1 Your first custom field</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>The fields <em>Start Location</em> and <em>Distance</em> for the ride categories, and the ride report <em>Around the
+Lakes</em>, from 10.1. An image of a route map in <strong>Content &gt; Media</strong>, or any image to try with.</p>
+
+<h2>Steps</h2>
+<h3>A field group</h3>
+<ol>
+	<li>Click <strong>Content &gt; Field Groups</strong>, then <strong>New</strong>.</li>
+	<li>Type the <strong>Title</strong> <em>Ride Details</em> and click <strong>Save &amp; Close</strong>.</li>
+	<li>Click <strong>Content &gt; Fields</strong> and open <em>Start Location</em>.</li>
+	<li>Choose <em>Ride Details</em> at <strong>Field Group</strong> and click <strong>Save &amp; Close</strong>.</li>
+	<li>Do the same for <em>Distance</em>. <strong>Result:</strong> The column <strong>Field Group</strong> of the list
+	shows <em>Ride Details</em> for both fields.</li>
+</ol>
+
+<h3>Difficulty: a radio field</h3>
+<ol>
+	<li>Click <strong>New</strong>. Type the <strong>Title</strong> <em>Difficulty</em>.</li>
+	<li>Choose <em>Radio (radio)</em> at <strong>Type</strong>. <strong>Result:</strong> The page reloads, with
+	<strong>Radio Values</strong> below.</li>
+	<li>At <strong>Radio Values</strong>, click the <strong>+</strong> and fill in a <strong>Text</strong> and a
+	<strong>Value</strong>; use the <strong>+</strong> of the row to add the next one:
+	<ul>
+		<li><em>Easy</em>, value <em>easy</em></li>
+		<li><em>Medium</em>, value <em>medium</em></li>
+		<li><em>Hard</em>, value <em>hard</em></li>
+	</ul>
+	The text is what people see; the value is what Joomla stores.</li>
+	<li>Choose <em>Ride Details</em> at <strong>Field Group</strong> and the three ride categories at
+	<strong>Category</strong>.</li>
+	<li>Click <strong>Save &amp; New</strong> (the arrow next to <strong>Save &amp; Close</strong>).</li>
+</ol>
+<p>A <em>List</em> field works the same way, but shows a drop-down instead of buttons: better for a long list.
+<em>Checkboxes</em> lets the writer tick more than one, for example the kinds of bike that are welcome.</p>
+
+<h3>Ride Date: a calendar field</h3>
+<ol>
+	<li>Type the <strong>Title</strong> <em>Ride Date</em> and choose <em>Calendar (calendar)</em> at
+	<strong>Type</strong>.</li>
+	<li>Set <strong>Show Time</strong> to <em>Yes</em>: rides start at a set time.</li>
+	<li>Choose <em>Ride Details</em> at <strong>Field Group</strong> and the three ride categories at
+	<strong>Category</strong>, then click <strong>Save &amp; New</strong>.</li>
+</ol>
+
+<h3>Route Map: a media field</h3>
+<ol>
+	<li>Type the <strong>Title</strong> <em>Route Map</em> and choose <em>Media (media)</em> at <strong>Type</strong>.</li>
+	<li>Choose <em>Ride Details</em> at <strong>Field Group</strong> and the three ride categories at
+	<strong>Category</strong>, then click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<figure class="screenshot-todo"><figcaption>Screenshot: Articles: Fields with the five ride fields in the group Ride Details</figcaption></figure>
+
+<h3>Fill in the details</h3>
+<ol>
+	<li>Click <strong>Content &gt; Articles</strong> and open <em>Around the Lakes</em>. <strong>Result:</strong> The tab
+	<strong>Fields</strong> is gone; instead there is a tab <strong>Ride Details</strong> with all five fields.</li>
+	<li>On the tab <strong>Ride Details</strong>:
+	<ul>
+		<li><strong>Difficulty:</strong> click <em>Medium</em></li>
+		<li><strong>Ride Date:</strong> click the calendar icon and pick the date and time of the ride</li>
+		<li><strong>Route Map:</strong> click <strong>Select</strong> and choose the image of the route</li>
+	</ul>
+	</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<figure class="screenshot-todo"><figcaption>Screenshot: the tab Ride Details in the article form</figcaption></figure>
+
+<h3>View the result</h3>
+<ol>
+	<li>View the site and open <em>Around the Lakes</em>. <strong>Result:</strong> The ride details are shown: start
+	location, distance, difficulty <em>Medium</em>, the date and time, and the route map.</li>
+</ol>
+<p>You grouped the ride fields on a tab of their own and added three fields where the writer chooses instead of types: a
+radio field, a calendar and a media field. Every ride now has its details in the same form.</p>
+<p>The new fields show where the default <strong>Automatic Display</strong> puts them, <em>Before Display Content</em>.
+To show them all under the title, set <strong>Automatic Display</strong> to <em>After Title</em> on their tab
+<strong>Options</strong>, as in 10.1.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Field group</strong>: fields that belong together, on a tab of their own in the form.</li>
+	<li><strong>Radio field</strong>: choose one of a few options; <strong>List</strong> and <strong>Checkboxes</strong>
+	are its relatives.</li>
+	<li><strong>Text and value</strong>: what people see and what Joomla stores for an option.</li>
+	<li><strong>Calendar field</strong>: a date, with or without time, picked from a calendar.</li>
+	<li><strong>Media field</strong>: an image chosen from the Media Manager.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-list-field">User Guide: List Field</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-radio-field">User Guide: Radio Field</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-checkboxes-field">User Guide: Checkboxes Field</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-calendar-field">User Guide: Calendar Field</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-media-field">User Guide: Media Field</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-list-of-images-field">User Guide: List of Images Field</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-color-field">User Guide: Colour Field</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-editor-field">User Guide: Editor Field</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-integer-field">User Guide: Integer Field</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-number-field">User Guide: Number Field</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/fields/note-field">User Guide: Note Field</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-textarea-field">User Guide: Text Area Field</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-url-field">User Guide: URL Field</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-user-field">User Guide: User Field</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-usergroup-field">User Guide: User Groups Field</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-sql-field">User Guide: SQL Field</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots of the list of fields, the tab Ride Details and the ride on the site.</li>
+		<li>A route map image for the example site.</li>
+		<li>The tour has not yet been played through in the Playground.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

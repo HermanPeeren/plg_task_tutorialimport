@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>12.2 What HTML may editors use?</title>
+	<meta name="description" content="Registered members keep safe formatting, and only ride leaders may embed a video.">
+	<meta name="tutorial-tour" content="what-html-may-editors-use.json">
+	<meta name="tutorial-tour-steps" content="8">
+</head>
+<body>
+<main>
+<h1>12.2 What HTML may editors use?</h1>
+
+<p>When Rita saves her ride report, her bold text and lists are gone, and so is the video of the ride she pasted in.
+The editor showed them; Joomla removed them on saving. In this tutorial you decide which HTML registered members may
+save, and allow the video only for ride leaders.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:12.1">12.1 Give editors the right editor buttons</a></li>
+</ul>
+
+<h2>Setup</h2>
+<ul>
+	<li>The user group <em>Ride Leaders</em> and the ride leader <em>rita</em> of tutorial 11.3.</li>
+	<li>A ride report by Rita in the category <em>Ride Reports</em>, for instance <em>Autumn Ride through the
+	Woods</em>, published.</li>
+	<li>The embed code of a YouTube or Vimeo video: on the video page, click <strong>Share</strong>, then
+	<strong>Embed</strong>, and copy the code. It starts with <em>&lt;iframe</em>.</li>
+</ul>
+
+<h2>Steps</h2>
+<h3>The text filters</h3>
+<ol>
+	<li>Click <strong>System</strong>, then <strong>Global Configuration</strong>, then the tab <strong>Text
+	Filters</strong>. <strong>Result:</strong> A row per user group, with a <strong>Filter Type</strong>, <strong>Filter
+	Tags</strong> and <strong>Filter Attributes</strong>.</li>
+</ol>
+<p>Most groups have the <em>Default Forbidden List</em>: safe formatting is kept, and dangerous tags such as
+<em>script</em> and <em>iframe</em> are removed. Super Users have <em>No Filtering</em>. The groups
+<em>Public</em> and <em>Registered</em> have <em>No HTML</em>: all HTML is removed. That is why Rita loses her bold
+text: she is in <em>Registered</em>, and Ride Leaders inherits its filter.</p>
+<p>A user who is in several groups gets the filters of all those groups together.</p>
+
+<h3>Safe formatting for members</h3>
+<ol>
+	<li>In the row of <strong>Registered</strong>, set <strong>Filter Type:</strong> <em>Default Forbidden
+	List</em>.</li>
+</ol>
+
+<h3>A video for ride leaders</h3>
+<ol>
+	<li>In the row of <strong>Ride Leaders</strong>, set:
+		<ul>
+			<li><strong>Filter Type:</strong> <em>Allowed List</em></li>
+			<li><strong>Filter Tags:</strong> <em>iframe</em></li>
+		</ul>
+	</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the tab Text Filters, with Default Forbidden List for Registered and Allowed List with
+	iframe for Ride Leaders</figcaption>
+</figure>
+<p>The tags of an allowed list are taken off the forbidden lists of the other groups of the same user. So ride
+leaders get the default forbidden list of Registered, without <em>iframe</em>. Other members still cannot save an
+iframe.</p>
+<p>Why not give Ride Leaders <em>No Filtering</em>? An iframe can show any web page inside your site. Allow only
+what a group needs.</p>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open the site in a private browser window and log in as <em>rita</em>. Open <em>Autumn Ride through the
+	Woods</em> and click the edit button.</li>
+	<li>Click <strong>Toggle Editor</strong> under the editor. <strong>Result:</strong> You see the HTML code of the
+	report.</li>
+	<li>Paste the embed code of the video at the end and click <strong>Toggle Editor</strong> again. Make a word bold.
+	Click <strong>Save</strong>. <strong>Result:</strong> The report shows the video and the bold word.</li>
+	<li>Log out.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the ride report on the site with the embedded video</figcaption>
+</figure>
+<p>Members now keep their formatting, ride leaders can show a video of the ride, and dangerous code is still
+removed. The text filters work the same for every editor: also for a user who chooses <em>CodeMirror</em> or
+<em>None</em> to type HTML directly.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser. In the tour, the
+	ride leader <em>rita</em> has the password <em>ride-leader-rita</em>, and her report <em>Autumn Ride through the
+	Woods</em> is already there.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Text filters</strong>: per user group, which HTML is removed when a text is saved; set in the Global
+	Configuration.</li>
+	<li><strong>Filter types</strong>: <em>Default Forbidden List</em> (remove dangerous tags), <em>Custom Forbidden
+	List</em> (remove the tags you list as well), <em>Allowed List</em> (keep only the tags you list, or, combined with
+	other groups, take them off the forbidden list), <em>No HTML</em> and <em>No Filtering</em>.</li>
+	<li><strong>Allowed tags</strong>: such as <em>iframe</em> for an embedded video; allow them only for the group
+	that needs them.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/editors/editors-html-filters">User Guide: HTML Filters</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots of the tab Text Filters and of the report with the video.</li>
+		<li>Check on a real site, logged in as Rita on the front end, that the iframe and the bold text survive the save
+		(tested here only with the filter code, not through the form).</li>
+		<li>TinyMCE may sandbox or change an iframe of a site other than YouTube or Vimeo: check, and mention it if
+		so.</li>
+		<li>Test the tour in the Joomla Playground.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

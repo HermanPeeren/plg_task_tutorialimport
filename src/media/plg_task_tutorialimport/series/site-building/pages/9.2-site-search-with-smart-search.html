@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>9.2 Site search with Smart Search</title>
+	<meta name="description" content="The club site has a search box on every page and a search page, so visitors find any ride report by a word in it.">
+	<meta name="tutorial-tour" content="site-search-with-smart-search.json">
+	<meta name="tutorial-tour-steps" content="22">
+</head>
+<body>
+<main>
+<h1>9.2 Site search with Smart Search</h1>
+
+<p>After a few seasons the club site holds dozens of ride reports. A member remembers a ride along the lakes, but not
+when it was. In this tutorial you put a search box at the top of every page and add a search page to the menu, so
+visitors find any article by typing a word.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:5.2">5.2 Build the main menu and choose the home page</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>Your site with a few published articles in the categories <em>Planned Rides</em> and <em>Ride Reports</em>, for
+example <em>Around the Lakes</em>, <em>Coffee Ride to the Coast</em> and <em>Spring Classic</em>, with at least two of
+them mentioning the lakes.</p>
+
+<h2>Steps</h2>
+<h3>Build the index</h3>
+<ol>
+	<li>Click <strong>Components &gt; Smart Search &gt; Index</strong>. <strong>Result:</strong> The page <strong>Smart
+	Search: Indexed Content</strong> opens. If it says <em>No content has been indexed.</em>, the search has nothing to
+	search yet.</li>
+	<li>Click <strong>Index</strong> in the toolbar. <strong>Result:</strong> The window <strong>Smart Search
+	Indexer</strong> shows the progress, and then that the indexing process is complete.</li>
+	<li>Close the window. <strong>Result:</strong> The list shows your articles, categories and other content, with their
+	<strong>Type</strong>.</li>
+</ol>
+<p>Smart Search does not look through the articles each time somebody searches; it looks in this index, which is much
+faster. When you save an article, the plugin <em>Content - Smart Search</em> updates the index by itself. After an
+import or other bulk change, click <strong>Index</strong> again.</p>
+<figure class="screenshot-todo"><figcaption>Screenshot: Smart Search: Indexed Content after indexing</figcaption></figure>
+
+<h3>A search box on every page</h3>
+<ol>
+	<li>Click <strong>Content &gt; Site Modules</strong>, then <strong>New</strong>, and choose <strong>Smart
+	Search</strong>.</li>
+	<li>Fill in:
+	<ul>
+		<li><strong>Title:</strong> <em>Search</em></li>
+		<li><strong>Position:</strong> <em>Search [search]</em>, in the group <em>Cassiopeia</em></li>
+		<li><strong>Search Suggestions:</strong> <em>Show</em> (the default): while typing, the box suggests words from the
+		index</li>
+	</ul>
+	</li>
+	<li>Click the tab <strong>Menu Assignment</strong> and choose <strong>On all pages</strong> at <strong>Module
+	Assignment</strong>.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+
+<h3>A search page</h3>
+<ol>
+	<li>Click <strong>Menus &gt; Main Menu</strong>, then <strong>New</strong>.</li>
+	<li>Fill in:
+	<ul>
+		<li><strong>Title:</strong> <em>Search</em></li>
+		<li><strong>Menu Item Type:</strong> <em>Smart Search &gt; Search</em></li>
+	</ul>
+	</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<p>The search box now shows its results on this page, with the options of this menu item. You can also hide the menu
+item from the menu and only use it for the results: see 5.6.</p>
+
+<h3>View the result</h3>
+<ol>
+	<li>View the site. <strong>Result:</strong> The search box is at the top right of every page.</li>
+	<li>Type <em>lakes</em> and press Enter. <strong>Result:</strong> The search page lists <em>Around the Lakes</em> and
+	<em>Spring Classic</em>, each with the start of its text and a link.</li>
+	<li>Click <strong>Search</strong> in the main menu. <strong>Result:</strong> The search page, where visitors can also
+	use <strong>Advanced Search</strong> to search in one category or type of content.</li>
+</ol>
+<figure class="screenshot-todo"><figcaption>Screenshot: the search results for "lakes" on the site</figcaption></figure>
+<p>You built the search index, placed a search module on every page and made a menu item for the search page. Smart
+Search keeps the index up to date when you save content.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Index</strong>: the list of all words of the site's content, in which Smart Search searches.</li>
+	<li><strong>Indexer</strong>: the process that builds or updates the index.</li>
+	<li><strong>Search module</strong>: the Smart Search module, a search box in a module position.</li>
+	<li><strong>Search menu item</strong>: the menu item type <em>Smart Search &gt; Search</em>, the page with the search
+	results.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/smart-search/smart-search-smart-search-quickstart-guide">User Guide: Smart Search Quickstart Guide</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/smart-search/smart-search-smart-search-configuration-options">User Guide: Smart Search Configuration Options</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/smart-search/smart-search-smart-search-frequently-asked-questions">User Guide: Smart Search Frequently Asked Questions</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/smart-search/smart-search-customising-the-smart-search-results-page">User Guide: Customising the Smart Search Results Page</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots of the index and of the search results.</li>
+		<li>Check that 5.6 is the right place to refer to for hidden menu items.</li>
+		<li>The tour has not yet been played through in the Playground; check that the indexer window runs there.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

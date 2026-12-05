@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>5.6 Global, category, menu item and article settings</title>
+	<meta name="description" content="Only the ride reports of the club site show who wrote them, and one writer stays anonymous: set at the global, menu item and article level.">
+	<meta name="tutorial-tour" content="global-category-menu-item-and-article-settings.json">
+	<meta name="tutorial-tour-steps" content="32">
+</head>
+<body>
+<main>
+<h1>5.6 Global, category, menu item and article settings</h1>
+
+<p>Joomla shows extra information with each article: who wrote it, in which category, when it was published, how often
+it was read. The club wants less of that: a news item does not need a writer's name, but a ride report does, because
+the ride leader wrote it. And one ride leader would rather not be named. In this tutorial you arrange all of that, and
+you find out which setting wins when several say something different.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:5.2">5.2 Build the main menu and choose the home page</a></li>
+	<li><a href="sb:5.3">5.3 Submenus</a>: for the menu item Ride Reports.</li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the menu item <em>Ride Reports</em> of <a href="sb:5.3">5.3</a> (a Category Blog of the category Ride
+Reports) and the two articles in that category: <em>Report: Spring Tour</em> and <em>Report: Tulip Ride</em>.</p>
+
+<h2>Steps</h2>
+<h3>Look at the starting point</h3>
+<ol>
+	<li>Open the site and click <strong>Rides</strong>, then <strong>Ride Reports</strong>. <strong>Result:</strong> Each
+		report shows <em>Written by</em> with the name of the writer, and more details such as the category and the hits.</li>
+</ol>
+
+<h3>The global setting</h3>
+<ol>
+	<li>In the Administrator, click <strong>Content &gt; Articles</strong>, then <strong>Options</strong> in the toolbar.
+		<strong>Result:</strong> The options of Articles open on the tab <strong>Articles</strong>. These are the global
+		settings: they count for all articles, unless something else says otherwise.</li>
+	<li>Set <strong>Author</strong> to <strong>Hide</strong>.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+	<li>Reload the Ride Reports page on the site. <strong>Result:</strong> The writers are gone, in the list and in each
+		report you open. The menu item and the articles follow the global setting.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the Articles options, tab Articles, with Author set to Hide.</figcaption>
+</figure>
+
+<h3>The menu item setting</h3>
+<ol>
+	<li>Click <strong>Menus &gt; Main Menu</strong>, then <strong>Ride Reports</strong>.</li>
+	<li>Click the tab <strong>Options</strong>. <strong>Result:</strong> <strong>Author</strong> shows <em>Use Global
+		(Hide)</em>: the menu item takes the global value.</li>
+	<li>Set <strong>Author</strong> to <strong>Show</strong>, then click <strong>Save &amp; Close</strong>.</li>
+	<li>Reload the Ride Reports page. <strong>Result:</strong> The writers are back, in the list and in a report you open
+		from the list. The menu item overrides the global setting. The News page still has no writers.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the menu item Ride Reports, tab Options, with Author set to Show.</figcaption>
+</figure>
+
+<h3>The article setting</h3>
+<ol>
+	<li>Click <strong>Content &gt; Articles</strong>, then <strong>Report: Tulip Ride</strong>.</li>
+	<li>Click the tab <strong>Options</strong>, set <strong>Author</strong> to <strong>Hide</strong> and click
+		<strong>Save &amp; Close</strong>.</li>
+	<li>Reload the Ride Reports page. <strong>Result:</strong> The list still shows the writer of both reports: in a list,
+		the menu item decides.</li>
+	<li>Click <strong>Report: Tulip Ride</strong>. <strong>Result:</strong> On its own page the writer is hidden: there
+		the article overrides the menu item.</li>
+</ol>
+
+<h3>Let the menu item follow the articles</h3>
+<p>The list should follow each article too. Then an article without a value of its own gets the global value, which is
+<em>Hide</em>. So the Spring Tour first gets its own value.</p>
+<ol>
+	<li>In <strong>Content &gt; Articles</strong>, click <strong>Report: Spring Tour</strong>, click the tab
+		<strong>Options</strong>, set <strong>Author</strong> to <strong>Show</strong> and click <strong>Save &amp;
+		Close</strong>.</li>
+	<li>Click <strong>Menus &gt; Main Menu</strong>, then <strong>Ride Reports</strong>, and click the tab
+		<strong>Options</strong>.</li>
+	<li>Set <strong>Author</strong> to <strong>Use Article Settings</strong> and click <strong>Save &amp; Close</strong>.</li>
+</ol>
+
+<h3>View the result</h3>
+<ol>
+	<li>Reload the Ride Reports page. <strong>Result:</strong> The Spring Tour shows its writer; the Tulip Ride does not,
+		in the list and on its own page.
+		<figure class="screenshot-todo">
+			<figcaption>Screenshot: the Ride Reports page with the writer shown for one report and hidden for the other.</figcaption>
+		</figure>
+	</li>
+	<li>Click <strong>News</strong>. <strong>Result:</strong> No writers: the News menu item still uses the global setting.</li>
+</ol>
+<p>A display setting comes from the most specific place that has a value for it: the article, then the menu item, then
+the global options. <em>Use Global</em> passes the value of the level above; <em>Use Article Settings</em> lets a list
+follow each article, and the global value for an article without a value of its own.</p>
+<p>And the category? A category of articles has only a few settings of its own, such as its layout and image, on its
+tab <strong>Options</strong>. The Show and Hide settings of articles are set for the whole site, per menu item and per
+article. Settings per category come back in other places, such as permissions and workflows.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Global settings</strong>: the options of a component (here Articles), for the whole site.</li>
+	<li><strong>Use Global</strong>: a menu item or article takes the global value, shown in brackets.</li>
+	<li><strong>Override</strong>: a menu item or article with its own value replaces the value of the level above.</li>
+	<li><strong>Use Article Settings</strong>: a list follows the setting of each article instead of one value for all.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/articles/articles-article-options">User Guide: Article Options</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/menus/menus-menu-items">User Guide: Menu Items</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>This tutorial replaces Content Management 10.3 Display Options Hierarchy (Article, Category, Menu Item). The CM
+			version should then be replaced by a link to this SB tutorial.</li>
+		<li>The title promises a category level, but in Joomla 6.2 categories have no Show/Hide settings for articles. The
+			text explains this; consider renaming the tutorial to "Global, menu item and article settings", or adding a
+			real category example (for example the category Layout).</li>
+		<li>Screenshots: the Articles options, the Options tab of the menu item, the Ride Reports page.</li>
+		<li>The club may want to hide more details (Category, Hits) globally; decide which, so later tutorials match.</li>
+		<li>The tour has not been run in a Playground yet.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

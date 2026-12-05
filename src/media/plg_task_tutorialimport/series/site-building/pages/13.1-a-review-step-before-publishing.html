@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>13.1 A review step before publishing</title>
+	<meta name="description" content="Ride reports go from Draft to In Review to Published, and the webmaster gets a message when a report waits for review.">
+	<meta name="tutorial-tour" content="a-review-step-before-publishing.json">
+	<meta name="tutorial-tour-steps" content="31">
+</head>
+<body>
+<main>
+<h1>13.1 A review step before publishing</h1>
+
+<p>A ride report must be checked before it goes online: the route, the names, the photos. In this tutorial you give
+the ride reports a workflow. The ride leader writes a draft and, when it is ready, sends it for review. You get a
+message, read the report and publish it.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:13">13 Publishing workflow</a></li>
+	<li><a href="sb:11.3">11.3 Authors who write only in their own category</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the category <em>Ride Reports</em>, the user group <em>Ride Leaders</em> with the permissions
+<em>Create</em> and <em>Edit Own</em> in that category, the menu item <em>Write a Ride Report</em> and the ride
+leader <em>rita</em> of tutorial 11.3.</p>
+
+<h2>Steps</h2>
+<h3>Switch on workflows</h3>
+<ol>
+	<li>Click <strong>Content &gt; Articles</strong>, then <strong>Options</strong>, then the tab
+	<strong>Integration</strong>.</li>
+	<li>Set <strong>Enable Workflow:</strong> <em>Yes</em>.</li>
+	<li>Click <strong>Save &amp; Close</strong>. <strong>Result:</strong> The Content menu has a new item,
+	<strong>Workflows</strong>.</li>
+</ol>
+
+<h3>A workflow with three stages</h3>
+<ol>
+	<li>Click <strong>Content &gt; Workflows</strong>. <strong>Result:</strong> The <em>Basic Workflow</em>, which all
+	articles follow until now.</li>
+	<li>Click <strong>New</strong>, type the name <em>Ride Report Review</em> and click <strong>Save &amp;
+	Close</strong>.</li>
+	<li>In the row of <em>Ride Report Review</em>, click <strong>Stages</strong>. <strong>Result:</strong> Joomla made
+	one stage, <em>Basic Stage</em>.</li>
+	<li>Click <strong>Basic Stage</strong>. The field <strong>Name</strong> shows <em>COM_WORKFLOW_BASIC_STAGE</em>, the
+	language key of Basic Stage. Replace it with <em>Draft</em> and click <strong>Save &amp; Close</strong>.</li>
+	<li>Click <strong>New</strong>, type the name <em>In Review</em> and click <strong>Save &amp; New</strong>.</li>
+	<li>Type the name <em>Published</em> and click <strong>Save &amp; Close</strong>. <strong>Result:</strong> The
+	stages <em>Draft</em>, <em>In Review</em> and <em>Published</em>. Draft is the default stage: new articles start
+	there.</li>
+</ol>
+
+<h3>Submit for review</h3>
+<ol>
+	<li>Click <strong>Content &gt; Workflows</strong>, then <strong>Transitions</strong> in the row of <em>Ride Report
+	Review</em>.</li>
+	<li>Click <strong>New</strong>.
+		<ul>
+			<li><strong>Name:</strong> <em>Submit for Review</em></li>
+			<li><strong>Current Stage:</strong> <em>Draft</em></li>
+			<li><strong>Target Stage:</strong> <em>In Review</em></li>
+		</ul>
+	</li>
+	<li>Click the tab <strong>Notification</strong>. <strong>Send Notification</strong> is <em>Yes</em>. At
+	<strong>Usergroups</strong>, choose <em>Super Users</em>.</li>
+	<li>Click the tab <strong>Permissions</strong>, click <strong>Ride Leaders</strong> and set <strong>Execute
+	Transition:</strong> <em>Allowed</em>.</li>
+	<li>Click <strong>Save &amp; New</strong> (an option under the <strong>Save &amp; Close</strong> button).</li>
+</ol>
+<p>The notification is a private message in the backend: the bell at the top right. If the site can send mail
+(<a href="sb:4.3">4.3 Sending mail from your site</a>), Joomla also sends it by email.</p>
+
+<h3>Publish</h3>
+<ol>
+	<li>On the tab <strong>Transition</strong>:
+		<ul>
+			<li><strong>Name:</strong> <em>Publish</em></li>
+			<li><strong>Current Stage:</strong> <em>In Review</em></li>
+			<li><strong>Target Stage:</strong> <em>Published</em></li>
+		</ul>
+	</li>
+	<li>On the tab <strong>Transition Actions</strong>, set <strong>Publishing State:</strong> <em>Published</em>.</li>
+	<li>On the tab <strong>Notification</strong>, set <strong>Send Notification:</strong> <em>No</em>.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<p>Ride leaders are not allowed to execute <em>Publish</em>: only you, as Super User, can.</p>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the transitions of Ride Report Review, Submit for Review and Publish</figcaption>
+</figure>
+
+<h3>Use the workflow for ride reports</h3>
+<ol>
+	<li>Click <strong>Content &gt; Categories</strong>, then <strong>Ride Reports</strong>, then the tab
+	<strong>Workflow</strong>.</li>
+	<li>At <strong>Workflows</strong>, choose <em>Ride Report Review</em>.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<p>New articles in <em>Ride Reports</em> now start in the stage <em>Draft</em> of Ride Report Review. All other
+categories keep the Basic Workflow.</p>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open the site in a private browser window, log in as <em>rita</em> and click <strong>Write a Ride
+	Report</strong>. Type a title and a short report and click <strong>Save</strong>. <strong>Result:</strong>
+	<em>Article submitted.</em> The report is a draft.</li>
+	<li>Open the report again with the edit button. On the tab <strong>Options</strong>, choose <em>Submit for
+	Review</em> at <strong>Workflow Stage</strong> and click <strong>Save</strong>.</li>
+	<li>In the backend, look at the bell at the top right. <strong>Result:</strong> A private message that Rita's report
+	moved to <em>In Review</em>.</li>
+	<li>Click <strong>Content &gt; Articles</strong>. <strong>Result:</strong> The report is in the stage <em>In
+	Review</em>, unpublished.</li>
+	<li>Click the stage of the report and choose <em>Publish</em>. <strong>Result:</strong> The report is in the stage
+	<em>Published</em> and is published on the site.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the list of articles with the stage of Rita's report, and the transitions to choose</figcaption>
+</figure>
+<p>Ride reports now go through a fixed route, and you are told when one waits for you. The ride leaders decide
+when their draft is ready; you decide when it goes online.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser. In the tour, the
+	ride leader <em>rita</em> has the password <em>ride-leader-rita</em>.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Enable workflows</strong>: workflows for articles are off by default; switch them on in the options of
+	Articles, tab Integration.</li>
+	<li><strong>Stages</strong>: the places on the route of an article; every article is in one stage, and new articles
+	start in the default stage.</li>
+	<li><strong>Transitions</strong>: move an article from one stage to another, can change its publishing state, and
+	have their own permission <em>Execute Transition</em>.</li>
+	<li><strong>Notification</strong>: a transition can send a private message (and an email) to user groups or
+	users.</li>
+	<li><strong>Workflow per category</strong>: each category chooses its workflow on its tab Workflow.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/workflows/workflows-workflow">User Guide: Workflow</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/workflows/workflows-workflow-example-1">User Guide: Workflow Example 1</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/workflows/workflows-workflow-example-2">User Guide: Workflow Example 2</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots of the transitions, the front-end field Workflow Stage and the list of articles with the
+		stages.</li>
+		<li>Check on a real site: the front-end field <strong>Workflow Stage</strong> on the tab Options for Rita, the text
+		of the private message, and the transitions shown when you click the stage in the list.</li>
+		<li>The default stage shows its language key <em>COM_WORKFLOW_BASIC_STAGE</em> in the edit form: check whether
+		this is still so in Joomla 6.2 and report it if so.</li>
+		<li>Do the existing reports in Ride Reports need to be moved to the new workflow? Check what happens to them.</li>
+		<li>Test the tour in the Joomla Playground.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,703 @@
+{
+  "title": "Site Building",
+  "alias": "site-building",
+  "code": "SB",
+  "language": "en-GB",
+  "description": "Tutorials that take you from an empty computer to a live Joomla site.",
+  "tourBaseUrl": "https://joomla-projects.github.io/joomla-playground/?blueprint-url=https://raw.githubusercontent.com/HermanPeeren/plg_task_tutorialimport/main/tours/en/",
+  "links": {
+    "cm": {
+      "1": "https://guide.joomla.org/tutorials/content-management/introduction",
+      "1.1": "https://guide.joomla.org/tutorials/content-management/introduction/admin-login",
+      "1.2": "https://guide.joomla.org/tutorials/content-management/introduction/site-login",
+      "1.3": "https://guide.joomla.org/tutorials/content-management/introduction/viewing-the-site",
+      "2": "https://guide.joomla.org/tutorials/content-management/content-management-first-steps",
+      "2.1": "https://guide.joomla.org/tutorials/content-management/content-management-first-steps/create-an-article-and-menu-item",
+      "2.2": "https://guide.joomla.org/tutorials/content-management/content-management-first-steps/category",
+      "2.3": "https://guide.joomla.org/tutorials/content-management/content-management-first-steps/category-menu-item",
+      "2.4": "https://guide.joomla.org/tutorials/content-management/content-management-first-steps/featured-articles",
+      "2.5": "https://guide.joomla.org/tutorials/content-management/content-management-first-steps/save-to-menu",
+      "3": "https://guide.joomla.org/tutorials/content-management/wysiwyg-editor",
+      "3.1": "https://guide.joomla.org/tutorials/content-management/wysiwyg-editor/bold-italic-and-more",
+      "3.2": "https://guide.joomla.org/tutorials/content-management/wysiwyg-editor/headings",
+      "3.3": "https://guide.joomla.org/tutorials/content-management/wysiwyg-editor/lists",
+      "3.4": "https://guide.joomla.org/tutorials/content-management/wysiwyg-editor/links",
+      "3.5": "https://guide.joomla.org/tutorials/content-management/wysiwyg-editor/tables",
+      "4": "https://guide.joomla.org/tutorials/content-management/content-images",
+      "4.1": "https://guide.joomla.org/tutorials/content-management/content-images/embedding-images-in-article-text",
+      "4.2": "https://guide.joomla.org/tutorials/content-management/content-images/managing-media",
+      "4.3": "https://guide.joomla.org/tutorials/content-management/content-images/intro-image-full-article-image",
+      "5": "https://guide.joomla.org/tutorials/content-management/delete-archive-and-filter-articles",
+      "5.1": "https://guide.joomla.org/tutorials/content-management/delete-archive-and-filter-articles/filter-articles",
+      "5.2": "https://guide.joomla.org/tutorials/content-management/delete-archive-and-filter-articles/delete-articles",
+      "5.3": "https://guide.joomla.org/tutorials/content-management/delete-archive-and-filter-articles/archive-articles",
+      "6": "https://guide.joomla.org/tutorials/content-management/pagination-read-more",
+      "6.1": "https://guide.joomla.org/tutorials/content-management/pagination-read-more/pagination",
+      "6.2": "https://guide.joomla.org/tutorials/content-management/pagination-read-more/read-more",
+      "7": "https://guide.joomla.org/tutorials/content-management/publishing-and-access-restrictions",
+      "7.1": "https://guide.joomla.org/tutorials/content-management/publishing-and-access-restrictions/publishing-articles-and-categories",
+      "7.2": "https://guide.joomla.org/tutorials/content-management/publishing-and-access-restrictions/publishing-menu-items",
+      "7.3": "https://guide.joomla.org/tutorials/content-management/publishing-and-access-restrictions/timed-publishing",
+      "7.4": "https://guide.joomla.org/tutorials/content-management/publishing-and-access-restrictions/view-access-restrictions",
+      "7.5": "https://guide.joomla.org/tutorials/content-management/publishing-and-access-restrictions/locking-an-article",
+      "7.6": "https://guide.joomla.org/tutorials/content-management/publishing-and-access-restrictions/article-permissions",
+      "8": "https://guide.joomla.org/tutorials/content-management/urls",
+      "8.1": "https://guide.joomla.org/tutorials/content-management/urls/sef-urls",
+      "8.2": "https://guide.joomla.org/tutorials/content-management/urls/article-urls",
+      "9": "https://guide.joomla.org/tutorials/content-management/modules-positions-menus",
+      "9.1": "https://guide.joomla.org/tutorials/content-management/modules-positions-menus/custom-module",
+      "9.2": "https://guide.joomla.org/tutorials/content-management/modules-positions-menus/menu-item-modules",
+      "10": "https://guide.joomla.org/tutorials/content-management/menus",
+      "10.1": "https://guide.joomla.org/tutorials/content-management/menus/submenus",
+      "10.2": "https://guide.joomla.org/tutorials/content-management/menus/split-menus",
+      "10.3": "https://guide.joomla.org/tutorials/content-management/menus/display-options-hierarchy-article-category-menu-item",
+      "10.4": "https://guide.joomla.org/tutorials/content-management/menus/adding-a-new-menu",
+      "11": "https://guide.joomla.org/tutorials/content-management/tags",
+      "11.1": "https://guide.joomla.org/tutorials/content-management/tags/content-tags",
+      "12": "https://guide.joomla.org/tutorials/content-management/metadata",
+      "12.1": "https://guide.joomla.org/tutorials/content-management/metadata/article-metadata"
+    }
+  },
+  "items": [
+    {
+      "number": "0",
+      "title": "Site Building",
+      "alias": "site-building",
+      "parent": null,
+      "type": "overview + reference",
+      "file": "pages/0-site-building.html"
+    },
+    {
+      "number": "1",
+      "title": "What does a website need?",
+      "alias": "what-does-a-website-need",
+      "parent": "0",
+      "type": "overview",
+      "file": "pages/1-what-does-a-website-need.html"
+    },
+    {
+      "number": "1.1",
+      "title": "Take a look at a Joomla site (optional)",
+      "alias": "take-a-look-at-a-joomla-site",
+      "parent": "1",
+      "type": "tutorial",
+      "file": "pages/1.1-take-a-look-at-a-joomla-site.html"
+    },
+    {
+      "number": "1.2",
+      "title": "Plan your example site",
+      "alias": "plan-your-example-site",
+      "parent": "1",
+      "type": "tutorial",
+      "file": "pages/1.2-plan-your-example-site.html"
+    },
+    {
+      "number": "2",
+      "title": "A web server on your own computer",
+      "alias": "a-web-server-on-your-own-computer",
+      "parent": "0",
+      "type": "overview",
+      "file": "pages/2-a-web-server-on-your-own-computer.html"
+    },
+    {
+      "number": "2.1",
+      "title": "Set up a local server",
+      "alias": "set-up-a-local-server",
+      "parent": "2",
+      "type": "tutorial",
+      "file": "pages/2.1-set-up-a-local-server.html"
+    },
+    {
+      "number": "2.1a",
+      "title": "Windows",
+      "alias": "windows",
+      "parent": "2.1",
+      "type": "tutorial tab",
+      "file": "pages/2.1a-windows.html"
+    },
+    {
+      "number": "2.1b",
+      "title": "macOS",
+      "alias": "macos",
+      "parent": "2.1",
+      "type": "tutorial tab",
+      "file": "pages/2.1b-macos.html"
+    },
+    {
+      "number": "2.1c",
+      "title": "Linux",
+      "alias": "linux",
+      "parent": "2.1",
+      "type": "tutorial tab",
+      "file": "pages/2.1c-linux.html"
+    },
+    {
+      "number": "2.2",
+      "title": "Create a database for your site",
+      "alias": "create-a-database-for-your-site",
+      "parent": "2",
+      "type": "tutorial",
+      "file": "pages/2.2-create-a-database-for-your-site.html"
+    },
+    {
+      "number": "3",
+      "title": "Installing Joomla",
+      "alias": "installing-joomla",
+      "parent": "0",
+      "type": "overview",
+      "file": "pages/3-installing-joomla.html"
+    },
+    {
+      "number": "3.1",
+      "title": "Download and install Joomla",
+      "alias": "download-and-install-joomla",
+      "parent": "3",
+      "type": "tutorial",
+      "file": "pages/3.1-download-and-install-joomla.html"
+    },
+    {
+      "number": "3.2",
+      "title": "Find your way in the Administrator",
+      "alias": "find-your-way-in-the-administrator",
+      "parent": "3",
+      "type": "tutorial",
+      "file": "pages/3.2-find-your-way-in-the-administrator.html"
+    },
+    {
+      "number": "4",
+      "title": "Basic configuration",
+      "alias": "basic-configuration",
+      "parent": "0",
+      "type": "overview",
+      "file": "pages/4-basic-configuration.html"
+    },
+    {
+      "number": "4.1",
+      "title": "Name your site and put it offline while you build",
+      "alias": "name-your-site-and-put-it-offline-while-you-build",
+      "parent": "4",
+      "type": "tutorial",
+      "file": "pages/4.1-name-your-site-and-put-it-offline-while-you-build.html"
+    },
+    {
+      "number": "4.2",
+      "title": "Friendly URLs",
+      "alias": "friendly-urls",
+      "parent": "4",
+      "type": "tutorial",
+      "file": "pages/4.2-friendly-urls.html"
+    },
+    {
+      "number": "4.3",
+      "title": "Sending mail from your site",
+      "alias": "sending-mail-from-your-site",
+      "parent": "4",
+      "type": "tutorial",
+      "file": "pages/4.3-sending-mail-from-your-site.html"
+    },
+    {
+      "number": "5",
+      "title": "The structure of your site: categories and menus",
+      "alias": "the-structure-of-your-site-categories-and-menus",
+      "parent": "0",
+      "type": "overview",
+      "file": "pages/5-the-structure-of-your-site-categories-and-menus.html"
+    },
+    {
+      "number": "5.1",
+      "title": "Build the category tree",
+      "alias": "build-the-category-tree",
+      "parent": "5",
+      "type": "tutorial",
+      "file": "pages/5.1-build-the-category-tree.html"
+    },
+    {
+      "number": "5.2",
+      "title": "Build the main menu and choose the home page",
+      "alias": "build-the-main-menu-and-choose-the-home-page",
+      "parent": "5",
+      "type": "tutorial",
+      "file": "pages/5.2-build-the-main-menu-and-choose-the-home-page.html"
+    },
+    {
+      "number": "5.3",
+      "title": "Submenus",
+      "alias": "submenus",
+      "parent": "5",
+      "type": "tutorial",
+      "file": "pages/5.3-submenus.html"
+    },
+    {
+      "number": "5.4",
+      "title": "Adding another menu",
+      "alias": "adding-another-menu",
+      "parent": "5",
+      "type": "tutorial",
+      "file": "pages/5.4-adding-another-menu.html"
+    },
+    {
+      "number": "5.5",
+      "title": "Split menu",
+      "alias": "split-menu",
+      "parent": "5",
+      "type": "tutorial",
+      "file": "pages/5.5-split-menu.html"
+    },
+    {
+      "number": "5.6",
+      "title": "Global, category, menu item and article settings",
+      "alias": "global-category-menu-item-and-article-settings",
+      "parent": "5",
+      "type": "tutorial",
+      "file": "pages/5.6-global-category-menu-item-and-article-settings.html"
+    },
+    {
+      "number": "5.7",
+      "title": "Menu items for archived articles and redirects",
+      "alias": "menu-items-for-archived-articles-and-redirects",
+      "parent": "5",
+      "type": "tutorial",
+      "file": "pages/5.7-menu-items-for-archived-articles-and-redirects.html"
+    },
+    {
+      "number": "6",
+      "title": "Modules and module positions",
+      "alias": "modules-and-module-positions",
+      "parent": "0",
+      "type": "overview",
+      "file": "pages/6-modules-and-module-positions.html"
+    },
+    {
+      "number": "6.1",
+      "title": "Find the module positions of your template",
+      "alias": "find-the-module-positions-of-your-template",
+      "parent": "6",
+      "type": "tutorial",
+      "file": "pages/6.1-find-the-module-positions-of-your-template.html"
+    },
+    {
+      "number": "6.2",
+      "title": "Core site modules for your example site",
+      "alias": "core-site-modules-for-your-example-site",
+      "parent": "6",
+      "type": "tutorial",
+      "file": "pages/6.2-core-site-modules-for-your-example-site.html"
+    },
+    {
+      "number": "6.3",
+      "title": "A module inside an article",
+      "alias": "a-module-inside-an-article",
+      "parent": "6",
+      "type": "tutorial",
+      "file": "pages/6.3-a-module-inside-an-article.html"
+    },
+    {
+      "number": "7",
+      "title": "The look of your site: templates",
+      "alias": "the-look-of-your-site-templates",
+      "parent": "0",
+      "type": "overview",
+      "file": "pages/7-the-look-of-your-site-templates.html"
+    },
+    {
+      "number": "7.1",
+      "title": "Cassiopeia: logo, colours and fonts",
+      "alias": "cassiopeia-logo-colours-and-fonts",
+      "parent": "7",
+      "type": "tutorial",
+      "file": "pages/7.1-cassiopeia-logo-colours-and-fonts.html"
+    },
+    {
+      "number": "7.2",
+      "title": "Your own CSS: user.css",
+      "alias": "your-own-css-user-css",
+      "parent": "7",
+      "type": "tutorial",
+      "file": "pages/7.2-your-own-css-user-css.html"
+    },
+    {
+      "number": "7.3",
+      "title": "A favicon for your site",
+      "alias": "a-favicon-for-your-site",
+      "parent": "7",
+      "type": "tutorial",
+      "file": "pages/7.3-a-favicon-for-your-site.html"
+    },
+    {
+      "number": "7.4",
+      "title": "A different style for the home page",
+      "alias": "a-different-style-for-the-home-page",
+      "parent": "7",
+      "type": "tutorial",
+      "file": "pages/7.4-a-different-style-for-the-home-page.html"
+    },
+    {
+      "number": "7.5",
+      "title": "A child template",
+      "alias": "a-child-template",
+      "parent": "7",
+      "type": "tutorial",
+      "file": "pages/7.5-a-child-template.html"
+    },
+    {
+      "number": "7.6",
+      "title": "Change the output: a template override",
+      "alias": "change-the-output-a-template-override",
+      "parent": "7",
+      "type": "tutorial",
+      "file": "pages/7.6-change-the-output-a-template-override.html"
+    },
+    {
+      "number": "7.7",
+      "title": "Alternative layouts",
+      "alias": "alternative-layouts",
+      "parent": "7",
+      "type": "tutorial",
+      "file": "pages/7.7-alternative-layouts.html"
+    },
+    {
+      "number": "8",
+      "title": "Extensions",
+      "alias": "extensions",
+      "parent": "0",
+      "type": "overview",
+      "file": "pages/8-extensions.html"
+    },
+    {
+      "number": "8.1",
+      "title": "Install an extension",
+      "alias": "install-an-extension",
+      "parent": "8",
+      "type": "tutorial",
+      "file": "pages/8.1-install-an-extension.html"
+    },
+    {
+      "number": "8.2",
+      "title": "Plugins: switch features on and off",
+      "alias": "plugins-switch-features-on-and-off",
+      "parent": "8",
+      "type": "tutorial",
+      "file": "pages/8.2-plugins-switch-features-on-and-off.html"
+    },
+    {
+      "number": "8.3",
+      "title": "Is this extension safe?",
+      "alias": "is-this-extension-safe",
+      "parent": "8",
+      "type": "tutorial",
+      "file": "pages/8.3-is-this-extension-safe.html"
+    },
+    {
+      "number": "8.4",
+      "title": "Install a ready-made template",
+      "alias": "install-a-ready-made-template",
+      "parent": "8",
+      "type": "tutorial",
+      "file": "pages/8.4-install-a-ready-made-template.html"
+    },
+    {
+      "number": "9",
+      "title": "More than articles: core components",
+      "alias": "more-than-articles-core-components",
+      "parent": "0",
+      "type": "overview",
+      "file": "pages/9-more-than-articles-core-components.html"
+    },
+    {
+      "number": "9.1",
+      "title": "A contact page with a contact form",
+      "alias": "a-contact-page-with-a-contact-form",
+      "parent": "9",
+      "type": "tutorial",
+      "file": "pages/9.1-a-contact-page-with-a-contact-form.html"
+    },
+    {
+      "number": "9.2",
+      "title": "Site search with Smart Search",
+      "alias": "site-search-with-smart-search",
+      "parent": "9",
+      "type": "tutorial",
+      "file": "pages/9.2-site-search-with-smart-search.html"
+    },
+    {
+      "number": "9.3",
+      "title": "Banners",
+      "alias": "banners",
+      "parent": "9",
+      "type": "tutorial",
+      "file": "pages/9.3-banners.html"
+    },
+    {
+      "number": "9.4",
+      "title": "News feeds",
+      "alias": "news-feeds",
+      "parent": "9",
+      "type": "tutorial",
+      "file": "pages/9.4-news-feeds.html"
+    },
+    {
+      "number": "10",
+      "title": "Custom fields",
+      "alias": "custom-fields",
+      "parent": "0",
+      "type": "overview",
+      "file": "pages/10-custom-fields.html"
+    },
+    {
+      "number": "10.1",
+      "title": "Your first custom field",
+      "alias": "your-first-custom-field",
+      "parent": "10",
+      "type": "tutorial",
+      "file": "pages/10.1-your-first-custom-field.html"
+    },
+    {
+      "number": "10.2",
+      "title": "Field groups and choice fields",
+      "alias": "field-groups-and-choice-fields",
+      "parent": "10",
+      "type": "tutorial",
+      "file": "pages/10.2-field-groups-and-choice-fields.html"
+    },
+    {
+      "number": "10.3",
+      "title": "Repeating fields: subform",
+      "alias": "repeating-fields-subform",
+      "parent": "10",
+      "type": "tutorial",
+      "file": "pages/10.3-repeating-fields-subform.html"
+    },
+    {
+      "number": "10.4",
+      "title": "Fields for contacts and users",
+      "alias": "fields-for-contacts-and-users",
+      "parent": "10",
+      "type": "tutorial",
+      "file": "pages/10.4-fields-for-contacts-and-users.html"
+    },
+    {
+      "number": "10.5",
+      "title": "Show fields your own way: field overrides",
+      "alias": "show-fields-your-own-way-field-overrides",
+      "parent": "10",
+      "type": "tutorial",
+      "file": "pages/10.5-show-fields-your-own-way-field-overrides.html"
+    },
+    {
+      "number": "11",
+      "title": "Users and access",
+      "alias": "users-and-access",
+      "parent": "0",
+      "type": "overview",
+      "file": "pages/11-users-and-access.html"
+    },
+    {
+      "number": "11.1",
+      "title": "Let visitors register and log in",
+      "alias": "let-visitors-register-and-log-in",
+      "parent": "11",
+      "type": "tutorial",
+      "file": "pages/11.1-let-visitors-register-and-log-in.html"
+    },
+    {
+      "number": "11.2",
+      "title": "A members-only area",
+      "alias": "a-members-only-area",
+      "parent": "11",
+      "type": "tutorial",
+      "file": "pages/11.2-a-members-only-area.html"
+    },
+    {
+      "number": "11.3",
+      "title": "Authors who write only in their own category",
+      "alias": "authors-who-write-only-in-their-own-category",
+      "parent": "11",
+      "type": "tutorial",
+      "file": "pages/11.3-authors-who-write-only-in-their-own-category.html"
+    },
+    {
+      "number": "11.4",
+      "title": "A simpler backend for your editors",
+      "alias": "a-simpler-backend-for-your-editors",
+      "parent": "11",
+      "type": "tutorial",
+      "file": "pages/11.4-a-simpler-backend-for-your-editors.html"
+    },
+    {
+      "number": "11.5",
+      "title": "Safer logins: multi-factor and passkeys",
+      "alias": "safer-logins-multi-factor-and-passkeys",
+      "parent": "11",
+      "type": "tutorial",
+      "file": "pages/11.5-safer-logins-multi-factor-and-passkeys.html"
+    },
+    {
+      "number": "12",
+      "title": "Editors",
+      "alias": "editors",
+      "parent": "0",
+      "type": "overview",
+      "file": "pages/12-editors.html"
+    },
+    {
+      "number": "12.1",
+      "title": "Give editors the right editor buttons",
+      "alias": "give-editors-the-right-editor-buttons",
+      "parent": "12",
+      "type": "tutorial",
+      "file": "pages/12.1-give-editors-the-right-editor-buttons.html"
+    },
+    {
+      "number": "12.2",
+      "title": "What HTML may editors use?",
+      "alias": "what-html-may-editors-use",
+      "parent": "12",
+      "type": "tutorial",
+      "file": "pages/12.2-what-html-may-editors-use.html"
+    },
+    {
+      "number": "13",
+      "title": "Publishing workflow",
+      "alias": "publishing-workflow",
+      "parent": "0",
+      "type": "overview",
+      "file": "pages/13-publishing-workflow.html"
+    },
+    {
+      "number": "13.1",
+      "title": "A review step before publishing",
+      "alias": "a-review-step-before-publishing",
+      "parent": "13",
+      "type": "tutorial",
+      "file": "pages/13.1-a-review-step-before-publishing.html"
+    },
+    {
+      "number": "14",
+      "title": "A multilingual site",
+      "alias": "a-multilingual-site",
+      "parent": "0",
+      "type": "overview",
+      "file": "pages/14-a-multilingual-site.html"
+    },
+    {
+      "number": "14.1",
+      "title": "Install a language",
+      "alias": "install-a-language",
+      "parent": "14",
+      "type": "tutorial",
+      "file": "pages/14.1-install-a-language.html"
+    },
+    {
+      "number": "14.2",
+      "title": "Make the site multilingual",
+      "alias": "make-the-site-multilingual",
+      "parent": "14",
+      "type": "tutorial",
+      "file": "pages/14.2-make-the-site-multilingual.html"
+    },
+    {
+      "number": "14.3",
+      "title": "Link translations: associations",
+      "alias": "link-translations-associations",
+      "parent": "14",
+      "type": "tutorial",
+      "file": "pages/14.3-link-translations-associations.html"
+    },
+    {
+      "number": "14.4",
+      "title": "Change a text of Joomla: language overrides",
+      "alias": "change-a-text-of-joomla-language-overrides",
+      "parent": "14",
+      "type": "tutorial",
+      "file": "pages/14.4-change-a-text-of-joomla-language-overrides.html"
+    },
+    {
+      "number": "15",
+      "title": "Search engines",
+      "alias": "search-engines",
+      "parent": "0",
+      "type": "overview",
+      "file": "pages/15-search-engines.html"
+    },
+    {
+      "number": "15.1",
+      "title": "Robots and site metadata",
+      "alias": "robots-and-site-metadata",
+      "parent": "15",
+      "type": "tutorial",
+      "file": "pages/15.1-robots-and-site-metadata.html"
+    },
+    {
+      "number": "15.2",
+      "title": "Structured data with schema.org",
+      "alias": "structured-data-with-schema-org",
+      "parent": "15",
+      "type": "tutorial",
+      "file": "pages/15.2-structured-data-with-schema-org.html"
+    },
+    {
+      "number": "15.3",
+      "title": "A sitemap",
+      "alias": "a-sitemap",
+      "parent": "15",
+      "type": "tutorial",
+      "file": "pages/15.3-a-sitemap.html"
+    },
+    {
+      "number": "16",
+      "title": "Privacy",
+      "alias": "privacy",
+      "parent": "0",
+      "type": "overview",
+      "file": "pages/16-privacy.html"
+    },
+    {
+      "number": "16.1",
+      "title": "Privacy policy and consent",
+      "alias": "privacy-policy-and-consent",
+      "parent": "16",
+      "type": "tutorial",
+      "file": "pages/16.1-privacy-policy-and-consent.html"
+    },
+    {
+      "number": "17",
+      "title": "Going live",
+      "alias": "going-live",
+      "parent": "0",
+      "type": "overview",
+      "file": "pages/17-going-live.html"
+    },
+    {
+      "number": "17.1",
+      "title": "Choose a host and get a domain",
+      "alias": "choose-a-host-and-get-a-domain",
+      "parent": "17",
+      "type": "tutorial",
+      "file": "pages/17.1-choose-a-host-and-get-a-domain.html"
+    },
+    {
+      "number": "17.2",
+      "title": "Move your local site to the host with Akeeba Backup",
+      "alias": "move-your-local-site-to-the-host-with-akeeba-backup",
+      "parent": "17",
+      "type": "tutorial",
+      "file": "pages/17.2-move-your-local-site-to-the-host-with-akeeba-backup.html"
+    },
+    {
+      "number": "17.3",
+      "title": "Move your site by hand: files, database and configuration.php",
+      "alias": "move-your-site-by-hand-files-database-and-configuration-php",
+      "parent": "17",
+      "type": "how-to guide",
+      "file": "pages/17.3-move-your-site-by-hand-files-database-and-configuration-php.html"
+    },
+    {
+      "number": "17.4",
+      "title": "After going live",
+      "alias": "after-going-live",
+      "parent": "17",
+      "type": "tutorial",
+      "file": "pages/17.4-after-going-live.html"
+    }
+  ]
+}

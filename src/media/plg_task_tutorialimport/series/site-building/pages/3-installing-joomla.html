@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>3 Installing Joomla</title>
+	<meta name="description" content="What happens when you install Joomla, and how you find your way in the Administrator of the new site.">
+</head>
+<body>
+<main>
+<h1>3 Installing Joomla</h1>
+
+<p>Your computer runs a web server and has an empty database. In this chapter you put Joomla on it: the Greenway Cycling
+Club site gets its name, its first user, and its first pages. Then you look around in the Administrator, where you build
+the rest of the site.</p>
+
+<h2>After this chapter</h2>
+<ul>
+	<li>Joomla runs on your computer, at <code>http://localhost/greenway</code>.</li>
+	<li>You can log in to the Administrator as the Super User of the site.</li>
+	<li>You can find the dashboards, the help and the guided tours of the Administrator.</li>
+	<li>You can also do the <a href="cm:1">Content Management</a> tutorials on this site.</li>
+</ul>
+
+<h2>What happens when you install Joomla</h2>
+<ol>
+	<li>You download the <strong>Joomla package</strong>: a zip file with all the files of Joomla.</li>
+	<li>You unpack it into a folder in the document root of your web server, for example <code>greenway</code>.</li>
+	<li>You open that folder in your browser. Joomla sees that it is not installed yet and starts the
+	<strong>web installer</strong>: a few pages where you fill in the name of the site, your login details and the
+	database details.</li>
+	<li>The installer creates the <strong>tables</strong> of Joomla in your database. All table names start with the same
+	random <strong>table prefix</strong>, such as <code>x7k2a_</code>, so that several sites can share one database.</li>
+	<li>It creates the first user, the <strong>Super User</strong>: the account that may do everything on the site.</li>
+	<li>It writes the file <strong>configuration.php</strong> in the folder of the site. This file holds the site name,
+	the database details (including the password) and other settings; Joomla reads it on every page.</li>
+	<li>It deletes the folder <code>installation</code>. From then on the site shows its home page.</li>
+</ol>
+
+<h2>Tutorials in this chapter</h2>
+<ul>
+	<li><a href="sb:3.1">3.1 Download and install Joomla</a></li>
+	<li><a href="sb:3.2">3.2 Find your way in the Administrator</a></li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/getting-started/getting-started-installing-joomla">User Guide: Installing Joomla</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/hosting-notes/hosting-notes-optional-technical-requirements">User Guide: Optional Technical Requirements</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>A diagram of the installation (zip, folder, installer, database tables with prefix, configuration.php) would help; it can reuse the style of the diagram in chapter 1.</li>
+		<li>Check on a fresh Joomla 6 install that the installer removes the <code>installation</code> folder by itself (in development builds it offers a button for it instead).</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

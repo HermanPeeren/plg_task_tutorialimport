@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>7.2 Your own CSS: user.css</title>
+	<meta name="description" content="The club site turns green, the box Latest News gets a green line on top, and Rides in the main menu gets a calendar icon.">
+	<meta name="tutorial-tour" content="your-own-css-user-css.json">
+	<meta name="tutorial-tour-steps" content="24">
+</head>
+<body>
+<main>
+<h1>7.2 Your own CSS: user.css</h1>
+
+<p>Green is the colour of the club: the jerseys are green, the logo is green. The two colour themes of Cassiopeia are
+blue and purple. In this tutorial you make the header and the links of the site green, you mark the box with the
+latest news with a green line, and you put a small calendar before <em>Rides</em> in the main menu.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:7.1">7.1 Cassiopeia: logo, colours and fonts</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the club site of <a href="sb:7.1">7.1</a>, with the module <em>Latest News</em> of
+<a href="sb:6.2">6.2</a> and the menu item <em>Rides</em> in the Main Menu.</p>
+
+<h2>Steps</h2>
+<h3>Make the file user.css</h3>
+<ol>
+	<li>Click <strong>System</strong>, then <strong>Site Templates</strong> in the box <strong>Templates</strong>.</li>
+	<li>Click <strong>Cassiopeia Details and Files</strong>. <strong>Result:</strong> The page <em>Templates: Customise
+		(Cassiopeia)</em>. On the left are two folders: <em>/templates/cassiopeia</em> with the files that make the
+		page, and <em>/media/templates/site/cassiopeia</em> with its CSS, JavaScript and images.</li>
+	<li>Click <strong>New File</strong> in the toolbar. <strong>Result:</strong> The window <em>Create or Upload a new
+		file.</em> opens.</li>
+	<li>In the folder tree of the window, click <strong>/media/templates/site/cassiopeia</strong>, then the folder
+		<strong>css</strong>.</li>
+	<li>Fill in:
+		<ul>
+			<li><strong>File Name</strong>: <em>user</em></li>
+			<li><strong>File Type</strong>: <em>.css</em></li>
+		</ul>
+	</li>
+	<li>Click <strong>Create</strong>. <strong>Result:</strong> The message <em>File created.</em> The empty file
+		user.css is open in the editor.</li>
+	<li>Type or copy this into the editor:
+<pre>:root {
+  --cassiopeia-color-primary: #1f7a3d;
+  --cassiopeia-color-link: #1f7a3d;
+  --cassiopeia-color-hover: #145228;
+  --link-color: #1f7a3d;
+  --link-color-rgb: 31, 122, 61;
+  --link-hover-color: #145228;
+  --link-hover-color-rgb: 20, 82, 40;
+}
+
+.greenway-news {
+  border-top: 4px solid #1f7a3d;
+}</pre>
+		The first part sets the colours that Cassiopeia uses for the header, the buttons and the links. The second part
+		is a rule for the CSS class <em>greenway-news</em>, which you give to a module below.</li>
+	<li>Click <strong>Save &amp; Close</strong>. <strong>Result:</strong> The message <em>File saved.</em></li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the file user.css in the editor of the Template Manager, with the folder tree on the left.</figcaption>
+</figure>
+<p>Cassiopeia loads a file <em>user.css</em> from its css folder after its own CSS, if the file is there. Your rules
+win, and because user.css is not one of the files of Joomla, an update leaves it alone.</p>
+
+<h3>A CSS class for a module</h3>
+<ol>
+	<li>Click <strong>Content &gt; Site Modules</strong>, then <strong>Latest News</strong>.</li>
+	<li>Click the tab <strong>Advanced</strong>.</li>
+	<li>At <strong>Module Class</strong>, type <em>greenway-news</em>.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<p>The module now has the class <em>greenway-news</em> in its HTML, so the rule in user.css applies to it, and only to
+it.</p>
+
+<h3>An icon in the menu</h3>
+<ol>
+	<li>Click <strong>Menus &gt; Main Menu</strong>, then <strong>Rides</strong>.</li>
+	<li>Click the tab <strong>Link Type</strong>.</li>
+	<li>At <strong>Link Icon Class</strong>, type <em>icon-calendar</em>.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<p>Joomla comes with a set of icons that you use with a class such as <em>icon-calendar</em>, <em>icon-users</em> or
+<em>icon-envelope</em>. The User Guide page <em>Standard Icons</em> lists them all.</p>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open the site. If the colours do not change, reload the page while holding Shift: the browser may still have the
+		old CSS. <strong>Result:</strong> The header and the links are green.</li>
+	<li>Look at the box <em>Latest News</em> on the right. <strong>Result:</strong> It has a green line on top; the other
+		boxes do not.</li>
+	<li>Look at the main menu. <strong>Result:</strong> <em>Rides</em> has a calendar before it.
+		<figure class="screenshot-todo">
+			<figcaption>Screenshot: the home page in green, with the green line on Latest News and the calendar icon before Rides.</figcaption>
+		</figure>
+	</li>
+</ol>
+<p>You added CSS of your own in user.css, gave a module a CSS class so that a rule applies to that module only, and gave
+a menu item an icon.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>user.css</strong>: a file of your own, css/user.css in the media folder of the template, that Cassiopeia
+		loads after its own CSS; updates do not overwrite it.</li>
+	<li><strong>CSS class on a module</strong>: the field <strong>Module Class</strong> on the tab
+		<strong>Advanced</strong> adds a class to the HTML of the module, so CSS can style that module alone.</li>
+	<li><strong>CSS class on a menu item</strong>: on the tab <strong>Link Type</strong> of a menu item you can also give
+		the link a class (<strong>Link Class</strong>) or an icon (<strong>Link Icon Class</strong>).</li>
+	<li><strong>Icons</strong>: Joomla’s standard icons, shown with a class such as <em>icon-calendar</em>.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/templates/templates-cassiopeia-template-customisation">User Guide: Cassiopeia Template Customisation</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/templates/template-tips-module-and-menu-styles">User Guide: Module and Menu Styles</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/modules/modules-module-styles">User Guide: Module Styles</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/templates/standard-icons">User Guide: Standard Icons</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots: user.css in the editor, the home page with the new colours, the line and the icon.</li>
+		<li>In <a href="sb:7.5">7.5</a> the site moves to a child template; check whether user.css should then move to the
+			child (the child falls back to the user.css of Cassiopeia).</li>
+		<li>The guided tour is not yet tested in the Joomla Playground.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

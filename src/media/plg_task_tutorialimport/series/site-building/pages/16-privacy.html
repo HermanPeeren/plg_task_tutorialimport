@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>16 Privacy</title>
+	<meta name="description" content="Handle the personal data of the club members with care, with the privacy tools that are part of Joomla.">
+</head>
+<body>
+<main>
+<h1>16 Privacy</h1>
+
+<p>The club site stores personal data: the names and email addresses of members who created an account, and the
+messages people send with the contact form. Privacy laws such as the European GDPR require that people know what you
+do with their data, agree to it, and can ask you to show or remove it. Joomla has tools for that. In this chapter you
+use them for the club site.</p>
+
+<h2>What you will be able to do</h2>
+<ul>
+	<li>Publish a privacy policy and ask visitors to agree to it when they register or send a message.</li>
+	<li>See who agreed, and when.</li>
+	<li>Receive and handle requests of people who want to see or remove their data.</li>
+	<li>Find out which parts of the site store personal data or set cookies.</li>
+</ul>
+
+<h2>The privacy tools of Joomla</h2>
+<p>The privacy tools are spread over a component and a few plugins:</p>
+<ul>
+	<li>The <strong>privacy policy</strong> is an ordinary article. You write it yourself: Joomla cannot know what your
+	club does with the data.</li>
+	<li>The plugin <strong>System - Privacy Consent</strong> adds the question <em>Do you agree to the privacy
+	policy?</em> to the registration form and to the user profile, and stores every answer (a <em>consent</em>).</li>
+	<li>The plugin <strong>Content - Confirm Consent</strong> adds such a question to the contact form.</li>
+	<li>The component <strong>Privacy</strong> (under <strong>Users &gt; Privacy</strong>) shows a dashboard with a
+	status check, the consents, the <em>requests</em> of people who want to export or remove their data, and the
+	<em>capabilities</em>: what each extension reports about the personal data it stores and the cookies it sets.</li>
+	<li>Privacy plugins (<em>Privacy - User Accounts</em>, <em>Privacy - Contacts</em>, ...) collect and remove the data
+	of a person when you handle a request.</li>
+</ul>
+<p>Joomla itself sets few cookies: the session cookie and, on a multilingual site, the language filter can set a cookie that
+remembers the chosen language. It does not
+come with a cookie banner; if your site uses extensions or services that set other cookies, such as statistics or
+embedded videos, you may need an extension for that.</p>
+<figure class="screenshot-todo"><figcaption>Diagram: a visitor registers and agrees to the privacy policy (System -
+Privacy Consent); the consent is stored and shown under Users &gt; Privacy &gt; Consents; a member sends a request
+from the site, which arrives under Users &gt; Privacy &gt; Requests, where you export or remove the data.</figcaption></figure>
+
+<h2>The tutorials of this chapter</h2>
+<ul>
+	<li><a href="sb:16.1">16.1 Privacy policy and consent</a></li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/privacy">User Guide: Privacy</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/privacy/privacy-privacy-outline">User Guide: Privacy Outline</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>The diagram of consents and requests (see the placeholder).</li>
+		<li>A note that this is not legal advice, if the documentation team wants one.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

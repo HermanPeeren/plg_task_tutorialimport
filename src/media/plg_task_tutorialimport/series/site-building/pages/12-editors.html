@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>12 Editors</title>
+	<meta name="description" content="The right editor buttons for every user group, and which HTML each group may save.">
+</head>
+<body>
+<main>
+<h1>12 Editors</h1>
+
+<p>Since chapter 11 the ride leaders of the Greenway Cycling Club write their own ride reports. They write them in
+the same editor as you: the box with buttons for bold, lists, links and images. Not everybody needs all those
+buttons, and not everybody may put any HTML on the site. This chapter is about the editor and what it may save.</p>
+
+<h2>What you can do after this chapter</h2>
+<ul>
+	<li>Give each user group its own set of editor buttons.</li>
+	<li>Decide which HTML each user group may save, and allow something extra, such as an embedded video, for one
+	group only.</li>
+</ul>
+
+<h2>The ideas behind it</h2>
+<ul>
+	<li>The <strong>editor</strong> is a plugin. Joomla comes with three: <em>TinyMCE</em> (the default: you see the
+	formatted text), <em>CodeMirror</em> (you see and type the HTML code) and <em>None</em> (a plain text box). The
+	default editor is set in the Global Configuration; every user can choose another one in their own account.</li>
+	<li><strong>TinyMCE sets</strong>: TinyMCE has three sets of menus and buttons, Set 0 (the largest) to Set 2 (the
+	smallest). Each set is assigned to user groups.</li>
+	<li><strong>Text filters</strong>: when a text is saved, Joomla filters its HTML. What is removed depends on the
+	user groups of the person who saves it, set in the Global Configuration. This protects the site against harmful
+	code, whatever editor is used.</li>
+</ul>
+<p>The editor decides what is easy to type; the text filters decide what is kept. A button in the editor does not
+mean that its HTML survives the save.</p>
+<figure class="screenshot-todo">
+	<figcaption>Diagram: a user types in the editor (buttons from the TinyMCE set of their group); on Save, the text
+	filters of their groups decide which HTML is kept; the result is stored in the article.</figcaption>
+</figure>
+
+<h2>Tutorials in this chapter</h2>
+<ul>
+	<li><a href="sb:12.1">12.1 Give editors the right editor buttons</a>: TinyMCE sets per user group.</li>
+	<li><a href="sb:12.2">12.2 What HTML may editors use?</a>: text filters, and a video in a ride report.</li>
+</ul>
+<p>Before you start, do <a href="sb:11">11 Users and access</a>: the tutorials use the user group <em>Ride
+Leaders</em> of 11.3.</p>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/editors">User Guide: Editors</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/editors/editors-content-editors">User Guide: Content Editors</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/editors/editors-tinymce-plugin">User Guide: TinyMCE Plugin</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/editors/editors-codemirror-plugin">User Guide: CodeMirror Plugin</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/editors/editors-html-filters">User Guide: HTML Filters</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Diagram of editor, TinyMCE set and text filters.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

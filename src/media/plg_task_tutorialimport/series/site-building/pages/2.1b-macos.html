@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>macOS</title>
+	<meta name="description" content="MAMP runs on your Mac with PHP 8.3 or later, MySQL and phpMyAdmin.">
+</head>
+<body>
+<main>
+<h1>macOS</h1>
+
+<p>On a Mac you install MAMP: one free app with the Apache web server, PHP, MySQL and phpMyAdmin. You start and stop
+the servers with one button.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:2">2 A web server on your own computer</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>A Mac with a recent version of macOS and an administrator account.</p>
+
+<h2>Steps</h2>
+<h3>Install MAMP</h3>
+<ol>
+	<li>Go to <a href="https://www.mamp.info">www.mamp.info</a> and download MAMP for macOS: choose the version for your Mac (Apple chip or Intel). <strong>Result:</strong> A <code>.pkg</code> file is downloaded.</li>
+	<li>Open the <code>.pkg</code> file and follow the installer. <strong>Result:</strong> The folder <strong>MAMP</strong> appears in <strong>Applications</strong>. (The installer also adds <strong>MAMP PRO</strong>, a paid version; you do not need it.)</li>
+</ol>
+
+<h3>Start MAMP</h3>
+<ol>
+	<li>Open <strong>Applications &gt; MAMP</strong> and double-click <strong>MAMP</strong> (not MAMP PRO). <strong>Result:</strong> The MAMP window opens.</li>
+	<li>If macOS asks whether MAMP may accept incoming network connections, click <strong>Allow</strong>.</li>
+	<li>Click <strong>Start</strong>. <strong>Result:</strong> The servers start, and the MAMP start page opens in your browser.</li>
+</ol>
+
+<h3>Choose PHP 8.3 or later</h3>
+<ol>
+	<li>In the MAMP window, open the settings for PHP. <strong>Result:</strong> The PHP versions that came with MAMP are listed.</li>
+	<li>Choose version 8.3 or later and confirm. <strong>Result:</strong> MAMP restarts the servers.</li>
+</ol>
+<figure class="screenshot-todo"><figcaption>Screenshot: the MAMP window with the PHP version set to 8.3 or later</figcaption></figure>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open your browser and go to <em>http://localhost:8888</em>. <strong>Result:</strong> A page from your own web server opens (an empty folder list or the MAMP start page).</li>
+	<li>On the MAMP start page, look at the PHP version and the MySQL settings. Note the MySQL <strong>User</strong> (<em>root</em>) and <strong>Password</strong> (<em>root</em>).</li>
+	<li>On the MAMP start page, open <strong>Tools &gt; phpMyAdmin</strong>. <strong>Result:</strong> phpMyAdmin opens. You use it in <a href="sb:2.2">2.2 Create a database for your site</a>.</li>
+</ol>
+<figure class="screenshot-todo"><figcaption>Screenshot: the MAMP start page with the MySQL settings and the Tools menu</figcaption></figure>
+<p>MAMP runs on your Mac. Your sites go into the folder <code>/Applications/MAMP/htdocs</code>: the club site will be in
+<code>/Applications/MAMP/htdocs/greenway</code>, at <code>http://localhost:8888/greenway</code>.</p>
+<p>MAMP uses port 8888 for the web server, so every address of your local sites has <code>:8888</code> after
+<code>localhost</code>. Before you work on the site, open MAMP and click <strong>Start</strong>.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>No tour: this happens outside Joomla.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>MAMP</strong>: an app for macOS with Apache, MySQL and PHP (MAMP: macOS, Apache, MySQL, PHP).</li>
+	<li><strong>Port 8888</strong>: MAMP's web server listens on port 8888 instead of the usual port 80, so it does not get in the way of other software.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/local-setup">User Guide: Local Setup</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/hosting-notes/hosting-notes-how-do-unix-file-permissions-work-3f">User Guide: How do Unix file permissions work?</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>OPEN CHOICE (series plan: "MAMP or ServBay; tbd"). This draft uses the free MAMP: widely used, with phpMyAdmin included. ServBay is not checked yet.</li>
+		<li>The User Guide has no page on local hosting on macOS: no existing article to build on.</li>
+		<li>Check against a fresh installation of the current MAMP (version 7): where the PHP version is chosen (the labels of that step are left vague on purpose), the label of the <strong>Start</strong> button, the start page and its <strong>Tools &gt; phpMyAdmin</strong> menu, and whether PHP 8.3 or later and MySQL 8.0.13 or later are included.</li>
+		<li>Check whether the database host <em>localhost</em> works with MAMP's MySQL (port 8889) in the Joomla installer, or whether <em>127.0.0.1:8889</em> is needed (see 3.1).</li>
+		<li>Screenshot: the MAMP window with the PHP version.</li>
+		<li>Screenshot: the MAMP start page.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

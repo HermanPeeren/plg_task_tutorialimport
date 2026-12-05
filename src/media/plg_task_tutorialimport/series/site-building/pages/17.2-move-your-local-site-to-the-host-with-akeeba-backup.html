@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>17.2 Move your local site to the host with Akeeba Backup</title>
+	<meta name="description" content="Pack the whole club site into one backup file on your computer and unpack it on the host, with Akeeba Backup and Akeeba Kickstart.">
+</head>
+<body>
+<main>
+<h1>17.2 Move your local site to the host with Akeeba Backup</h1>
+
+<p>The club site is ready and the host is waiting. In this tutorial you pack the whole site, files and database
+together, into one file on your computer. You put that file on the host, unpack it there, and give it the details of
+the database on the host. Then the club site is online.</p>
+
+<!--
+	Draft: Akeeba Backup is a third-party extension. Its labels below are written from its documentation
+	and must be checked against the current Akeeba Backup Core for Joomla 6 before publication.
+-->
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:17.1">17.1 Choose a host and get a domain</a></li>
+	<li><a href="sb:8.1">8.1 Install an extension</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need:</p>
+<ul>
+	<li>The club site on your local server.</li>
+	<li>The hosting plan and domain of <a href="sb:17.1">17.1</a>, with access to the control panel and FTP (or the file
+	manager).</li>
+	<li>An empty folder for the domain on the host (remove the welcome page of the host, if there is one).</li>
+</ul>
+
+<h2>Steps</h2>
+<h3>Install Akeeba Backup on the local site</h3>
+<ol>
+	<li>Download Akeeba Backup Core (the free version) for Joomla 6 from the website of Akeeba Ltd, which you find
+	through its page in the Joomla Extensions Directory. Also download <em>Akeeba Kickstart Core</em>: you need it on
+	the host.</li>
+	<li>Install the Akeeba Backup package on the local site as in <a href="sb:8.1">8.1</a>: <strong>System</strong>,
+	panel <strong>Install</strong>, <strong>Extensions</strong>, tab <strong>Upload Package File</strong>.</li>
+	<li>Open Akeeba Backup through <strong>Components &gt; Akeeba Backup</strong>. The first time, let its configuration
+	wizard run. <strong>Result:</strong> The control panel of Akeeba Backup, with the button <strong>Backup
+	Now</strong>.</li>
+</ol>
+
+<h3>Make the backup</h3>
+<ol>
+	<li>Click <strong>Backup Now</strong>, give the backup a description such as <em>Move to host</em>, and start it.
+	<strong>Result:</strong> A progress bar; after a minute or two, the message that the backup is complete.</li>
+	<li>Go to <strong>Manage Backups</strong>, select the backup and download it. <strong>Result:</strong> A file
+	with the extension <em>.jpa</em> on your computer: the files and the database of the whole site, plus a script that
+	installs it again.</li>
+</ol>
+<figure class="screenshot-todo"><figcaption>Screenshot: Akeeba Backup, Manage Backups, with the download
+button.</figcaption></figure>
+
+<h3>Prepare the host</h3>
+<ol>
+	<li>In the control panel of the host, create a new database and a database user with a strong password, and give the
+	user all privileges on the database. Write down the database name, the user name, the password and the database
+	host (often <em>localhost</em>).</li>
+	<li>Unzip Akeeba Kickstart on your computer. Upload <em>kickstart.php</em> and the <em>.jpa</em> file to the
+	folder of the domain on the host, with FTP or the file manager. Upload the <em>.jpa</em> file in binary mode.</li>
+</ol>
+
+<h3>Restore the site on the host</h3>
+<ol>
+	<li>Open <em>https://greenwaycycling.example/kickstart.php</em> (your own domain). <strong>Result:</strong>
+	Kickstart opens and finds the backup file.</li>
+	<li>Start the extraction. <strong>Result:</strong> All files of the site are unpacked on the host.</li>
+	<li>Run the installer. <strong>Result:</strong> The restoration script of Akeeba Backup opens in a new tab. It
+	checks the server first.</li>
+	<li>At the database step, fill in the database details of the host that you wrote down. Leave the table prefix as
+	it is. Continue. <strong>Result:</strong> The database of the club site is imported.</li>
+	<li>At the site setup step, check the site name, the email address of the site, and the new address of the site.
+	Continue to the end.</li>
+	<li>Go back to the Kickstart tab and finish there. <strong>Result:</strong> Kickstart removes itself, the backup
+	file and the restoration script from the host. Do not skip this: those files must not stay on a live
+	server.</li>
+</ol>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open <em>https://greenwaycycling.example</em>. <strong>Result:</strong> The club site, with all pages, menus
+	and images.</li>
+	<li>Open <em>https://greenwaycycling.example/administrator</em> and log in with your usual Administrator account.
+	<strong>Result:</strong> The Administrator of the live site.</li>
+	<li>Click a few pages and check the friendly URLs. If you get errors, check that the file <em>htaccess.txt</em> is
+	renamed to <em>.htaccess</em> on the host (see <a href="sb:4.2">4.2</a>).</li>
+</ol>
+<p>The club site runs on the host now, with the same content as on your computer. From now on, make changes on the
+live site, or move the site again in the same way. Continue with <a href="sb:17.4">17.4 After going live</a>.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>No tour: this happens outside Joomla, with a third-party extension, a download and a web host.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Backup archive</strong>: one file with all files and the database of the site, and a script to restore
+	it.</li>
+	<li><strong>Kickstart</strong>: a single PHP file that unpacks a backup archive on a server.</li>
+	<li><strong>Restore to another location</strong>: restoring a site on another server or in another folder; the
+	restoration script changes the paths and the address of the site.</li>
+	<li><strong>New database details</strong>: the database name, user, password and host on the server of the host,
+	which the restoration script writes into <em>configuration.php</em>.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/system/system-backup">User Guide: Backup</a></li>
+	<li><a href="https://www.akeeba.com/documentation.html">Akeeba Backup documentation</a></li>
+	<li><a href="sb:17.3">17.3 Move your site by hand</a>: the same without an extension</li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Check all Akeeba labels (Backup Now, Manage Backups, the steps of Kickstart and of the restoration script)
+		against the current Akeeba Backup Core and Kickstart for Joomla 6, and use their exact names.</li>
+		<li>Screenshots: the Akeeba Backup control panel, Manage Backups, Kickstart, the database step of the restoration
+		script.</li>
+		<li>Akeeba Backup is a third-party extension: confirm with the documentation team that a tutorial may name it.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

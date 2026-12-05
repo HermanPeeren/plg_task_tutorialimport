@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>7.6 Change the output: a template override</title>
+	<meta name="description" content="The footer of the club site says that the club rides every weekend, instead of a line about Joomla.">
+	<meta name="tutorial-tour" content="change-the-output-a-template-override.json">
+	<meta name="tutorial-tour-steps" content="10">
+</head>
+<body>
+<main>
+<h1>7.6 Change the output: a template override</h1>
+
+<p>The footer of the club site has two lines: the copyright of the club, and a line saying that Joomla is free
+software. The footer module has no setting for that second line. In this tutorial you replace it with <em>Rides every
+Saturday and Sunday. Everyone is welcome.</em>, by changing the HTML that the footer module makes.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:7.5">7.5 A child template</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the club site of <a href="sb:7.5">7.5</a>, with the child template <em>Cassiopeia_greenway</em> as the
+default template, and the module <em>Footer</em> of <a href="sb:6.2">6.2</a>.</p>
+
+<h2>Steps</h2>
+<h3>Create the override</h3>
+<ol>
+	<li>Click <strong>System</strong>, then <strong>Site Templates</strong> in the box <strong>Templates</strong>.</li>
+	<li>Click <strong>Cassiopeia_greenway Details and Files</strong>: the child template.</li>
+	<li>Click the tab <strong>Create Overrides</strong>. <strong>Result:</strong> Four columns: <strong>Modules</strong>,
+		<strong>Components</strong>, <strong>Plugins</strong> and <strong>Layouts</strong>, with everything whose
+		output you can override.</li>
+	<li>In the column <strong>Modules</strong>, click <strong>mod_footer</strong>. <strong>Result:</strong> The message
+		<em>Override created in</em> with the folder <em>/templates/cassiopeia_greenway/html/mod_footer</em>.</li>
+	<li>Click the tab <strong>Editor</strong>, and in the folder tree click <strong>html</strong>, then
+		<strong>mod_footer</strong>, then <strong>default.php</strong>. <strong>Result:</strong> The file opens under
+		the heading <em>Override file (editable)</em>: your copy. With the switches <strong>Show Original File</strong>
+		and <strong>Show Differences</strong> at the top right you can show the original file of the module and the
+		differences, for comparison.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the tab Create Overrides of Cassiopeia_greenway, with mod_footer in the column Modules.</figcaption>
+</figure>
+
+<h3>Change the output</h3>
+<ol>
+	<li>In the override, find the line:
+<pre>&lt;div class="footer2"&gt;&lt;?php echo Text::_('MOD_FOOTER_LINE2'); ?&gt;&lt;/div&gt;</pre>
+	</li>
+	<li>Replace it with:
+<pre>&lt;div class="footer2"&gt;Rides every Saturday and Sunday. Everyone is welcome.&lt;/div&gt;</pre>
+	</li>
+	<li>Click <strong>Save &amp; Close</strong>. <strong>Result:</strong> The message <em>File saved.</em></li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the override of mod_footer in the editor, with the changed line, and with Show Original File switched on.</figcaption>
+</figure>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open the site and scroll to the bottom. <strong>Result:</strong> The footer shows the copyright of the club, and
+		under it <em>Rides every Saturday and Sunday. Everyone is welcome.</em></li>
+</ol>
+<p>The module still does its work and still has its settings; only the HTML it makes now comes from your copy of its
+layout file in the folder <em>html</em> of the child template. Joomla looks there first. If an update of Joomla changes
+the original file, the tab <strong>Updated Files</strong> of the template tells you, so you can compare it with your
+override.</p>
+<p>The text is now written in the file itself. On a site in more than one language, you would rather change the
+language string with a language override; see <a href="sb:14.4">14.4</a>.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Template override</strong>: a copy of a layout file of a module, component, plugin or layout in the
+		template; Joomla uses the copy instead of the original.</li>
+	<li><strong>The folder html</strong>: the folder of a template where overrides go, one folder per extension, such as
+		<em>html/mod_footer</em>.</li>
+	<li><strong>Template Manager editor</strong>: the editor on the page <em>Templates: Customise</em>, which edits the
+		files of a template and shows an override next to its original.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/templates/templates-template-overrides">User Guide: Template Overrides</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/editors/editors-codemirror-plugin">User Guide: CodeMirror Editor</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots: the tab Create Overrides, the override in the editor.</li>
+		<li>Check the tab Updated Files: it only shows when the plugin <em>Installer - Override</em> is enabled.</li>
+		<li>The guided tour is not yet tested in the Joomla Playground.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

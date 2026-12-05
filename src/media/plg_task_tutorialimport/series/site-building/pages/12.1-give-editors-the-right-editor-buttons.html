@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>12.1 Give editors the right editor buttons</title>
+	<meta name="description" content="Ride leaders get editor buttons for a photo and a video, and no table tools.">
+	<meta name="tutorial-tour" content="give-editors-the-right-editor-buttons.json">
+	<meta name="tutorial-tour-steps" content="11">
+</head>
+<body>
+<main>
+<h1>12.1 Give editors the right editor buttons</h1>
+
+<p>Ride leaders write their reports in the TinyMCE editor. They want to add a photo of the ride and sometimes a
+video, but those buttons are not in their editor. Instead they get table tools, subscript and superscript, which no
+ride report needs. In this tutorial you change the set of buttons that ride leaders get.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:11.3">11.3 Authors who write only in their own category</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the user group <em>Ride Leaders</em> (a child of <em>Registered</em>), the menu item <em>Write a Ride
+Report</em> and the ride leader <em>rita</em> of tutorial 11.3. TinyMCE is the default editor of the site.</p>
+
+<h2>Steps</h2>
+<h3>Open TinyMCE</h3>
+<ol>
+	<li>Click <strong>System</strong>, then <strong>Plugins</strong>.</li>
+	<li>Type <em>tinymce</em> in the search field and press Enter.</li>
+	<li>Click <strong>Editor - TinyMCE</strong>. <strong>Result:</strong> The settings of TinyMCE, with three tabs
+	<strong>Set 0</strong>, <strong>Set 1</strong> and <strong>Set 2</strong> under the bar with all available
+	buttons.</li>
+</ol>
+<p>Each set has its own menus, buttons and options, and is assigned to user groups. Set 0 is the largest, Set 2 the
+smallest. When a user is in the groups of several sets, Joomla uses the set with the lowest number.</p>
+
+<h3>The set for ride leaders</h3>
+<ol>
+	<li>Click <strong>Set 1</strong>.</li>
+	<li>Scroll down to <strong>Assign this Set to</strong>. <strong>Result:</strong> <em>Manager</em> and
+	<em>Registered</em>. Ride Leaders is a child group of Registered, so ride leaders get Set 1.</li>
+	<li>The bar at the top shows all available buttons. Hover over a button to see its name. Drag these into the
+	toolbar of Set 1:
+		<ul>
+			<li><strong>Insert/edit image</strong></li>
+			<li><strong>Insert/edit video</strong></li>
+		</ul>
+	</li>
+	<li>Drag these buttons out of the toolbar of Set 1, to remove them: <strong>Table</strong>,
+	<strong>Subscript</strong>, <strong>Superscript</strong> and <strong>Anchor</strong>.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the TinyMCE plugin with the tab Set 1, the bar of available buttons and the toolbar of
+	Set 1</figcaption>
+</figure>
+<p>Set 1 also counts for registered members who are not ride leaders. They have no link to write an article, so they
+never see the editor. If one group needs a different set from its parent group, assign that group to a set with a
+lower number.</p>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open the site in a private browser window, log in as <em>rita</em> and click <strong>Write a Ride
+	Report</strong>. <strong>Result:</strong> The editor shows buttons for an image and a video, and no table
+	tools.</li>
+	<li>Click the image button. <strong>Result:</strong> A window to choose an image from the media folder or to type
+	its address.</li>
+	<li>Close the window without saving the report, and log out.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the front-end editor as Rita sees it, with the image and video buttons</figcaption>
+</figure>
+<p>Ride leaders now have the buttons they need, and fewer that confuse them. Whether the HTML of a video survives
+when Rita saves the report is decided elsewhere: by the text filters of tutorial
+<a href="sb:12.2">12.2 What HTML may editors use?</a></p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser. In the tour, the
+	ride leader <em>rita</em> has the password <em>ride-leader-rita</em>.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>TinyMCE sets</strong>: three sets of menus, buttons and options (Set 0 to Set 2), each assigned to
+	user groups; a user in several of those groups gets the set with the lowest number.</li>
+	<li><strong>Editor plugin</strong>: the editor is a plugin; its settings, such as the sets of TinyMCE, are in
+	<strong>System &gt; Plugins</strong>.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/editors/editors-tinymce-plugin">User Guide: TinyMCE Plugin</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots of the tab Set 1 and of the front-end editor as Rita sees it.</li>
+		<li>Check on a real site the hover names of the buttons (<em>Insert/edit image</em>, <em>Insert/edit
+		video</em>) and that the image button opens the media field for Rita on the front end.</li>
+		<li>Test the tour in the Joomla Playground (drag and drop in the set builder).</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

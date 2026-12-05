@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>7.7 Alternative layouts</title>
+	<meta name="description" content="The main menu of the club site folds into a button on small screens, and the footer gets a short version of its own that you choose per module.">
+	<meta name="tutorial-tour" content="alternative-layouts.json">
+	<meta name="tutorial-tour-steps" content="23">
+</head>
+<body>
+<main>
+<h1>7.7 Alternative layouts</h1>
+
+<p>On a phone, the main menu of the club site takes up a lot of room. And the footer could be a single short line. In
+this tutorial you choose a version of the main menu that folds into a button on small screens, and you make a short
+version of the footer yourself. In both cases the module stays the same; you only choose another version of its
+HTML.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:7.6">7.6 Change the output: a template override</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the club site of <a href="sb:7.6">7.6</a>: the child template <em>Cassiopeia_greenway</em> as the default
+template, with the override of <em>mod_footer</em>, the module <em>Main Menu</em> in the position <em>menu</em> and the
+module <em>Footer</em>.</p>
+
+<h2>Steps</h2>
+<h3>Choose a layout that the template brings</h3>
+<ol>
+	<li>Click <strong>Content &gt; Site Modules</strong>, then <strong>Main Menu</strong>.</li>
+	<li>Click the tab <strong>Advanced</strong>, then the field <strong>Layout</strong>. <strong>Result:</strong> The
+		list has the group <em>---From Module---</em> with <em>Default</em>, and the group <em>---From cassiopeia
+		Template---</em> with <em>Collapsible Dropdown</em> and <em>Dropdown</em>: two layouts that Cassiopeia adds to the
+		menu module.</li>
+	<li>Choose <em>Collapsible Dropdown</em>.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the field Layout of the module Main Menu, opened, with the groups From Module and From cassiopeia Template.</figcaption>
+</figure>
+
+<h3>Make a layout of your own</h3>
+<ol>
+	<li>Click <strong>System</strong>, then <strong>Site Templates</strong>, then <strong>Cassiopeia_greenway Details
+		and Files</strong>.</li>
+	<li>Click <strong>New File</strong>. In the folder tree of the window, under <em>/templates/cassiopeia_greenway</em>,
+		click <strong>html</strong>, then <strong>mod_footer</strong>: the folder of your override of
+		<a href="sb:7.6">7.6</a>.</li>
+	<li>Fill in:
+		<ul>
+			<li><strong>File Name</strong>: <em>compact</em></li>
+			<li><strong>File Type</strong>: <em>.php</em></li>
+		</ul>
+	</li>
+	<li>Click <strong>Create</strong>. <strong>Result:</strong> The message <em>File created.</em> The empty file
+		compact.php is open in the editor.</li>
+	<li>Type or copy:
+<pre>&lt;?php
+
+defined('_JEXEC') or die;
+
+?&gt;
+&lt;div class="mod-footer"&gt;
+    &lt;?php echo $lineone; ?&gt; Rides every Saturday and Sunday.
+&lt;/div&gt;</pre>
+		The first lines make sure the file only runs inside Joomla. <em>$lineone</em> is the copyright line that the
+		footer module prepares; the file puts it in one short line with the rides.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<p>The folder <em>html/mod_footer</em> now has two files. <em>default.php</em> has the name of the layout of the module
+itself, so it replaces that layout for every footer module: an override. <em>compact.php</em> has a new name, so it is
+an extra layout that a module only uses if you choose it: an alternative layout.</p>
+
+<h3>Choose your layout</h3>
+<ol>
+	<li>Click <strong>Content &gt; Site Modules</strong>, then <strong>Footer</strong>.</li>
+	<li>Click the tab <strong>Advanced</strong>. At <strong>Layout</strong>, choose <em>compact</em> in the group
+		<em>---From cassiopeia_greenway Template---</em>.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open the site and scroll to the bottom. <strong>Result:</strong> The footer is one line: the copyright of the
+		club and <em>Rides every Saturday and Sunday.</em></li>
+	<li>Make the browser window narrow, like the screen of a phone. <strong>Result:</strong> The main menu folds into a
+		button with three lines. Click it: the menu opens.
+		<figure class="screenshot-todo">
+			<figcaption>Screenshot: the club site in a narrow window, with the menu button and the one-line footer.</figcaption>
+		</figure>
+	</li>
+</ol>
+<p>You chose a layout that the template brings for the menu module, and made a layout of your own for the footer
+module. Each module chooses its own layout, so another footer module on the site could still use the default one.</p>
+<p>Components work in the same way. An extra file in, for example, <em>html/com_content/category</em> of the template
+becomes an alternative layout for a category: you choose it at <strong>Layout</strong> in the options of the category
+or of a menu item that shows it.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Alternative layout for a module</strong>: an extra layout file with a new name in
+		<em>html/&lt;module&gt;</em> of the template; you choose it per module at <strong>Advanced &gt;
+		Layout</strong>.</li>
+	<li><strong>Alternative layout for a category or a menu item</strong>: an extra layout file in
+		<em>html/com_content/category</em> or <em>html/com_content/article</em>; you choose it in the options of the
+		category, the article or the menu item.</li>
+	<li><strong>Override and alternative layout</strong>: a file with the name of an existing layout replaces it
+		everywhere (override); a file with a new name is only used where you choose it (alternative layout).</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/templates/templates-template-layouts">User Guide: Template Layouts</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/contacts/contacts-category-list-override">User Guide: Contacts Category List Override</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots: the field Layout of the Main Menu, the site in a narrow window.</li>
+		<li>Perhaps a second example with a component: an alternative layout for the category blog of Ride Reports.</li>
+		<li>Check how the option text of the layout <em>compact</em> looks in the field Layout (file name or a language
+			string).</li>
+		<li>The guided tour is not yet tested in the Joomla Playground.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

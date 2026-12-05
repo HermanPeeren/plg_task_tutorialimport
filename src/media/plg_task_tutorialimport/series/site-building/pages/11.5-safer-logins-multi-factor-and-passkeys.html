@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>11.5 Safer logins: multi-factor and passkeys</title>
+	<meta name="description" content="Stronger passwords for everybody, a second login step for ride leaders and the webmaster, and logging in with a passkey.">
+	<meta name="tutorial-tour" content="safer-logins-multi-factor-and-passkeys.json">
+	<meta name="tutorial-tour-steps" content="13">
+</head>
+<body>
+<main>
+<h1>11.5 Safer logins: multi-factor and passkeys</h1>
+
+<p>Ride leaders can now write on the club site, and you can change everything on it. If someone guesses or steals
+one of those passwords, they can do the same. In this tutorial you ask for better passwords, add a second step to the
+login of ride leaders and of yourself, and log in with a passkey: your fingerprint, face or device PIN instead of a
+password.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:11.1">11.1 Let visitors register and log in</a></li>
+	<li>For the parts about ride leaders: the group <em>Ride Leaders</em> and the user <em>rita</em> of
+	<a href="sb:11.3">11.3 Authors who write only in their own category</a>.</li>
+</ul>
+
+<h2>Setup</h2>
+<ul>
+	<li>An authenticator app on your phone (for instance the one of your password manager, or any app for
+	six-digit verification codes).</li>
+	<li>For passkeys: a browser and device that support them (Windows Hello, Touch ID or Face ID, Android screen lock,
+	or a security key). Passkeys only work on a site with a proper address: <em>localhost</em> works, an address with
+	an IP number usually not.</li>
+</ul>
+
+<h2>Steps</h2>
+<h3>Password rules</h3>
+<ol>
+	<li>Click <strong>Users &gt; Manage</strong>, then <strong>Options</strong>, then the tab
+	<strong>Password Options</strong>. <strong>Result:</strong> <strong>Minimum Password Length</strong> is already
+	<em>12</em>.</li>
+	<li>Set <strong>Minimum Numbers:</strong> <em>1</em> and <strong>Minimum Upper Case:</strong> <em>1</em>.</li>
+</ol>
+<p>The rules count for new passwords: when someone registers or changes a password.</p>
+
+<h3>A second step for ride leaders</h3>
+<ol>
+	<li>Still in the options of Users, click the tab <strong>Multi-factor Authentication</strong>.</li>
+	<li>At <strong>Enforce Multi-factor Authentication</strong>, choose <em>Ride Leaders</em>.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+	<li>Click <strong>System</strong>, then <strong>Plugins</strong>, and search for <em>multi-factor</em>.
+	<strong>Result:</strong> One plugin per method. <em>Authentication Code by Email</em>, <em>Passkeys</em>,
+	<em>Verification Code</em> and <em>YubiKey</em> are enabled; <em>Fixed Code</em> is only a demonstration and
+	stays disabled.</li>
+</ol>
+
+<h3>Your own second step</h3>
+<ol>
+	<li>Click the user menu at the top right, then <strong>Edit Account</strong>, then the tab
+	<strong>Multi-factor Authentication</strong>.</li>
+	<li>Add a <em>Verification Code</em>: scan the QR code with your authenticator app, type the six-digit code the
+	app shows and confirm. <strong>Result:</strong> <em>Multi-factor Authentication is enabled.</em> Joomla also made
+	a list of backup codes: print it or keep it in your password manager.</li>
+	<li>Click <strong>Save &amp; Close</strong>, log out and log in again. <strong>Result:</strong> After your password,
+	Joomla asks for the six-digit code from the app.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the tab Multi-factor Authentication of Edit Account, with the setup of a verification
+	code</figcaption>
+</figure>
+
+<h3>Log in with a passkey</h3>
+<ol>
+	<li>Click the user menu, then <strong>Edit Account</strong>, then the tab <strong>Passkey Login</strong>.</li>
+	<li>Click <strong>Add New Passkey</strong> and confirm on your device (fingerprint, face or PIN).
+	<strong>Result:</strong> The passkey is in the list.</li>
+	<li>Log out. On the login page, type your username and click <strong>Sign in with a passkey</strong>.
+	<strong>Result:</strong> You are logged in without typing your password.</li>
+</ol>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open the site in a private browser window and log in as <em>rita</em>. <strong>Result:</strong> Joomla shows
+	<em>Set up your Multi-factor Authentication</em> before Rita can go on: she has to add a method first.</li>
+	<li>A member who is not a ride leader logs in as before, and can add a second step in <strong>Edit
+	Profile</strong> if they like.</li>
+</ol>
+<p>Logins on the club site are now harder to break: better passwords for everybody, a second step for the people who
+can change content, and passkeys for whoever wants to log in without a password.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do the settings of this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser.
+	The tour covers the password rules, the enforced second step for ride leaders and the plugins. Setting up an
+	authenticator app or a passkey for your own account is not part of the tour: do that on your own site.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Password rules</strong>: the minimum length and the numbers, symbols and capitals that a new password
+	must have.</li>
+	<li><strong>Multi-factor authentication (MFA)</strong>: a second step after the password, such as a code from an
+	app, by email, or a passkey; it can be enforced for user groups.</li>
+	<li><strong>Passkeys (WebAuthn)</strong>: logging in with a key that your device keeps and unlocks with your
+	fingerprint, face or PIN, instead of a password.</li>
+	<li><strong>User profile</strong>: where every user sets up their own MFA methods and passkeys (<em>Edit
+	Account</em> in the backend, <em>Edit Profile</em> on the site).</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/users/users-multi-factor-authentication">User Guide: Multi-factor Authentication</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/users/users-webauthn-passwordless-login">User Guide: Passkey (Passwordless) Login</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/users/users-user-password-security">User Guide: User Password Security</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/users/users-user-profile">User Guide: User Profile</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Check the steps for a verification code and a passkey on a real site with a real device: the exact button
+		labels of the setup pages (<em>Add a new Verification Code</em>, the confirm button) and of the login page.</li>
+		<li>Screenshots of the MFA setup, the code prompt at login, the tab Passkey Login and the passkey button on the
+		login page.</li>
+		<li>Should Super Users also be in <em>Enforce Multi-factor Authentication</em>? Only after the webmaster has set
+		up MFA, or they are asked to do it at the next login.</li>
+		<li>Test the tour in the Joomla Playground.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

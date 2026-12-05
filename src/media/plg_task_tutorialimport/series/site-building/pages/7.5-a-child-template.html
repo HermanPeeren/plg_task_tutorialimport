@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>7.5 A child template</title>
+	<meta name="description" content="The club site gets a template of its own, Cassiopeia_greenway, based on Cassiopeia, so that later changes are safe from Joomla updates.">
+	<meta name="tutorial-tour" content="a-child-template.json">
+	<meta name="tutorial-tour-steps" content="13">
+</head>
+<body>
+<main>
+<h1>7.5 A child template</h1>
+
+<p>The next tutorials change files of the template itself. Cassiopeia is part of Joomla: an update of Joomla can
+replace its files, and with them your changes. In this tutorial you give the club its own template, built on top of
+Cassiopeia, and switch the site to it. Nothing changes on the site yet, but from now on your changes are safe.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:7.2">7.2 Your own CSS: user.css</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the club site of <a href="sb:7.2">7.2</a>: the style <em>Cassiopeia - Default</em> with the settings of
+<a href="sb:7.1">7.1</a>, and the file user.css.</p>
+
+<h2>Steps</h2>
+<h3>Create the child template</h3>
+<ol>
+	<li>Click <strong>System</strong>, then <strong>Site Templates</strong> in the box <strong>Templates</strong>.
+		<strong>Result:</strong> Under <strong>Cassiopeia Details and Files</strong> is the label <em>Parent</em>: you can
+		make child templates of Cassiopeia.</li>
+	<li>Click <strong>Cassiopeia Details and Files</strong>.</li>
+	<li>Click <strong>Create Child Template</strong> in the toolbar. <strong>Result:</strong> A window opens.</li>
+	<li>Fill in:
+		<ul>
+			<li><strong>Child Template Name</strong>: <em>greenway</em> (letters, numbers and underscores only; Joomla puts
+				<em>cassiopeia_</em> in front of it)</li>
+			<li><strong>Additional Template Styles</strong>: <em>Cassiopeia - Default</em>. The child then gets a copy of
+				this style, with the logo, fonts and colours of 7.1.</li>
+		</ul>
+	</li>
+	<li>Click <strong>Create Child Template</strong> in the window. <strong>Result:</strong> The message <em>Child
+		template created.</em></li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the window Create Child Template with the name greenway and the additional style Cassiopeia - Default.</figcaption>
+</figure>
+
+<h3>Use the child template on the site</h3>
+<ol>
+	<li>Click <strong>System</strong>, then <strong>Site Template Styles</strong>. <strong>Result:</strong> The list has a
+		new style: <em>Cassiopeia_greenway, copy of Cassiopeia - Default</em>, and also a style <em>cassiopeia_greenway -
+		Default</em> with the settings that a new template starts with.</li>
+	<li>Click the empty star in the row of <em>Cassiopeia_greenway, copy of Cassiopeia - Default</em>.
+		<strong>Result:</strong> The star moves to that row: the site now uses the child template.</li>
+	<li>If you like, open the style and give it a shorter <strong>Style Name</strong>, such as <em>Greenway -
+		Default</em>.</li>
+	<li>Click <strong>Templates</strong> in the toolbar. <strong>Result:</strong> Two templates: Cassiopeia with the
+		label <em>Parent</em>, and Cassiopeia_greenway with the label <em>Child of cassiopeia</em>.</li>
+	<li>Click <strong>Cassiopeia_greenway Details and Files</strong>. <strong>Result:</strong> The child has almost no
+		files: a templateDetails.xml, an empty folder <em>html</em> and empty folders for CSS, JavaScript and images in
+		/media/templates/site/cassiopeia_greenway.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the list of site templates with Cassiopeia (Parent) and Cassiopeia_greenway (Child of cassiopeia).</figcaption>
+</figure>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open the site. <strong>Result:</strong> The site looks just as before: logo, fonts, green colours and all.</li>
+</ol>
+<p>The child template has only the files you give it. For every other file, Joomla takes the one of the parent:
+index.php, the CSS of Cassiopeia, and also your user.css in the css folder of Cassiopeia. In the next tutorials you put
+the changes in the child; a Joomla update replaces the files of Cassiopeia, but never those of your child template.</p>
+<p>If you made the style <em>Cassiopeia - Home</em> in <a href="sb:7.4">7.4</a>, it still uses Cassiopeia itself. To
+give the home page the child template too, choose <em>Cassiopeia - Home</em> as well at <strong>Additional Template
+Styles</strong>, and assign the copy to <em>Home</em>.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Child template</strong>: a template that has only the files you change and takes all other files from
+		its parent.</li>
+	<li><strong>Parent template</strong>: a template that child templates can be built on; in the list of templates it
+		has the label <em>Parent</em>. Cassiopeia is one.</li>
+	<li><strong>Safe updates</strong>: an update of Joomla replaces the files of Cassiopeia, but not those of a child
+		template; changes in the child stay.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/templates/templates-child-templates">User Guide: Child Templates</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/templates/templates-cassiopeia-templatedetails-xml">User Guide: Cassiopeia templateDetails.xml</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots: the window Create Child Template, the list of templates with parent and child.</li>
+		<li>Check the names of the styles after creating the child in Joomla 6.2 (the default style of the new template and
+			the copy).</li>
+		<li>The guided tour is not yet tested in the Joomla Playground.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

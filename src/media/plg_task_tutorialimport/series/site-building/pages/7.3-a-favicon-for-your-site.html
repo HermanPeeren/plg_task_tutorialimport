@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>7.3 A favicon for your site</title>
+	<meta name="description" content="The browser tab of the club site shows a small green bicycle instead of the Joomla logo.">
+</head>
+<body>
+<main>
+<h1>7.3 A favicon for your site</h1>
+
+<p>Look at the tab of your browser: next to the name of the club site is the small Joomla logo. Visitors who have many
+tabs open recognise a site by that icon. In this tutorial you replace it with a small green circle with a bicycle, the
+icon of the club.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:7.1">7.1 Cassiopeia: logo, colours and fonts</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the club site of <a href="sb:7.1">7.1</a> and a plain text editor on your computer, such as Notepad
+(Windows), TextEdit in plain text mode (macOS) or gedit (Linux).</p>
+
+<h2>Steps</h2>
+<h3>Make the icon</h3>
+<p>A favicon in SVG format is a small text file, so you can write it yourself. All browsers of today can show it.</p>
+<ol>
+	<li>Open your text editor and type or copy:
+<pre>&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"&gt;
+  &lt;circle cx="16" cy="16" r="16" fill="#1f7a3d"/&gt;
+  &lt;g fill="none" stroke="#fff" stroke-width="2"&gt;
+    &lt;circle cx="9" cy="20" r="5"/&gt;
+    &lt;circle cx="23" cy="20" r="5"/&gt;
+    &lt;path d="M9 20l4-8h8l2 8M13 12l3 8l5-8"/&gt;
+  &lt;/g&gt;
+&lt;/svg&gt;</pre>
+	</li>
+	<li>Save the file as <em>joomla-favicon.svg</em>. Cassiopeia looks for a favicon with exactly this name.</li>
+</ol>
+
+<h3>Allow the upload of SVG files</h3>
+<p>The Template Manager only accepts files of the types in its options. SVG and ICO are not among them yet.</p>
+<ol>
+	<li>Click <strong>System</strong>, then <strong>Site Templates</strong> in the box <strong>Templates</strong>.</li>
+	<li>Click <strong>Options</strong>. <strong>Result:</strong> The options of the templates, on the tab
+		<strong>Templates</strong>.</li>
+	<li>At <strong>Valid Image Formats</strong>, add <em>,svg,ico</em> to the end of the list, so that it reads
+		<em>gif,bmp,jpg,jpeg,png,webp,svg,ico</em>.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+
+<h3>Upload the icon</h3>
+<ol>
+	<li>Click <strong>Cassiopeia Details and Files</strong>.</li>
+	<li>Click <strong>New File</strong>. <strong>Result:</strong> The window <em>Create or Upload a new file.</em> opens.</li>
+	<li>In the folder tree of the window, click <strong>/media/templates/site/cassiopeia</strong>, then the folder
+		<strong>images</strong>.</li>
+	<li>Below the button <strong>Create</strong> is a file field. Click it, choose <em>joomla-favicon.svg</em> on your
+		computer and click <strong>Upload</strong>. <strong>Result:</strong> The message <em>File uploaded:</em> with the name of the
+		file.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the window Create or Upload a new file, with the folder images selected and the file joomla-favicon.svg chosen.</figcaption>
+</figure>
+<p>For each favicon, Cassiopeia first looks in its own images folder, <em>/media/templates/site/cassiopeia/images</em>,
+and only then takes the Joomla icon from <em>/media/system/images</em>. That is why your file, with the same name, wins.
+It is not a file of Joomla itself, so an update does not remove it.</p>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open the site in a new private window of your browser: browsers keep favicons for a long time, and a private
+		window starts fresh. <strong>Result:</strong> The tab shows the green icon with the bicycle.
+		<figure class="screenshot-todo">
+			<figcaption>Screenshot: a browser tab with the green bicycle icon and the name of the club site.</figcaption>
+		</figure>
+	</li>
+</ol>
+<p>You made an SVG favicon, allowed the Template Manager to accept SVG files, and uploaded the icon to the images
+folder of Cassiopeia, where it takes the place of the Joomla icon.</p>
+<p>Cassiopeia also links two other icons: <em>favicon.ico</em> for very old browsers and
+<em>joomla-favicon-pinned.svg</em> for pinned tabs in Safari. A favicon generator on the web can make these from your
+SVG; upload them to the same folder with these names. The User Guide page on favicons tells how.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>A guided tour of this tutorial is still to be made. Its outline:</p>
+	<ol>
+		<li>Setup: the club site of 7.1 and, in the folder images/greenway of the playground, a file
+			<em>joomla-favicon.svg</em>; the tour explains that on a real site you upload it from your own computer.</li>
+		<li>System, Site Templates, Options: add <em>svg,ico</em> to <strong>Valid Image Formats</strong>; Save &amp; Close.</li>
+		<li>Cassiopeia Details and Files, New File: select the folder images in /media/templates/site/cassiopeia.</li>
+		<li>Upload: a tour cannot hand over a file, so the reader needs a joomla-favicon.svg on their own computer (for
+			example downloaded from a link in the tour), or the tour shows this step without doing it.</li>
+		<li>View the site in a new tab and look at the icon in the tab.</li>
+	</ol>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Favicon</strong>: the small icon of a site in the browser tab, bookmarks and history.</li>
+	<li><strong>SVG favicon</strong>: a favicon as an SVG drawing, sharp at every size; Cassiopeia links it as
+		<em>joomla-favicon.svg</em>.</li>
+	<li><strong>ICO favicon</strong>: the older format, <em>favicon.ico</em>, for browsers that do not show SVG.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/templates/templates-favicons">User Guide: Favicons</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots: the upload window, the browser tab with the new icon.</li>
+		<li>The guided tour: uploading a file from the reader’s computer cannot be prepared by a tour (see the outline).</li>
+		<li>After <a href="sb:7.5">7.5</a> the favicon could move to the images folder of the child template; decide
+			whether this tutorial should come after 7.5.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

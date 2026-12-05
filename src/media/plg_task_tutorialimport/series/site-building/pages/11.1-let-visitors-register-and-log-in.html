@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>11.1 Let visitors register and log in</title>
+	<meta name="description" content="Visitors of the club site can register as members, activate their account and log in and out.">
+	<meta name="tutorial-tour" content="let-visitors-register-and-log-in.json">
+	<meta name="tutorial-tour-steps" content="18">
+</head>
+<body>
+<main>
+<h1>11.1 Let visitors register and log in</h1>
+
+<p>New members of the Greenway Cycling Club should be able to sign up on the website themselves. In this tutorial you
+add a <em>Join the Club</em> page where visitors create an account, and you make the small login box on every page
+lead there.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:6.2">6.2 Core site modules for your example site</a></li>
+	<li><a href="sb:4.3">4.3 Sending mail from your site</a>: new members get an activation email.</li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the club site with its Main Menu and the <em>Login Form</em> module that every new Joomla site has in the
+right sidebar (position <em>sidebar-right</em> of Cassiopeia). Your site must be able to send mail; on a local site,
+use the mail catcher of tutorial 4.3 to read the activation email.</p>
+
+<h2>Steps</h2>
+<h3>Allow registration</h3>
+<ol>
+	<li>Click <strong>Users &gt; Manage</strong>, then <strong>Options</strong> in the toolbar. <strong>Result:</strong>
+	The options of Users open on the tab <strong>User Options</strong>.</li>
+	<li>Set:
+		<ul>
+			<li><strong>Allow User Registration:</strong> <em>Yes</em></li>
+			<li><strong>New User Registration Group:</strong> <em>Registered</em> (already set)</li>
+			<li><strong>New User Account Activation:</strong> <em>Self</em></li>
+			<li><strong>Send Mail to Administrators:</strong> <em>Yes</em> (already set)</li>
+		</ul>
+	</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<p>With <em>Self</em>, a new member gets an email with a link and must click it before the first login. With
+<em>Administrator</em>, you activate every new account yourself; with <em>None</em>, the account works at once.</p>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: Users: Options, tab User Options, with Allow User Registration set to Yes and New User
+	Account Activation set to Self</figcaption>
+</figure>
+
+<h3>Add a Join the Club page</h3>
+<ol>
+	<li>Click <strong>Menus &gt; Main Menu</strong>, then <strong>New</strong>.
+		<ul>
+			<li><strong>Title:</strong> <em>Join the Club</em></li>
+			<li><strong>Menu Item Type:</strong> <em>Users &gt; Registration Form</em></li>
+		</ul>
+	</li>
+	<li>Click <strong>Save &amp; Close</strong>. <strong>Result:</strong> <em>Join the Club</em> is in the list of
+	menu items of the Main Menu.</li>
+</ol>
+
+<h3>Connect the login form</h3>
+<ol>
+	<li>Click <strong>Content &gt; Site Modules</strong>, then <strong>Login Form</strong>. <strong>Result:</strong>
+	The settings of the login module open.</li>
+	<li>Set:
+		<ul>
+			<li><strong>Title:</strong> <em>Member Login</em></li>
+			<li><strong>Registration Page:</strong> click <strong>Select</strong> and choose <em>Join the Club</em></li>
+			<li><strong>Logout Redirection Page:</strong> click <strong>Select</strong> and choose <em>Home</em></li>
+		</ul>
+	</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<p>The <strong>Login Redirection Page</strong> stays empty: after logging in, a member stays on the same page. In the
+next tutorial the login leads to the members' pages.</p>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open the site in a private browser window, so that you are not logged in. <strong>Result:</strong> The
+	<em>Member Login</em> module shows <strong>Username</strong>, <strong>Password</strong>, <strong>Log in</strong>
+	and the link <strong>Create an account</strong>.</li>
+	<li>Click <strong>Join the Club</strong> in the Main Menu (or <strong>Create an account</strong>). Fill in
+	<strong>Name</strong>, <strong>Username</strong>, <strong>Password</strong>, <strong>Confirm Password</strong> and
+	<strong>Email Address</strong>, and click <strong>Register</strong>. <strong>Result:</strong> Joomla says that an
+	activation link has been sent to your email address.</li>
+	<li>Open the email (in the mail catcher) and click the activation link. <strong>Result:</strong> <em>Your Account
+	has been activated.</em></li>
+	<li>Log in with the new username and password in the <em>Member Login</em> module. <strong>Result:</strong> The
+	module greets you by name and shows <strong>Log out</strong>.</li>
+	<li>Click <strong>Log out</strong>. <strong>Result:</strong> You are on the home page again.</li>
+	<li>In the backend, click <strong>Users &gt; Manage</strong>. <strong>Result:</strong> The new member is in the
+	list, in the user group <em>Registered</em>, with a tick under <strong>Activated</strong>. You (and the other Super
+	Users) also got an email about the new registration.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the registration form of Join the Club on the front end</figcaption>
+</figure>
+<p>Visitors can now become members of the website by themselves: they register on <em>Join the Club</em>, confirm
+their email address and log in with the login form that is on every page.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser. The Playground
+	cannot send mail, so in the tour new accounts are activated at once (<strong>New User Account Activation</strong>:
+	<em>None</em>).</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>User registration</strong>: visitors create their own user account with the Registration Form; new
+	accounts go into the <em>New User Registration Group</em>.</li>
+	<li><strong>Activation</strong>: the check that a new account is real, by the new user (an email with a link) or
+	by an administrator.</li>
+	<li><strong>Login module</strong>: the site module <em>Login Form</em>, with links to register and to reset a
+	forgotten password or username.</li>
+	<li><strong>Login/logout redirect</strong>: the page a user goes to after logging in or out.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/users/users-user-registration">User Guide: User Registration</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/users/users-login-and-logout-redirects">User Guide: Login and Logout Redirects</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/users/users-user-password-reset">User Guide: User Password Reset</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/modules/modules-enabling-the-login-form-module">User Guide: Enabling the Login Form Module</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshot of Users: Options, tab User Options.</li>
+		<li>Screenshot of the registration form on the front end.</li>
+		<li>Screenshot of the Member Login module, before and after logging in.</li>
+		<li>Test the tour in the Joomla Playground (the blueprint was checked against a local Joomla 6.2.2 copy, not
+		in the Playground itself).</li>
+		<li>A captcha against spam registrations is not part of this tutorial; decide whether it belongs here or in
+		chapter 17 (going live).</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

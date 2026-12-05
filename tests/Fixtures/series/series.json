@@ -1,0 +1,19 @@
+{
+  "title": "Test Series",
+  "alias": "test-series",
+  "code": "TS",
+  "language": "en-GB",
+  "description": "A series for the tests.",
+  "tourBaseUrl": "https://playground.example/?blueprint-url=tours/",
+  "links": {
+    "cm": {
+      "2.2": "https://guide.example/tutorials/category"
+    }
+  },
+  "items": [
+    {"number": "1.1", "title": "First Steps", "alias": "first-steps", "parent": "1", "type": "tutorial", "file": "pages/1.1-first-steps.html"},
+    {"number": "0", "title": "Test Series", "alias": "test-series", "parent": null, "type": "overview", "file": "pages/0-test-series.html"},
+    {"number": "1", "title": "Getting Started", "alias": "getting-started", "parent": "0", "type": "overview", "file": "pages/1-getting-started.html"},
+    {"number": "1.1a", "title": "Windows", "alias": "windows", "parent": "1.1", "type": "tutorial tab", "file": "pages/1.1a-windows.html"}
+  ]
+}

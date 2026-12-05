@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>17.1 Choose a host and get a domain</title>
+	<meta name="description" content="Choose a hosting plan that runs Joomla 6 well, get a domain name for the club, and find your way in the control panel of the host.">
+</head>
+<body>
+<main>
+<h1>17.1 Choose a host and get a domain</h1>
+
+<p>The club site needs a home on the internet and an address that members can remember. In this tutorial you make a
+list of what the club site needs from a host, compare a few hosting plans, order one with a domain name, and look
+around in its control panel. At the end you have everything ready to move the site.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:17">17 Going live</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the club site on your local server, a way to pay for a hosting plan, and someone in the club who decides
+about the costs. In this tutorial the domain is <em>greenwaycycling.example</em>; use your own.</p>
+
+<h2>Steps</h2>
+<h3>Make a checklist</h3>
+<ol>
+	<li>In the Administrator of your local site, click <strong>System</strong>, then in the panel
+	<strong>Information</strong> click <strong>System Information</strong>. <strong>Result:</strong> The tab
+	<strong>System Information</strong> shows the PHP version and the database (type and version) that your local site
+	uses.</li>
+	<li>Write down what the host must offer:
+	<ul>
+		<li>PHP 8.3 or newer (Joomla 6 does not run on older versions), with the usual extensions (such as
+		<em>intl</em>, <em>gd</em> or <em>imagick</em>, <em>zip</em>, <em>json</em>, <em>mysqli</em> or
+		<em>pdo_mysql</em>)</li>
+		<li>A MySQL or MariaDB database (or PostgreSQL) in a version that Joomla 6 supports; at least one database
+		for the site</li>
+		<li>Apache with <em>.htaccess</em> and <em>mod_rewrite</em> (for friendly URLs, see <a href="sb:4.2">4.2</a>),
+		or a host that knows how to set up Joomla on Nginx or LiteSpeed</li>
+		<li>Free HTTPS certificates (Let's Encrypt)</li>
+		<li>Email addresses for the domain (for example <em>secretary@greenwaycycling.example</em>) with SMTP
+		access</li>
+		<li>Backups by the host, SSH or at least FTP/SFTP access, and a control panel</li>
+		<li>Enough disk space for the photos of ride reports (a few GB is plenty for a club site)</li>
+	</ul>
+	</li>
+</ol>
+<figure class="image"><img src="images/17.1/system-information.png" alt="System Information in the Administrator" width="1280" height="720" loading="lazy">
+<figcaption>System Information of the local site, with the versions of PHP and the database.</figcaption></figure>
+
+<h3>Compare and order</h3>
+<ol>
+	<li>Look at three hosts. Check their plans against your list. Look for "Joomla" on their website: hosts that know
+	Joomla often have a page about it. Ask the club members: someone may already have a good host.</li>
+	<li>Choose a <em>shared hosting</em> plan: a club site does not need its own server. Check the price after the
+	first year: many hosts give a discount only for the first year.</li>
+	<li>Order the plan. Register the domain name with it, so the host also takes care of the DNS: the domain then
+	points to the server without extra work. If the club already has a domain at another company, point it to the
+	new host with the details the host gives you.</li>
+	<li>Keep the email of the host with the login details of the control panel and the FTP account in a safe place,
+	such as a password manager.</li>
+</ol>
+
+<h3>Look around in the control panel</h3>
+<ol>
+	<li>Log in to the control panel of the host. <strong>Result:</strong> An overview with blocks for files,
+	databases, domains, email and security.</li>
+	<li>Find the <em>file manager</em> and the folder of your domain (often <em>public_html</em> or
+	<em>httpdocs</em>). This is where the files of Joomla go.</li>
+	<li>Find the part for databases (in cPanel: <em>MySQL Databases</em>). You use it in <a href="sb:17.2">17.2</a> or
+	<a href="sb:17.3">17.3</a>.</li>
+	<li>Find the PHP settings (in cPanel: <em>Select PHP Version</em> or <em>MultiPHP Manager</em>) and check that the
+	domain uses PHP 8.3 or newer.</li>
+	<li>Find the SSL/TLS part and check that the domain has a certificate.</li>
+</ol>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open <em>https://greenwaycycling.example</em> (your own domain) in your browser. <strong>Result:</strong> A
+	page of the host saying that the domain is ready, or an empty folder. The address has a lock: HTTPS works.</li>
+</ol>
+<p>The club now has a host and a domain name, and you know where the files and the database of the site will go.
+Next, you move the site.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>No tour: this happens outside Joomla, at the website and in the control panel of a host.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Hosting requirements checklist</strong>: what a host must offer to run Joomla 6 and the club site: PHP
+	version, database, web server, HTTPS, email, backups.</li>
+	<li><strong>Domain name</strong>: the address of the site, registered for the club, which DNS points to the server of
+	the host.</li>
+	<li><strong>Control panel</strong>: the website of the host where you manage files, databases, email and
+	certificates.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/getting-started/getting-started-hosting-setup">User Guide: Hosting Setup</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/hosting/hosting-cpanel-hosting">User Guide: cPanel Hosting</a></li>
+	<li><a href="https://downloads.joomla.org/technical-requirements">Joomla technical requirements</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots of a control panel (needs a test account at a host; cPanel is the most common).</li>
+		<li>The exact minimum database versions for Joomla 6 from the technical requirements page.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

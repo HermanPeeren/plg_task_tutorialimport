@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>3.1 Download and install Joomla</title>
+	<meta name="description" content="Joomla 6 is installed on your local server as the Greenway Cycling Club site, and you can log in as its Super User.">
+</head>
+<body>
+<main>
+<h1>3.1 Download and install Joomla</h1>
+
+<p>The moment has come: the Greenway Cycling Club site gets a home. You download Joomla, put it in a folder of your
+local server and fill in a few pages in your browser. Ten minutes later the club has a website, still empty, with you as
+its first user.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:2.2">2.2 Create a database for your site</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>Your local server runs (see <a href="sb:2.1">2.1 Set up a local server</a>). You have at hand:</p>
+<ul>
+	<li>the folder for your sites (the document root) and the address of the club site, from 2.1;</li>
+	<li>the database name, database user, password and host from 2.2;</li>
+	<li>an email address for yourself.</li>
+</ul>
+
+<h2>Steps</h2>
+<h3>Download Joomla</h3>
+<ol>
+	<li>Go to <a href="https://downloads.joomla.org">downloads.joomla.org</a>. <strong>Result:</strong> The download page shows a button to download the latest Joomla 6 version.</li>
+	<li>Click the download button. <strong>Result:</strong> A file such as <code>Joomla_6.2.2-Stable-Full_Package.zip</code> is saved in your Downloads folder.</li>
+</ol>
+
+<h3>Unpack Joomla in the folder of your site</h3>
+<ol>
+	<li>Unpack the zip file into a new folder <code>greenway</code> in the folder for your sites:
+		<ul>
+			<li><strong>Windows</strong>: right-click the zip file and choose <strong>Extract All...</strong>. As the folder, type <em>C:\wamp64\www\greenway</em> and click <strong>Extract</strong>.</li>
+			<li><strong>macOS</strong>: double-click the zip file. Rename the folder that appears to <em>greenway</em> and move it to <em>/Applications/MAMP/htdocs</em>.</li>
+			<li><strong>Linux</strong>: type in a terminal:
+				<pre><code>sudo mkdir /var/www/html/greenway
+sudo unzip ~/Downloads/Joomla_*-Stable-Full_Package.zip -d /var/www/html/greenway
+sudo chown -R www-data:www-data /var/www/html/greenway</code></pre>
+				The last command lets the web server write in the folder.</li>
+		</ul>
+	</li>
+	<li>Open the folder <code>greenway</code>. <strong>Result:</strong> You see the folders <code>administrator</code>, <code>installation</code>, <code>media</code> and others, and the file <code>index.php</code>, directly in <code>greenway</code>. If they are in one more folder inside <code>greenway</code>, move them up one level.</li>
+</ol>
+
+<h3>Set up the site name and your login</h3>
+<ol>
+	<li>Open your browser and go to the address of the club site: <em>http://localhost/greenway</em> (macOS with MAMP: <em>http://localhost:8888/greenway</em>). <strong>Result:</strong> The Joomla installer opens. At the top it shows the language of the installer, with a <strong>Change</strong> button.</li>
+	<li>If you want the installer in another language, click <strong>Change</strong> and choose it. This series uses English (United Kingdom).</li>
+	<li>In <strong>Setup Site Name</strong>, at <strong>Enter the name of your Joomla site.</strong>, type <em>Greenway Cycling Club</em>.</li>
+	<li>Click <strong>Setup Login Data</strong>. <strong>Result:</strong> The part <strong>Login Data</strong> opens.</li>
+	<li>Fill in your Super User account:
+		<ul>
+			<li><strong>Enter the real name of your Super User.</strong> Your own name.</li>
+			<li><strong>Set the username for your Super User account.</strong> A username you choose. Avoid <em>admin</em>: it is the first name an attacker tries.</li>
+			<li><strong>Set the password for your Super User account.</strong> A password of at least 12 characters. Write it down.</li>
+			<li><strong>Enter the email address of the website Super User.</strong> Your email address.</li>
+		</ul>
+	</li>
+	<li>Click <strong>Setup Database Connection</strong>. <strong>Result:</strong> The part <strong>Database Configuration</strong> opens.</li>
+</ol>
+<figure class="screenshot-todo"><figcaption>Screenshot: the Joomla installer with Setup Site Name filled in (Greenway Cycling Club)</figcaption></figure>
+
+<h3>Connect to the database and install</h3>
+<ol>
+	<li>Fill in the database details from 2.2:
+		<ul>
+			<li><strong>Select the database type.</strong> <em>MySQLi</em></li>
+			<li><strong>Enter the host name, usually "localhost" or a name provided by your host.</strong> <em>localhost</em></li>
+			<li><strong>Enter the database username you created or a username provided by your host.</strong> <em>greenway</em></li>
+			<li><strong>Enter the database password you created or a password provided by your host.</strong> your database password</li>
+			<li><strong>Enter the database name.</strong> <em>greenway</em></li>
+			<li><strong>Enter a table prefix or use the randomly generated one.</strong> Keep the random prefix.</li>
+		</ul>
+	</li>
+	<li>Click <strong>Install Joomla</strong>. <strong>Result:</strong> <strong>Installation Progress</strong> shows a bar while Joomla creates its tables. Then the page says <em>Congratulations! Your Joomla site is ready.</em></li>
+</ol>
+<p>If the installer shows the <strong>Pre-Installation Check</strong> instead, your server lacks something Joomla needs:
+fix the items it lists (often a PHP extension, see the tab of your operating system in 2.1) and reload the page. If it
+cannot connect to the database, check the four database values.</p>
+<figure class="screenshot-todo"><figcaption>Screenshot: the Joomla installer with Database Configuration filled in for the database greenway</figcaption></figure>
+
+<h3>Finish the installation</h3>
+<ol>
+	<li>Under <strong>Automated Updates</strong>, click <strong>Disable Automated Updates</strong>. A site on your own computer cannot be reached by the update service; when the site goes live you can switch it on in the Administrator.</li>
+	<li>Skip <strong>Install Additional Languages</strong> for now: the Dutch version of the site follows in chapter 14.</li>
+</ol>
+<figure class="screenshot-todo"><figcaption>Screenshot: the page Congratulations! Your Joomla site is ready, with Automated Updates and the buttons Open Site and Open Administrator</figcaption></figure>
+
+<h3>View the result</h3>
+<ol>
+	<li>Click <strong>Open Site</strong>. <strong>Result:</strong> The home page of the club site opens in a new tab: the name <em>Greenway Cycling Club</em> at the top, a main menu with <em>Home</em>, and a login form. There is no content yet.</li>
+	<li>Go back to the installer tab and click <strong>Open Administrator</strong>. <strong>Result:</strong> The login page of the Administrator opens, at <em>http://localhost/greenway/administrator</em>.</li>
+	<li>Type the <strong>Username</strong> and <strong>Password</strong> of your Super User and click <strong>Log in</strong>. <strong>Result:</strong> The <strong>Home Dashboard</strong> of the Administrator opens. A guided tour <em>Welcome to Joomla!</em> may start: you can follow it, or close it.</li>
+	<li>Look in the folder <code>greenway</code> again. <strong>Result:</strong> The folder <code>installation</code> is gone, and there is a new file <code>configuration.php</code>.</li>
+	<li>Windows and macOS: open phpMyAdmin and click the database <em>greenway</em>. <strong>Result:</strong> It now has many tables, all starting with the same prefix.</li>
+</ol>
+<p>Joomla is installed. The Greenway Cycling Club site runs on your computer, with you as its Super User. In the next
+tutorial you find your way around the Administrator.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>No tour: this happens outside Joomla. Downloading and installing Joomla happens on your own server; a Joomla
+	Playground already has Joomla installed.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Joomla package</strong>: the zip file with all the files of a Joomla version, from downloads.joomla.org.</li>
+	<li><strong>Unpack in the document root</strong>: the files of Joomla go into a folder that the web server shows; the folder name becomes part of the address.</li>
+	<li><strong>Web installer</strong>: the pages Joomla shows in the browser as long as it is not installed, where you enter the site name, the Super User and the database details.</li>
+	<li><strong>Super User</strong>: the first user of the site, who may do everything.</li>
+	<li><strong>Table prefix</strong>: the letters at the start of every table name of the site, so that several sites can share one database.</li>
+	<li><strong>configuration.php</strong>: the file in which Joomla keeps the site name, the database details and other settings.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/getting-started/getting-started-installing-joomla">User Guide: Installing Joomla</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/problems/problems-unable-to-connect-to-the-database">User Guide: Unable to connect to the database</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/problems/problems-unsupported-php-version">User Guide: Unsupported PHP version</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Check all installer labels against a fresh install of Joomla 6.2 (the installation folder of the development site was removed). The labels on this page were taken from the language file and templates of the Joomla 6.2.0 package (installation/language/en-GB/joomla.ini, installation/tmpl, installation/forms/setup.xml), not from the screen: in particular whether the field labels are shown as these sentences, the option name <em>MySQLi</em>, and whether the <strong>Pre-Installation Check</strong> only appears when something is missing.</li>
+		<li>Check that the installer removes the <code>installation</code> folder by itself in a stable release.</li>
+		<li>Check the advice on <strong>Automated Updates</strong> for a local site: is <strong>Disable Automated Updates</strong> right, and where is it switched on again later (chapter 17.4)?</li>
+		<li>Check the download page of downloads.joomla.org (button label) and the name of the zip file.</li>
+		<li>MAMP: check whether the database host <em>localhost</em> works, or whether <em>127.0.0.1:8889</em> is needed.</li>
+		<li>Check that the <em>Welcome to Joomla!</em> tour starts on the first login, and what the frontend of a fresh Joomla 6.2 install shows.</li>
+		<li>Screenshot: Setup Site Name.</li>
+		<li>Screenshot: Database Configuration.</li>
+		<li>Screenshot: the page Congratulations! Your Joomla site is ready.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

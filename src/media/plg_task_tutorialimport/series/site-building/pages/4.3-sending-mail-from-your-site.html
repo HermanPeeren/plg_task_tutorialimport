@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>4.3 Sending mail from your site</title>
+	<meta name="description" content="The club site sends its mail in the name of the club, and on your own computer you catch every mail it sends.">
+</head>
+<body>
+<main>
+<h1>4.3 Sending mail from your site</h1>
+
+<p>The club site will send mail: a new member gets a confirmation, the secretary gets the messages of the contact form.
+On your own computer that mail cannot go out to the internet. In this tutorial you catch every mail the site sends in a
+small program on your computer, so that you can read it, and you give the mail the name of the club.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:4.1">4.1 Name your site and put it offline while you build</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need a mail catcher: a program that acts as a mail server on your computer, keeps every mail it gets and shows it
+in your browser. This tutorial uses <em>Mailpit</em>. Download it from its website for your operating system, unpack it
+and start it. It receives mail on <em>localhost</em>, port <em>1025</em>, and shows it at
+<em>http://localhost:8025</em>. Open that address in your browser to check that it runs.</p>
+
+<h2>Steps</h2>
+<h3>Set the sender and the mail server</h3>
+<ol>
+	<li>Click <strong>System</strong>, then <strong>Global Configuration</strong> in the panel <strong>Setup</strong>.</li>
+	<li>Click the tab <strong>Server</strong> and scroll down to <strong>Mail</strong>.</li>
+	<li>Check that <strong>Send Mail</strong> is <strong>Yes</strong>.</li>
+	<li>In <strong>From Email</strong>, type <em>secretary@greenwaycycling.example</em>.</li>
+	<li>In <strong>From Name</strong>, type <em>Greenway Cycling Club</em>.</li>
+	<li>Set <strong>Mailer</strong> to <strong>SMTP</strong>. <strong>Result:</strong> The SMTP fields appear.</li>
+	<li>Fill them in for the mail catcher:
+		<ul>
+			<li><strong>SMTP Host</strong>: <em>localhost</em></li>
+			<li><strong>SMTP Port</strong>: <em>1025</em></li>
+			<li><strong>SMTP Security</strong>: <em>None</em></li>
+			<li><strong>SMTP Authentication</strong>: <em>No</em></li>
+		</ul>
+	</li>
+	<li>Click <strong>Save</strong>.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the Mail settings on the tab Server, with Mailer SMTP and the settings for the mail catcher.</figcaption>
+</figure>
+
+<h3>Send a test mail</h3>
+<ol>
+	<li>Under the mail settings, click <strong>Send Test Mail</strong>. <strong>Result:</strong> A message says that the
+		email was sent using <strong>SMTP</strong>.</li>
+	<li>Open <em>http://localhost:8025</em> in your browser. <strong>Result:</strong> Mailpit shows the mail
+		<em>Test mail from Greenway Cycling Club</em>, from Greenway Cycling Club &lt;secretary@greenwaycycling.example&gt;.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the test mail in Mailpit.</figcaption>
+</figure>
+
+<h3>Change the text of a mail</h3>
+<p>Every mail Joomla sends has a template with its subject and text. You change the test mail.</p>
+<ol>
+	<li>Click <strong>System</strong>, then <strong>Mail Templates</strong> in the panel <strong>Templates</strong>.
+		<strong>Result:</strong> The list of all mails Joomla can send.</li>
+	<li>Find <strong>Global Configuration: Test Mail</strong> and click the button of your language under
+		<strong>Edit Templates</strong>. <strong>Result:</strong> The template opens.</li>
+	<li>In <strong>Subject</strong>, type <em>{SITENAME}: the mail works!</em>. <em>{SITENAME}</em> is a tag: Joomla
+		replaces it with the name of the site.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+
+<h3>View the result</h3>
+<ol>
+	<li>Go back to <strong>System &gt; Global Configuration</strong>, tab <strong>Server</strong>, and click
+		<strong>Send Test Mail</strong> again.</li>
+	<li>Look in Mailpit. <strong>Result:</strong> The new mail has the subject <em>Greenway Cycling Club: the mail works!</em></li>
+</ol>
+<p>Your site now sends mail in the name of the club, and while you build it, every mail ends up in the mail catcher
+instead of in someone's inbox. When the site goes live, you set the mail server of your host instead
+(<a href="sb:17.4">17.4</a>).</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>This tutorial has no guided tour: a Joomla Playground cannot send mail, and there is no mail catcher in the browser.
+		Outline of a tour, should the Playground get a mail catcher:</p>
+	<ol>
+		<li>System &gt; Global Configuration, tab Server, section Mail.</li>
+		<li>From Email and From Name of the club.</li>
+		<li>Mailer SMTP with the host and port of the mail catcher; Save.</li>
+		<li>Send Test Mail; look at the mail in the mail catcher.</li>
+		<li>System &gt; Mail Templates: edit the subject of Global Configuration: Test Mail.</li>
+		<li>Send Test Mail again and see the new subject.</li>
+	</ol>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Mailer</strong>: how Joomla hands over its mail: to PHP, to Sendmail or to a mail server (SMTP).</li>
+	<li><strong>From address</strong>: the address and name your site's mail comes from.</li>
+	<li><strong>Test mail</strong>: a mail to the From Email, to check the mail settings.</li>
+	<li><strong>Mail catcher</strong>: a program on your own computer that receives all mail and shows it, without
+		sending it on.</li>
+	<li><strong>Mail templates</strong>: the subject and text of every mail Joomla sends, which you can change.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/problems/problems-get-locally-hosted-joomla-website-e-mail-functions-to-work">User Guide: Get e-mail to work on a locally hosted Joomla website</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/configuration/configuration-smtp-mail-gmail">User Guide: SMTP mail with Gmail</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/configuration/sending-email-using-oauth-2-0">User Guide: Sending email using OAuth 2.0</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/mail-templates">User Guide: Mail Templates</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/mail-templates/mail-templates-options">User Guide: Mail Templates Options</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/mail-templates/mail-templates-editing">User Guide: Editing Mail Templates</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/mail-templates/managing-template-layouts">User Guide: Managing Template Layouts</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/mail-templates/mail-templates-tags-cross-reference">User Guide: Mail Templates Tags Cross Reference</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>The mail catcher depends on the local environment chosen in chapter 2 (still to be decided). Mailpit is a
+			proposal; some local server packages bring their own (for example MAMP Pro or Laragon). Add the download link
+			once the choice is made.</li>
+		<li>Screenshots: the Mail settings on the tab Server, the test mail in Mailpit.</li>
+		<li>Check the exact label of the language button under Edit Templates in the Mail Templates list.</li>
+		<li>Not tested yet with Mailpit on WAMP.</li>
+		<li>No guided tour: needs a mail catcher in the Playground. The outline is in the tour block.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

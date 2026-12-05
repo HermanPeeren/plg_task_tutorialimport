@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>Linux</title>
+	<meta name="description" content="Apache, PHP 8.3 or later and MariaDB run on your Linux computer, installed with the package manager.">
+</head>
+<body>
+<main>
+<h1>Linux</h1>
+
+<p>On Linux you install the web server, PHP and the database server with the package manager of your distribution. This
+tab uses Ubuntu 24.04 LTS; on Debian and other distributions based on it, the commands are the same.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:2">2 A web server on your own computer</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>Ubuntu 24.04 LTS or later (or Debian 13 or later), and an account that may use <code>sudo</code>. Older versions,
+such as Ubuntu 22.04, come with a PHP version that is too old for Joomla 6.</p>
+
+<h2>Steps</h2>
+<h3>Install Apache, PHP and MariaDB</h3>
+<ol>
+	<li>Open a terminal.</li>
+	<li>Update the list of packages:
+		<pre><code>sudo apt update</code></pre>
+		Type your password when asked.</li>
+	<li>Install the web server, the database server, PHP and the PHP extensions Joomla uses:
+		<pre><code>sudo apt install apache2 mariadb-server php libapache2-mod-php php-mysql php-xml php-zip php-gd php-intl php-curl php-mbstring unzip</code></pre>
+		Type <em>Y</em> when asked whether to continue. <strong>Result:</strong> The packages are installed, and Apache and MariaDB start by themselves.</li>
+	<li>Switch on the Apache module for friendly URLs, which you use in chapter 4:
+		<pre><code>sudo a2enmod rewrite
+sudo systemctl restart apache2</code></pre>
+	</li>
+</ol>
+
+<h3>Check the versions</h3>
+<ol>
+	<li>Check the PHP version:
+		<pre><code>php -v</code></pre>
+		<strong>Result:</strong> The first line shows <em>PHP 8.3</em> or later.</li>
+	<li>Check the MariaDB version:
+		<pre><code>mariadb --version</code></pre>
+		<strong>Result:</strong> The version is 10.4 or later (Ubuntu 24.04 has 10.11).</li>
+</ol>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open your browser and go to <em>http://localhost</em>. <strong>Result:</strong> The <strong>Apache2 Default Page</strong> opens, with the words <em>It works!</em></li>
+</ol>
+<figure class="screenshot-todo"><figcaption>Screenshot: the Apache2 Default Page at http://localhost</figcaption></figure>
+<p>Apache, PHP and MariaDB run on your computer, and start by themselves when the computer starts. Your sites go into the
+folder <code>/var/www/html</code>: the club site will be in <code>/var/www/html/greenway</code>, at
+<code>http://localhost/greenway</code>.</p>
+<p>This setup has no phpMyAdmin: in <a href="sb:2.2">2.2 Create a database for your site</a> you create the database
+with a few commands in the terminal.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>No tour: this happens outside Joomla.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>LAMP</strong>: Linux, Apache, MySQL (or MariaDB) and PHP, the classic combination for running PHP sites.</li>
+	<li><strong>Package manager</strong>: the tool (<code>apt</code>) that installs and updates software on Ubuntu and Debian.</li>
+	<li><strong>PHP extension</strong>: an add-on for PHP, such as <code>php-mysql</code> for the database connection or <code>php-intl</code> for languages.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/local-setup/hosting-local-hosting-on-linux">User Guide: Local Hosting on Linux</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/test-installations/test-installations-permissions-linux">User Guide: Permissions on Linux</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/hosting-notes/hosting-notes-how-do-unix-file-permissions-work-3f">User Guide: How do Unix file permissions work?</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>OPEN CHOICE (series plan: "apt LAMP or FlyEnv; tbd"). This draft uses apt (Ubuntu 24.04 LTS ships PHP 8.3 and MariaDB 10.11), because it needs no extra download and the steps fit on one page. FlyEnv is not checked yet.</li>
+		<li>Test the package list on a fresh Ubuntu 24.04 and Debian 13: does the Joomla installer report anything missing? Does <code>a2enmod rewrite</code> need <code>AllowOverride All</code> for <code>/var/www</code> before friendly URLs work (chapter 4.2)?</li>
+		<li>Other distributions (Fedora, Arch) are not covered.</li>
+		<li>Screenshot: the Apache2 Default Page.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

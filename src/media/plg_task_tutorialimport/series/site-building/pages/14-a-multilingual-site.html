@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>14 A multilingual site</title>
+	<meta name="description" content="Give the club site a Dutch version next to the English one, with a switch between the two languages.">
+</head>
+<body>
+<main>
+<h1>14 A multilingual site</h1>
+
+<p>Many members of the Greenway Cycling Club speak Dutch, and the club rides across the border every month. In this
+chapter the club site gets a Dutch version next to the English one. Visitors choose their language with a flag at the
+top of the page, and every page leads to the same page in the other language.</p>
+
+<h2>What you will be able to do</h2>
+<ul>
+	<li>Install a language pack, so that Joomla shows its own texts in another language.</li>
+	<li>Turn a site with one language into a site with two languages, each with its own home page and menu.</li>
+	<li>Link a page to its translation, so the language switch goes to the same page in the other language.</li>
+	<li>Change any text that Joomla shows, in one language or in all of them, without changing Joomla's files.</li>
+</ul>
+
+<h2>How Joomla handles languages</h2>
+<p>A Joomla site has two kinds of text:</p>
+<ul>
+	<li><strong>Texts of Joomla itself</strong>, such as <em>Read more</em>, the labels of the login form and all the
+	texts of the Administrator. They come from <em>language packs</em>: a set of files per language. English (en-GB) is
+	always installed; other languages are extensions that you install.</li>
+	<li><strong>Your own content</strong>: articles, categories, menu items, modules. You write those yourself, in
+	every language you want. Every item has a <strong>Language</strong> field: a specific language, or
+	<em>All</em>.</li>
+</ul>
+<p>A site becomes multilingual when you publish a <em>content language</em> for every language and switch on the
+<em>System - Language Filter</em> plugin. From then on, every address starts with a language code
+(<code>/en/</code>, <code>/nl/</code>), and Joomla shows only the content in that language (and the content set to
+<em>All</em>). Every language has its own home page. A <em>Language Switcher</em> module shows the flags that take a
+visitor to the other language. When you link a page to its translation (an <em>association</em>), the flag goes to
+that translation instead of to the home page of the other language.</p>
+<figure class="screenshot-todo"><figcaption>Diagram: one Joomla site with two content languages. Left the English
+branch (/en/: Main Menu, English home page, English articles), right the Dutch branch (/nl/: Hoofdmenu, Dutch home
+page, Dutch articles); between them the Language Filter plugin, the Language Switcher module and dotted lines for the
+associations between translated pages.</figcaption></figure>
+<p>A <em>language override</em> is something else: it replaces one text of a language pack by your own text, for
+example a different text on the <em>Read more</em> button. That is also useful on a site with only one language.</p>
+
+<h2>The tutorials of this chapter</h2>
+<ul>
+	<li><a href="sb:14.1">14.1 Install a language</a></li>
+	<li><a href="sb:14.2">14.2 Make the site multilingual</a></li>
+	<li><a href="sb:14.3">14.3 Link translations: associations</a></li>
+	<li><a href="sb:14.4">14.4 Change a text of Joomla: language overrides</a></li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/languages">User Guide: Languages</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>The diagram of a site with two content languages (see the placeholder).</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

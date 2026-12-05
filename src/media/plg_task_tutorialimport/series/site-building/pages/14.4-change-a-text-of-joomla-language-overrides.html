@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>14.4 Change a text of Joomla: language overrides</title>
+	<meta name="description" content="Change the text of the Read more button of the club site into your own words, without changing Joomla's files.">
+	<meta name="tutorial-tour" content="change-a-text-of-joomla-language-overrides.json">
+	<meta name="tutorial-tour-steps" content="11">
+</head>
+<body>
+<main>
+<h1>14.4 Change a text of Joomla: language overrides</h1>
+
+<p>Under every news item on the home page of the club site is a button <em>Read more: ...</em>. The club would
+rather say <em>Read the full story</em>. That text is not in an article: Joomla itself writes it. In this tutorial you
+replace it by your own text, in a way that survives every update of Joomla.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:14.1">14.1 Install a language</a> (only to understand what a language pack is: this tutorial also
+	works on a site with one language)</li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need an article on the home page with a <em>Read more</em> button: a featured article in the category
+<em>News</em> with a <em>Read More</em> break in its text, for example <em>Spring Ride to the Coast</em>.</p>
+
+<h2>Steps</h2>
+<h3>Find the text</h3>
+<ol>
+	<li>View the site. <strong>Result:</strong> Under <em>Spring Ride to the Coast</em> is the button <em>Read more:
+	Spring Ride to the Coast</em>.</li>
+	<li>In the Administrator, click <strong>System</strong>, then in the panel <strong>Manage</strong> click
+	<strong>Language Overrides</strong>. <strong>Result:</strong> The page <strong>Languages: Overrides</strong>
+	opens.</li>
+	<li>In the list <strong>- Select Language &amp; Client -</strong>, choose <em>English (en-GB) - Site</em>.
+	<strong>Result:</strong> The page reloads with the overrides for the English texts of the site: there are none
+	yet.</li>
+	<li>Click <strong>New</strong>. <strong>Result:</strong> The form <strong>Languages: Edit Override</strong> opens.
+	On the right you search for the text you want to change.</li>
+	<li>In <strong>Search Text</strong>, type <em>Read more</em> (leave <strong>Search For</strong> at
+	<em>Value</em>) and click <strong>Search</strong>. <strong>Result:</strong> The first time, Joomla reads all
+	language files, which takes a moment. Then <strong>Search Results</strong> lists every text with <em>Read more</em>
+	in it, each with its <em>language constant</em>: the name by which Joomla finds the text.</li>
+	<li>Click the result <strong>JGLOBAL_READ_MORE_TITLE</strong>, with the value <em>Read more: %s</em>.
+	<strong>Result:</strong> On the left, <strong>Language Constant</strong> and <strong>Text</strong> are filled
+	in.</li>
+</ol>
+<figure class="screenshot-todo"><figcaption>Screenshot: Languages: Edit Override with the search results for Read
+more.</figcaption></figure>
+
+<h3>Change the text</h3>
+<ol>
+	<li>Change <strong>Text</strong> into <em>Read the full story: %s</em>. Keep the <em>%s</em>: Joomla puts the title
+	of the article there.</li>
+	<li>Click <strong>Save &amp; Close</strong>. <strong>Result:</strong> The message <em>Language Override was
+	saved.</em> The list shows your override.</li>
+</ol>
+
+<h3>View the result</h3>
+<ol>
+	<li>Reload the home page of the site. <strong>Result:</strong> The button now says <em>Read the full story: Spring
+	Ride to the Coast</em>.</li>
+</ol>
+<p>You replaced a text of Joomla by your own. Joomla keeps overrides in a separate file per language, so an update
+of Joomla or of a language pack does not undo them. On a multilingual site you make an override for each language
+in which you want to change the text: choose <em>Dutch (nl-NL) - Site</em> for the Dutch button.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Language string</strong>: a text of Joomla, stored in a language file as a language constant with its
+	value, such as <em>JGLOBAL_READ_MORE_TITLE="Read more: %s"</em>.</li>
+	<li><strong>Language override</strong>: your own value for a language constant, for one language and for either the
+	site or the Administrator; it takes the place of the value in the language pack.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/languages/languages-language-overrides">User Guide: Language Overrides</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/languages/language-fallbacks">User Guide: Language Fallbacks</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/languages/languages-debugging-a-translation">User Guide: Debugging a Translation</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshot of the override form with the search results.</li>
+		<li>Screenshots of the button before and after.</li>
+		<li>Test the Guided Tour in the Playground (the step that chooses the language reloads the page).</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>4.1 Name your site and put it offline while you build</title>
+	<meta name="description" content="The site is called Greenway Cycling Club, has a short description for search engines, and shows a friendly message to visitors while you build it.">
+	<meta name="tutorial-tour" content="name-your-site-and-put-it-offline-while-you-build.json">
+	<meta name="tutorial-tour-steps" content="10">
+</head>
+<body>
+<main>
+<h1>4.1 Name your site and put it offline while you build</h1>
+
+<p>Your new site still has the name you typed while installing, and anyone who finds it sees an empty site. In this
+tutorial you give it the name of the club and a short description, and you hang a "back soon" sign on the door while
+you build the pages.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:3.2">3.2 Find your way in the Administrator</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the Joomla site you installed in <a href="sb:3.1">3.1 Download and install Joomla</a>, for example at
+<em>http://localhost/greenway</em>, and you are logged in to its Administrator as Super User.</p>
+
+<h2>Steps</h2>
+<h3>Open the Global Configuration</h3>
+<ol>
+	<li>In the menu on the left, click <strong>System</strong>. <strong>Result:</strong> The System Dashboard opens.</li>
+	<li>In the panel <strong>Setup</strong>, click <strong>Global Configuration</strong>. <strong>Result:</strong> The
+		Global Configuration opens on the tab <strong>Site</strong>.</li>
+</ol>
+<figure class="image"><img src="images/4.1/global-configuration-site.png" alt="Global Configuration, tab Site" width="1280" height="720" loading="lazy">
+<figcaption>The Global Configuration, tab Site, with Site Name and Site Offline.</figcaption></figure>
+
+<h3>Name the site</h3>
+<ol>
+	<li>In <strong>Site Name</strong>, type <em>Greenway Cycling Club</em>.</li>
+	<li>Under <strong>Metadata</strong>, in <strong>Site Meta Description</strong>, type <em>The Greenway Cycling Club
+		organises rides every weekend, for beginners and for the fast group.</em> Search engines can show this sentence
+		under the name of your site.</li>
+</ol>
+
+<h3>Put the site offline</h3>
+<ol>
+	<li>Set <strong>Site Offline</strong> to <strong>Yes</strong>. <strong>Result:</strong> The fields
+		<strong>Offline Message</strong>, <strong>Custom Message</strong> and <strong>Offline Image</strong> appear.</li>
+	<li>Leave <strong>Offline Message</strong> at <em>Use Custom Message</em>.</li>
+	<li>In <strong>Custom Message</strong>, replace the text with <em>Our new website is on its way. See you soon on the
+		road!</em></li>
+	<li>Click <strong>Save</strong>. <strong>Result:</strong> The message <em>Configuration saved.</em> appears and the
+		form stays open.</li>
+</ol>
+
+<h3>View the result</h3>
+<ol>
+	<li>In the header of the Administrator, click the name of your site, <strong>Greenway Cycling Club</strong>, to open
+		the site in a new tab. <strong>Result:</strong> Instead of the home page, you see your message and a login form.
+		The browser tab shows the new name.
+		<figure class="screenshot-todo">
+			<figcaption>Screenshot: the offline page of the Greenway Cycling Club with the custom message and the login form.</figcaption>
+		</figure>
+	</li>
+	<li>Log in on that page with the username and password of your Super User. <strong>Result:</strong> You see the site
+		as usual. Visitors who are not logged in still see the offline page.</li>
+</ol>
+<p>You named the site, described it for search engines and put it offline. While you build, log in on the offline page
+to see your work. When your login session ends, you see the offline page again: just log in once more. On a site on your
+own computer nobody else can see it anyway, so you may also set <strong>Site Offline</strong> back to <strong>No</strong>
+until you go live.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Global Configuration</strong>: the settings of the whole site, under <strong>System</strong>.</li>
+	<li><strong>Site name</strong>: the name of the site, used in the browser tab, in mails and in the Administrator.</li>
+	<li><strong>Default metadata</strong>: the description search engines get for every page that has no description of
+		its own.</li>
+	<li><strong>Site offline</strong>: visitors see a message instead of the site; users who log in still see the site.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/configuration/configuration-global-configuration">User Guide: Global Configuration</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/configuration/configuration-site-offline">User Guide: Site Offline</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshot of the offline page with the custom message.</li>
+		<li>Editorial choice: keep the local site offline during the whole series (and log in on the offline page), or
+			put it back online and switch it offline again in chapter 17 (going live)? The text now leaves it to the reader.</li>
+		<li>The tour has not been run in a Playground yet.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>2 A web server on your own computer</title>
+	<meta name="description" content="Why you build the site on your own computer first, and what you install for it: a web server, PHP and a database.">
+</head>
+<body>
+<main>
+<h1>2 A web server on your own computer</h1>
+
+<p>You build the Greenway Cycling Club site on your own computer first. Nobody sees it while you work on it, it costs
+nothing, and you can try things out without breaking a live site. For that, your computer needs the same parts as a web
+host: a web server, PHP and a database.</p>
+
+<h2>After this chapter</h2>
+<ul>
+	<li>Your computer runs a web server with PHP and a database server.</li>
+	<li>You can open <code>http://localhost</code> in your browser and see a page from your own web server.</li>
+	<li>You have an empty database and a database user for the club site, ready for installing Joomla.</li>
+</ul>
+
+<h2>A local environment</h2>
+<p>A <strong>local environment</strong> (or local server) is a web server, PHP and a database server on your own
+computer. You install them together with one tool, which also gives you a button or command to start and stop them.</p>
+<ul>
+	<li>The <strong>web server</strong> (Apache or Nginx) answers the requests of your browser.</li>
+	<li><strong>PHP</strong> runs Joomla. Joomla 6 needs PHP 8.3 or later.</li>
+	<li>The <strong>database server</strong> (MySQL or MariaDB) stores the content and settings of your site. Joomla 6
+	needs MySQL 8.0.13 or later, or MariaDB 10.4 or later. (PostgreSQL 12 or later also works, but this series uses MySQL
+	or MariaDB.)</li>
+</ul>
+<p>Your own computer is called <strong>localhost</strong>. The address <code>http://localhost</code> opens a page of the
+web server on your own computer, not on the internet. The web server shows the files of one folder, the
+<strong>document root</strong>. Every folder in it becomes an address: the folder <code>greenway</code> becomes
+<code>http://localhost/greenway</code>.</p>
+
+<h3>What Joomla 6 needs</h3>
+<table>
+	<thead>
+		<tr><th>Part</th><th>Joomla 6 needs</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>PHP</td><td>8.3 or later</td></tr>
+		<tr><td>PHP extensions</td><td>json, xml, zlib, a database extension (mysqli or pdo_mysql); recommended: gd, intl, iconv, zip</td></tr>
+		<tr><td>Database</td><td>MySQL 8.0.13 or later, MariaDB 10.4 or later, or PostgreSQL 12 or later</td></tr>
+		<tr><td>Web server</td><td>Apache or Nginx (IIS also works)</td></tr>
+	</tbody>
+</table>
+<p>The tools in <a href="sb:2.1">2.1 Set up a local server</a> give you all of this. The Joomla installer checks it for
+you, and tells you if something is missing.</p>
+
+<h2>Tutorials in this chapter</h2>
+<ul>
+	<li><a href="sb:2.1">2.1 Set up a local server</a>, with one tab per operating system:
+		<a href="sb:2.1a">Windows</a>, <a href="sb:2.1b">macOS</a> and <a href="sb:2.1c">Linux</a>.</li>
+	<li><a href="sb:2.2">2.2 Create a database for your site</a></li>
+</ul>
+
+<h2>Other ways</h2>
+<p>There are other ways to run Joomla locally: Docker, a Raspberry Pi, or Apache, PHP and MySQL installed by hand. They
+are described in the User Guide (see below), but they are not needed for this series.</p>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/local-setup">User Guide: Local Setup</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/hosting/local-setup-reference">User Guide: Local Setup Reference</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/local-setup/hosting-local-hosting-on-windows">User Guide: Local Hosting on Windows</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/local-setup/laragon-setup-windows">User Guide: Laragon Setup (Windows)</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/local-setup/hosting-local-hosting-on-linux">User Guide: Local Hosting on Linux</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/local-setup/docker-setup">User Guide: Docker Setup</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/local-setup/hosting-installing-joomla-on-a-raspberry-pi">User Guide: Installing Joomla on a Raspberry Pi</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/test-installations/test-installations-setting-up-apache-php-and-mysql-manually">User Guide: Setting up Apache, PHP and MySQL manually</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/test-installations/test-installations-permissions-linux">User Guide: Permissions on Linux</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/test-installations/test-installations-permissions-windows">User Guide: Permissions on Windows</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/hosting-notes/hosting-notes-how-do-unix-file-permissions-work-3f">User Guide: How do Unix file permissions work?</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/hosting-notes/hosting-notes-how-do-windows-file-permissions-work-3f">User Guide: How do Windows file permissions work?</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>PROVISIONAL: this chapter waits for the environments report; the choice of local server tool(s) is still open (see 2.1).</li>
+		<li>The requirements come from the Joomla 6.2.0 package (installation/src/Model/ChecksModel.php and installation/src/Helper/DatabaseHelper.php; JOOMLA_MINIMUM_PHP in index.php). Recommended versions and the web server versions still need a source; the User Guide page "Hosting Setup" covers Joomla 4 and 5 only.</li>
+		<li>A diagram of a local environment (browser and server on one computer, localhost) could go here; it can reuse the diagram of chapter 1.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

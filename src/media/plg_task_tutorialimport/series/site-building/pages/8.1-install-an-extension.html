@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>8.1 Install an extension</title>
+	<meta name="description" content="You install Akeeba Backup from a package file and see how Joomla can find extensions that are on the server but not installed.">
+</head>
+<body>
+<main>
+<h1>8.1 Install an extension</h1>
+
+<p>Before the club's site goes live, you want to be able to make a complete copy of it: all files and the whole
+database in one file. Joomla cannot do that by itself, but the free Akeeba Backup can, and you will use it again in
+tutorial 17.2 to move the site to a host. In this tutorial you add it to your site.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:8">8 Extensions</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>Your local Greenway Cycling Club site, and a connection to the internet to download the extension. You are logged in
+to the Administrator.</p>
+
+<h2>Steps</h2>
+<h3>Download the package</h3>
+<ol>
+	<li>In your web browser, open <em>https://www.akeeba.com/download.html</em> and choose <strong>Akeeba Backup for
+	Joomla</strong>, the free Core version. <strong>Result:</strong> A list of versions appears, the newest at the top.</li>
+	<li>Check that the newest version supports your version of Joomla, then download the package. <strong>Result:</strong>
+	A zip file whose name starts with <em>pkg_akeeba</em> is in your downloads folder. Do not unpack it: Joomla installs
+	the zip file as it is.</li>
+</ol>
+
+<h3>Install it</h3>
+<ol>
+	<li>In the Administrator, click <strong>System</strong> in the menu on the left. <strong>Result:</strong> The System
+	Dashboard appears, with panels such as <strong>Install</strong>, <strong>Manage</strong> and <strong>Update</strong>.</li>
+	<li>In the panel <strong>Install</strong>, click <strong>Extensions</strong>. <strong>Result:</strong> The page
+	<strong>Extensions: Install</strong> opens with the tabs <strong>Upload Package File</strong>, <strong>Install from
+	Folder</strong>, <strong>Install from URL</strong> and <strong>Install from Web</strong>.</li>
+	<li>On the tab <strong>Upload Package File</strong>, drag the zip file onto the area <em>Drag and drop file here to
+	upload.</em>, or click <strong>Browse for file</strong> and choose it. <strong>Result:</strong> Joomla uploads and
+	installs the package. A green message says that the installation of the package was successful, and Akeeba shows a
+	welcome text.</li>
+</ol>
+<figure class="image"><img src="images/8.1/install-upload-package.png" alt="Extensions: Install with the drop area" width="1280" height="720" loading="lazy">
+<figcaption>Extensions: Install, tab Upload Package File, with the drop area.</figcaption></figure>
+
+<h3>Find the new extension</h3>
+<ol>
+	<li>Click <strong>Components</strong> in the menu on the left. <strong>Result:</strong> <strong>Akeeba Backup</strong>
+	is in the list of components.</li>
+	<li>Click <strong>System</strong>, then in the panel <strong>Manage</strong> click <strong>Extensions</strong>.
+	<strong>Result:</strong> The list of all installed extensions appears.</li>
+	<li>Type <em>akeeba</em> in the search field and press Enter. <strong>Result:</strong> You see the package and the
+	extensions it contains: a component, plugins, a module and more. The column <strong>Type</strong> tells you which
+	is which; the column <strong>Package ID</strong> links them to the package.</li>
+</ol>
+
+<h3>Other ways to install</h3>
+<ul>
+	<li><strong>Install from URL</strong>: paste the address of a package file; Joomla downloads it for you.</li>
+	<li><strong>Install from Folder</strong>: install from an unpacked package that is already on the server.</li>
+	<li><strong>Install from Web</strong>: lets you search the Joomla Extensions Directory
+	and install from it directly.</li>
+	<li><strong>Discover</strong> (<strong>System</strong>, panel <strong>Install</strong>): if someone copied the files
+	of an extension to the server, for example by FTP, Joomla does not know it yet. Click <strong>Discover</strong> in the
+	toolbar; Joomla lists what it found. Tick it and click <strong>Install</strong>.</li>
+</ul>
+
+<h3>View the result</h3>
+<ol>
+	<li>Click <strong>Components &gt; Akeeba Backup</strong>. <strong>Result:</strong> The first time, Akeeba Backup asks
+	a few questions to set itself up; the default answers are fine. Then its control panel shows the button to make a
+	backup.</li>
+</ol>
+<p>You downloaded an extension package and installed it with the Joomla installer. Every extension, whether it is a
+module, a plugin, a template or a whole package, is installed in the same way.</p>
+<p>To remove an extension later, select it in <strong>System &gt; Manage &gt; Extensions</strong> and choose
+<strong>Actions &gt; Uninstall</strong>. Keep Akeeba Backup: you need it in tutorial 17.2.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>This tutorial downloads an extension from the internet, so it has no tour in the Joomla Playground. A tour
+	should do the parts that need no download:</p>
+	<ol>
+		<li>System &gt; Install: Extensions, and a look at the tabs Upload Package File, Install from Folder and Install from URL.</li>
+		<li>Discover: the setup puts the files of a small module on the server; the reader clicks Discover, ticks the module and clicks Install.</li>
+		<li>System &gt; Manage: Extensions, searching for the new module and looking at its Type, Version and Author.</li>
+		<li>Content &gt; Site Modules &gt; New: the new module type is in the list.</li>
+	</ol>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Extension package</strong>: a zip file with an extension, or several extensions, and a description of
+	what to install.</li>
+	<li><strong>Upload Package File</strong>: installing a package from your own computer.</li>
+	<li><strong>Install from URL / Install from Web</strong>: installing a package that Joomla downloads itself.</li>
+	<li><strong>Discover</strong>: installing an extension whose files are already on the server.</li>
+	<li><strong>Uninstall</strong>: removing an extension with all its files and database tables.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/extensions/extensions-installing-an-extension">User Guide: Installing an Extension</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/extensions/extensions-free-and-commercial-extensions">User Guide: Free and Commercial Extensions</a></li>
+	<li><a href="https://www.akeeba.com/documentation/akeeba-backup-joomla.html">Akeeba Backup documentation</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshot of the Akeeba Backup control panel after installation.</li>
+		<li>Check the steps on akeeba.com and of the Akeeba set-up wizard against the current version.</li>
+		<li>A Playground tour of the Discover part (outline above).</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>6.2 Core site modules for your example site</title>
+	<meta name="description" content="The club site gets a list of the latest news on every page, a welcome for new riders on the home page only, and a footer with the name of the club.">
+	<meta name="tutorial-tour" content="core-site-modules-for-your-example-site.json">
+	<meta name="tutorial-tour-steps" content="29">
+</head>
+<body>
+<main>
+<h1>6.2 Core site modules for your example site</h1>
+
+<p>Visitors of the club site should see at a glance what is new, and new riders should feel welcome as soon as they
+arrive. In this tutorial you add a list of the three newest news items next to every page, a short welcome under the
+header of the home page, and a line with the name of the club at the bottom of every page.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:6.1">6.1 Find the module positions of your template</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the club site of <a href="sb:6.1">6.1</a>: the category <em>News</em> with a few articles in it, the Main
+Menu with the menu item <em>Home</em>, and the modules of chapter 5.</p>
+
+<h2>Steps</h2>
+<h3>Look at the modules you already have</h3>
+<ol>
+	<li>Click <strong>Content &gt; Site Modules</strong>. <strong>Result:</strong> Next to the menu modules of chapter 5,
+		the list has two modules that every new Joomla site has: <em>Login Form</em> in <em>sidebar-right</em> and
+		<em>Breadcrumbs</em> in <em>breadcrumbs</em>. The breadcrumbs show visitors where they are, above the main
+		content; the login form is for the members of the club, later in this series. Leave them as they are.</li>
+</ol>
+
+<h3>A list of the latest news</h3>
+<ol>
+	<li>Click <strong>New</strong>. <strong>Result:</strong> The page <em>Select a Module Type</em> shows all types of
+		site modules.</li>
+	<li>Click <strong>Articles</strong>. <strong>Result:</strong> The form for a new module of the type Articles opens,
+		on the tab <strong>Module</strong>.</li>
+	<li>Fill in:
+		<ul>
+			<li><strong>Title</strong>: <em>Latest News</em></li>
+			<li><strong>Category</strong>: <em>News</em></li>
+			<li><strong>Articles to Display</strong>: <em>3</em></li>
+			<li><strong>Position</strong> (on the right): <em>Sidebar-right [sidebar-right]</em>, in the group <em>Cassiopeia</em></li>
+		</ul>
+	</li>
+	<li>Click the tab <strong>Ordering Options</strong> and fill in:
+		<ul>
+			<li><strong>Article Field to Order By</strong>: <em>Created Date</em></li>
+			<li><strong>Ordering Direction</strong>: <em>Descending</em></li>
+		</ul>
+		The newest article now comes first.</li>
+	<li>Click <strong>Save &amp; Close</strong>. <strong>Result:</strong> The message <em>Module saved.</em> The list
+		shows <em>Latest News</em> in the position <em>sidebar-right</em>; the column <strong>Pages</strong> says
+		<em>All</em>: a new module shows on all pages.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the module Latest News on the tab Module, with Category News, Articles to Display 3 and Position sidebar-right.</figcaption>
+</figure>
+
+<h3>A welcome on the home page only</h3>
+<ol>
+	<li>Click <strong>New</strong>, then <strong>Custom</strong>. <strong>Result:</strong> The form for a module with a
+		text of your own opens.</li>
+	<li>Fill in:
+		<ul>
+			<li><strong>Title</strong>: <em>Ride with us</em></li>
+			<li>In the editor: <em>Ride with us every Saturday and Sunday. New riders are always welcome.</em></li>
+			<li><strong>Position</strong>: <em>Top-a [top-a]</em>, in the group <em>Cassiopeia</em>: a wide box under the
+				header</li>
+		</ul>
+	</li>
+	<li>Click the tab <strong>Menu Assignment</strong>.</li>
+	<li>At <strong>Module Assignment</strong>, choose <em>Only on the pages selected</em>. <strong>Result:</strong> A list
+		of all menu items, per menu, with a checkbox for each.</li>
+	<li>Click <strong>None</strong> to clear all checkboxes, then tick <em>Home</em> in the Main Menu.</li>
+	<li>Click <strong>Save &amp; Close</strong>. <strong>Result:</strong> The list shows <em>Ride with us</em> in
+		<em>top-a</em>; the column <strong>Pages</strong> says <em>Selected</em>.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the tab Menu Assignment of Ride with us, with Only on the pages selected and only Home ticked.</figcaption>
+</figure>
+
+<h3>A footer with the name of the club</h3>
+<ol>
+	<li>Click <strong>New</strong>, then <strong>Footer</strong>. <strong>Result:</strong> The form for a footer module
+		opens. This module type shows a copyright line with the year and the name of the site.</li>
+	<li>Fill in:
+		<ul>
+			<li><strong>Title</strong>: <em>Footer</em>, and next to it set <strong>Title</strong> to <strong>Hide</strong></li>
+			<li><strong>Position</strong>: <em>Footer [footer]</em>, in the group <em>Cassiopeia</em></li>
+		</ul>
+	</li>
+	<li>Click <strong>Save &amp; Close</strong>. <strong>Result:</strong> The position <em>footer</em> now has two
+		modules: the Footer Menu of <a href="sb:5.4">5.4</a> and Footer.</li>
+</ol>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open the home page of the site. <strong>Result:</strong> Under the header, a card with <em>Ride with us</em> and
+		the welcome. On the right, the card <em>Latest News</em> with the titles of the three newest news articles. At
+		the bottom, the Footer Menu and the line <em>Copyright © 2026 Greenway Cycling Club. All Rights Reserved.</em>,
+		with the current year.
+		<figure class="screenshot-todo">
+			<figcaption>Screenshot: the home page with Ride with us under the header, Latest News on the right and the footer.</figcaption>
+		</figure>
+	</li>
+	<li>Click <strong>About Us</strong>. <strong>Result:</strong> <em>Ride with us</em> is gone: it only shows on the home
+		page. <em>Latest News</em> and the footer are still there, and the breadcrumbs above the article show
+		<em>Home</em> and <em>About Us</em>.</li>
+	<li>Click one of the titles in <em>Latest News</em>. <strong>Result:</strong> The news article opens.</li>
+</ol>
+<p>You made three modules of three module types, each in its own position. Two show on all pages; the welcome shows
+only on the home page because you changed its menu assignment.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Articles module</strong>: a list of articles from the categories you choose, in the order you choose;
+		with it you show the latest articles of a category.</li>
+	<li><strong>Breadcrumbs</strong>: a module that shows the path from the home page to the current page.</li>
+	<li><strong>Login Form</strong>: a module where visitors log in on the site.</li>
+	<li><strong>Custom module</strong>: a module with a text of your own, written in the editor.</li>
+	<li><strong>Footer module</strong>: a module with a copyright line with the year and the site name.</li>
+	<li><strong>Menu assignment</strong>: the pages on which a module shows: all pages, only the pages selected, or all
+		pages except those.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/modules/modules-site-modules">User Guide: Site Modules</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/modules/modules-enabling-the-login-form-module">User Guide: Enabling the Login Form Module</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots: the module Latest News, the menu assignment of Ride with us, the home page with the new modules.</li>
+		<li>Joomla 6.2 has a new module type <em>Articles</em>; the older <em>Articles - Latest (Legacy)</em> also still
+			exists. Check that the User Guide pages linked here use the new one.</li>
+		<li>The guided tour is not yet tested in the Joomla Playground.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

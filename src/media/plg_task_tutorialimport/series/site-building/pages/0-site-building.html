@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>Site Building</title>
+	<meta name="description" content="Build a complete Joomla website, the site of the Greenway Cycling Club, from an empty computer to a live site.">
+</head>
+<body>
+<main>
+<h1>Site Building</h1>
+
+<p>In this series you build a whole website with Joomla, from the very beginning: a computer without a web server, to a
+site that runs on a host with its own domain name. You do it on one example site, the website of the
+<em>Greenway Cycling Club</em>, a small local club that organises rides every weekend.</p>
+<p>Every tutorial adds something to that same site. At the end of the series you have a site with news, a ride calendar,
+ride reports, a members-only area, a contact form, a Dutch version, and you have moved it to a host on the internet.</p>
+
+<h2>What you will build</h2>
+<p>The website of the Greenway Cycling Club has these pages:</p>
+<ul>
+	<li><strong>Home</strong>: the latest news and the next rides.</li>
+	<li><strong>About Us</strong>, with <strong>History</strong> and <strong>The Board</strong>.</li>
+	<li><strong>Rides</strong>, with <strong>Planned Rides</strong> and <strong>Ride Reports</strong>.</li>
+	<li><strong>News</strong>.</li>
+	<li><strong>Members</strong>: only for members who have logged in, with the ride calendar and club documents.</li>
+	<li><strong>Contact</strong>: a contact form for the secretary.</li>
+	<li><strong>Privacy</strong>: the privacy policy.</li>
+</ul>
+<p>Along the way the site gets custom fields for rides (distance in km, difficulty, start location), sponsors shown as
+banners, members who register and log in, ride leaders who write ride reports in their own category, a Dutch version of
+the site, and in the end it goes live on a host. In <a href="sb:1.2">1.2 Plan your example site</a> you draw up the
+plan of this site; the later tutorials refer back to it.</p>
+<p>You build the site on your own computer first, at the address <code>http://localhost/greenway</code> (the exact address
+depends on the local server tool you use). Only in the last chapter does it move to the internet.</p>
+
+<h2>The chapters</h2>
+<p>Do the chapters in this order: each one builds on the site as the earlier chapters left it.</p>
+<ol start="1">
+	<li><a href="sb:1">What does a website need?</a> What happens when someone visits a web page, and the plan of the example site.</li>
+	<li><a href="sb:2">A web server on your own computer</a>: install a local server and create a database.</li>
+	<li><a href="sb:3">Installing Joomla</a>: download and install Joomla, and find your way in the Administrator.</li>
+	<li><a href="sb:4">Basic configuration</a>: the site name, offline while you build, friendly URLs, sending mail.</li>
+	<li><a href="sb:5">The structure of your site: categories and menus</a>: the category tree, the main menu, submenus and other menus.</li>
+	<li><a href="sb:6">Modules and module positions</a>: the blocks around the main content of a page.</li>
+	<li><a href="sb:7">The look of your site: templates</a>: logo, colours, fonts, your own CSS, child templates and overrides.</li>
+	<li><a href="sb:8">Extensions</a>: install extensions, switch plugins on and off, and judge whether an extension is safe.</li>
+	<li><a href="sb:9">More than articles: core components</a>: a contact form, site search, banners and news feeds.</li>
+	<li><a href="sb:10">Custom fields</a>: extra fields for rides, contacts and users.</li>
+	<li><a href="sb:11">Users and access</a>: registration, a members-only area, authors with their own category, safer logins.</li>
+	<li><a href="sb:12">Editors</a>: the right editor buttons and the HTML your editors may use.</li>
+	<li><a href="sb:13">Publishing workflow</a>: a review step before an article is published.</li>
+	<li><a href="sb:14">A multilingual site</a>: a Dutch version of the site.</li>
+	<li><a href="sb:15">Search engines</a>: robots, metadata, structured data and a sitemap.</li>
+	<li><a href="sb:16">Privacy</a>: a privacy policy and consent.</li>
+	<li><a href="sb:17">Going live</a>: a host, a domain, moving the site and what to do after going live.</li>
+</ol>
+
+<h2>Site Building and Content Management</h2>
+<p>The Joomla User Guide has two tutorial series. They work together:</p>
+<ul>
+	<li><strong>Content Management</strong> is for everyone who writes and manages the content of a Joomla site: articles,
+	categories, images, menu items and modules. It starts from a site that already exists. See
+	<a href="cm:1">1 Tutorial Introduction</a> of that series.</li>
+	<li><strong>Site Building</strong>, this series, is for the person who builds the site: the server, the installation,
+	the structure, the look, the extensions, the users and going live.</li>
+</ul>
+<p>You can do the Content Management series on your own local site as soon as you have finished
+<a href="sb:3.2">3.2 Find your way in the Administrator</a>. Some Site Building tutorials go deeper into a subject that
+the Content Management series introduces: for example <a href="sb:5.3">5.3 Submenus</a> builds on
+<a href="cm:10.1">10.1 Submenus</a>, <a href="sb:4.2">4.2 Friendly URLs</a> on <a href="cm:8.1">8.1 SEF URLs</a>, and
+<a href="sb:11.2">11.2 A members-only area</a> on <a href="cm:7.4">7.4 View Access Restrictions</a>. Where a tutorial
+uses something you can learn there, it links to it under Prerequisites.</p>
+
+<h2>What you need</h2>
+<ul>
+	<li>A computer with Windows, macOS or Linux, on which you may install software.</li>
+	<li>An internet connection, to download the software.</li>
+	<li>No knowledge of programming. You type a few commands only on Linux, and you edit a little CSS in chapter 7.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/tutorials/content-management/introduction">Tutorials: Content Management</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/getting-started/getting-started-introduction-to-joomla">User Guide: Introduction to Joomla</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>The theme of the running example is still a proposal (the series plan says "theme still to be chosen"); this page follows docs/writing-tutorials.md: the Greenway Cycling Club.</li>
+		<li>The cm: links use the numbering of the published Content Management series (1 Introduction ... 12 Metadata, December 2026); check that the importer resolves them.</li>
+		<li>The links between Site Building and Content Management tutorials (5.3/10.1, 4.2/8.1, 11.2/7.4) are proposals; check them when those tutorials are written.</li>
+		<li>An illustration of the finished example site (home page) would help; it can only be made when the site has been built.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>14.2 Make the site multilingual</title>
+	<meta name="description" content="Give the club site an English and a Dutch version, each with its own home page and menu, and a language switch at the top of every page.">
+</head>
+<body>
+<main>
+<h1>14.2 Make the site multilingual</h1>
+
+<p>Joomla can speak Dutch now, but the club site is still English only. In this tutorial the site gets a Dutch
+version: a Dutch home page with a Dutch welcome article and a Dutch menu. At the top of every page, visitors click a
+flag to go to the other language.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:14.1">14.1 Install a language</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the club site with the Dutch language installed (<a href="sb:14.1">14.1</a>), the Main Menu with its
+<em>Home</em> menu item and the <em>Main Menu</em> module (<a href="sb:5.2">5.2</a>), and the category
+<em>News</em> with some articles.</p>
+<p>Make a backup of the site first, or try this on a copy: the steps change the language of all your articles and
+menu items.</p>
+
+<h2>Steps</h2>
+<h3>Publish the Dutch content language</h3>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Manage</strong> click <strong>Content
+	Languages</strong>. <strong>Result:</strong> The page <strong>Languages: Content</strong> lists English
+	(published) and Dutch (unpublished).</li>
+	<li>Click the grey status icon of Dutch. <strong>Result:</strong> The message <em>Content Language published.</em>
+	The icon turns green.</li>
+	<li>Click the title of the Dutch content language. <strong>Result:</strong> Its form opens. The <strong>URL
+	Language Code</strong> is <em>nl</em>: this code will be in the address of every Dutch page. The English content
+	language has the code <em>en</em>.</li>
+	<li>Click <strong>Close</strong>.</li>
+</ol>
+
+<h3>Switch on the language filter</h3>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Manage</strong> click <strong>Plugins</strong>.</li>
+	<li>Type <em>Language Filter</em> in the search field and press Enter. Click <strong>System - Language
+	Filter</strong>. <strong>Result:</strong> The settings of the plugin open.</li>
+	<li>Fill in:
+	<ul>
+		<li><strong>Status:</strong> <em>Enabled</em></li>
+		<li><strong>Language Selection for new Visitors:</strong> <em>Site Language</em> (new visitors start in
+		English)</li>
+		<li><strong>Item Associations:</strong> <em>Yes</em> (you need this in <a href="sb:14.3">14.3</a>)</li>
+	</ul>
+	</li>
+	<li>Click <strong>Save &amp; Close</strong>. <strong>Result:</strong> The plugin is enabled. From now on, every
+	address of the site starts with <em>/en/</em> or <em>/nl/</em>.</li>
+</ol>
+
+<h3>Give the English content its language</h3>
+<p>Until now, all articles and menu items had the language <em>All</em>: they would show in both languages. Make
+them English.</p>
+<ol>
+	<li>Click <strong>Content &gt; Articles</strong>. Tick the checkbox in the header of the table to select all
+	articles.</li>
+	<li>Click <strong>Actions</strong>, then <strong>Batch</strong>. <strong>Result:</strong> A window with batch
+	options opens.</li>
+	<li>Set <strong>Set Language</strong> to <em>English (en-GB)</em> and click <strong>Process</strong>.
+	<strong>Result:</strong> All articles have the language English.</li>
+</ol>
+<p>Leave the categories at <em>All</em>: then English and Dutch articles can share the same categories.</p>
+
+<h3>One home page for every language</h3>
+<p>A multilingual site needs three home pages: one for English, one for Dutch, and a general one with the language
+<em>All</em> that Joomla uses as a fallback. That general one should not be visible in a menu on the site, so it moves
+to a menu without a module.</p>
+<ol>
+	<li>Click <strong>Menus &gt; Manage</strong>, then <strong>New</strong>. Fill in <strong>Title:</strong>
+	<em>Hidden Menu</em> and <strong>Unique Name:</strong> <em>hidden-menu</em>. Click <strong>Save &amp;
+	Close</strong>.</li>
+	<li>Click <strong>New</strong> again. Fill in <strong>Title:</strong> <em>Hoofdmenu</em> and <strong>Unique
+	Name:</strong> <em>hoofdmenu</em>. Click <strong>Save &amp; Close</strong>. <strong>Result:</strong> Next to the
+	Main Menu there are now the menus Hidden Menu and Hoofdmenu.</li>
+	<li>Click <strong>Menus &gt; Main Menu</strong> and click the menu item <strong>Home</strong>.</li>
+	<li>Click the arrow next to <strong>Save &amp; Close</strong>, then <strong>Save as Copy</strong>.
+	<strong>Result:</strong> A copy of Home opens in the form.</li>
+	<li>In the copy, fill in:
+	<ul>
+		<li><strong>Title:</strong> <em>Home</em></li>
+		<li><strong>Alias:</strong> <em>home-en</em></li>
+		<li><strong>Default Page:</strong> <em>Yes</em></li>
+		<li><strong>Language:</strong> <em>English (en-GB)</em></li>
+	</ul>
+	Click <strong>Save &amp; Close</strong>. <strong>Result:</strong> The Main Menu has two Home items; the new one has
+	a flag in the column <strong>Home</strong>.</li>
+	<li>Open the old <strong>Home</strong> (the one with the language <em>All</em>). Set <strong>Menu</strong> to
+	<em>Hidden Menu</em> and click <strong>Save &amp; Close</strong>.</li>
+	<li>In the Main Menu, select all menu items. Click <strong>Actions</strong>, then <strong>Batch</strong>, set
+	<strong>Set Language</strong> to <em>English (en-GB)</em> and click <strong>Process</strong>.</li>
+	<li>Click <strong>Menus &gt; Hoofdmenu</strong>, then <strong>New</strong>. Fill in:
+	<ul>
+		<li><strong>Title:</strong> <em>Home</em></li>
+		<li><strong>Alias:</strong> <em>home-nl</em></li>
+		<li><strong>Menu Item Type:</strong> the same type as the English Home (in <a href="sb:5.2">5.2</a>:
+		<em>Articles &gt; Featured Articles</em>)</li>
+		<li><strong>Default Page:</strong> <em>Yes</em></li>
+		<li><strong>Language:</strong> <em>Dutch (nl-NL)</em></li>
+	</ul>
+	Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<figure class="screenshot-todo"><figcaption>Screenshot: Menus: Manage with Main Menu, Hoofdmenu and Hidden Menu, each
+with its home flag.</figcaption></figure>
+
+<h3>A Dutch welcome article</h3>
+<ol>
+	<li>Click <strong>Content &gt; Articles</strong>, then <strong>New</strong>. Fill in:
+	<ul>
+		<li><strong>Title:</strong> <em>Welkom bij de Greenway Cycling Club</em></li>
+		<li>Text: <em>Elk weekend fietsen we samen, in een tempo dat bij iedereen past. Fiets een keer mee!</em></li>
+		<li><strong>Category:</strong> <em>News</em></li>
+		<li><strong>Featured:</strong> <em>Yes</em></li>
+		<li><strong>Language:</strong> <em>Dutch (nl-NL)</em></li>
+	</ul>
+	</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+
+<h3>A menu module per language and the language switcher</h3>
+<ol>
+	<li>Click <strong>Content &gt; Site Modules</strong> and click the module <strong>Main Menu</strong>.</li>
+	<li>Set <strong>Language</strong> to <em>English (en-GB)</em>.</li>
+	<li>Click the arrow next to <strong>Save &amp; Close</strong>, then <strong>Save as Copy</strong>.
+	<strong>Result:</strong> A copy of the module opens.</li>
+	<li>In the copy, fill in <strong>Title:</strong> <em>Hoofdmenu</em>, <strong>Select Menu:</strong>
+	<em>Hoofdmenu</em>, <strong>Status:</strong> <em>Published</em> and <strong>Language:</strong> <em>Dutch
+	(nl-NL)</em>. Click <strong>Save &amp; Close</strong>.</li>
+	<li>Click <strong>New</strong> and choose the module type <strong>Language Switcher</strong>. Fill in:
+	<ul>
+		<li><strong>Title:</strong> <em>Language</em>, and set the title to <em>Hide</em></li>
+		<li><strong>Horizontal Display:</strong> <em>Yes</em></li>
+		<li><strong>Position:</strong> <em>Top Bar [topbar]</em></li>
+		<li><strong>Language:</strong> <em>All</em></li>
+	</ul>
+	</li>
+	<li>Click <strong>Save &amp; Close</strong>. A new module shows on all pages.</li>
+</ol>
+<figure class="screenshot-todo"><figcaption>Screenshot: the Language Switcher module form with Position Top
+Bar.</figcaption></figure>
+
+<h3>Check the set-up</h3>
+<ol>
+	<li>Look at the top of the Administrator, next to your user menu: there is now a <strong>Multilingual
+	Status</strong> button. Click it. <strong>Result:</strong> A window lists the site languages, the content languages
+	and the home pages. Any warning there tells you what is still missing.</li>
+</ol>
+
+<h3>View the result</h3>
+<ol>
+	<li>View the site. <strong>Result:</strong> The address ends with <em>/en/</em>, the English menu and articles
+	show, and at the top are two flags.</li>
+	<li>Click the Dutch flag. <strong>Result:</strong> The address ends with <em>/nl/</em>. You see the Dutch home page
+	with the welcome article and the Hoofdmenu with only <em>Home</em>. Joomla's own texts, such as the labels of the
+	login form, are now in Dutch.</li>
+	<li>Click the English flag. <strong>Result:</strong> You are back on the English home page.</li>
+</ol>
+<figure class="screenshot-todo"><figcaption>Screenshot: the Dutch home page with the language switcher at the
+top.</figcaption></figure>
+<p>The site now has two languages. Every language has its own home page and menu, and Joomla shows the articles of
+the language a visitor chose. The flags at the top switch between the two home pages; in the next tutorial they learn
+to go to the translation of the page you are on.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>No tour yet: the site needs the Dutch language pack, and the browser Playground cannot download one. Outline of
+	a tour for when the Playground can provide it (Setup: Dutch installed; Main Menu with Home; category News with
+	two English articles):</p>
+	<ol>
+		<li>System, Manage: Content Languages; publish Dutch.</li>
+		<li>System, Manage: Plugins; search Language Filter; open System - Language Filter; Status Enabled; Item
+		Associations Yes; Save &amp; Close.</li>
+		<li>Content, Articles; select all; Actions, Batch; Set Language English; Process.</li>
+		<li>Menus, Manage, New: Hidden Menu; New: Hoofdmenu.</li>
+		<li>Main Menu, Home: Save as Copy; Title Home, Alias home-en, Default Page Yes, Language English.</li>
+		<li>Old Home: Menu Hidden Menu.</li>
+		<li>Main Menu: Batch, Set Language English.</li>
+		<li>Hoofdmenu, New: Home, Featured Articles, Default Page Yes, Language Dutch.</li>
+		<li>Content, Articles, New: Dutch welcome article, Featured, Language Dutch.</li>
+		<li>Site Modules: Main Menu module Language English; Save as Copy as Hoofdmenu (Dutch, published).</li>
+		<li>Site Modules, New: Language Switcher in Top Bar, Language All.</li>
+		<li>Multilingual Status; view the site and click the flags.</li>
+	</ol>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Content language</strong>: a language that content can have, with the URL Language Code that Joomla puts
+	in the address.</li>
+	<li><strong>Language filter</strong>: the plugin System - Language Filter, which makes the site multilingual and
+	shows only the content of the chosen language and of <em>All</em>.</li>
+	<li><strong>Home page per language</strong>: a menu item with Default Page Yes for every content language, next to
+	the general home page with the language <em>All</em>.</li>
+	<li><strong>Language switcher</strong>: the module that shows a link (a flag) for every content language.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/languages/languages-setup-a-multilingual-site">User Guide: Setup a Multilingual Site</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-multilingual-sites">User Guide: Adding Custom Fields to Multilingual Sites</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots: Menus: Manage with the three menus; the Language Switcher module form; the Dutch home page with the
+		flags.</li>
+		<li>Try all steps on a Joomla 6.2 site with the Dutch pack: the name of the language in the lists (Dutch (nl-NL)
+		or Nederlands (nl-NL)), and whether the Multilingual Status shows no warnings at the end.</li>
+		<li>Check the Home menu item type of 5.2, so the Dutch Home uses the same type.</li>
+		<li>A Guided Tour, if the Playground can ever provide a second site language without a download.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

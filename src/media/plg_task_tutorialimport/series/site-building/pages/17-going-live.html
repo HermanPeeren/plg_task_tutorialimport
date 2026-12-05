@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>17 Going live</title>
+	<meta name="description" content="Move the club site from your own computer to a web host with its own domain name, and set it up for real visitors.">
+</head>
+<body>
+<main>
+<h1>17 Going live</h1>
+
+<p>Until now, the club site lived on your own computer, where only you could see it. In this chapter it moves to the
+internet: you rent space on a web server, get a domain name such as <em>greenwaycycling.example</em>, copy the site
+there and set it up for real visitors.</p>
+<p>You can do this chapter any time after <a href="sb:3">3 Installing Joomla</a>: some people move the site early and
+build it further on the host. Most build it locally first and move it when it is ready.</p>
+
+<h2>What you will be able to do</h2>
+<ul>
+	<li>Choose a hosting plan that fits Joomla, and get a domain name.</li>
+	<li>Move a Joomla site from your computer to the host, with a backup extension or by hand.</li>
+	<li>Set up the live site: HTTPS, mail, error messages, and the site online.</li>
+</ul>
+
+<h2>What a live site needs</h2>
+<p>On your computer, one program package (see <a href="sb:2">chapter 2</a>) gave you a web server, PHP and a
+database. A host gives you the same on a server on the internet:</p>
+<ul>
+	<li><strong>A hosting plan</strong>: space on a web server with PHP and a database. Most hosts manage it with a
+	<em>control panel</em> (such as cPanel, Plesk or DirectAdmin) where you create databases, email addresses and FTP
+	accounts.</li>
+	<li><strong>A domain name</strong>, registered for you, that points to the server of your host.</li>
+	<li><strong>A way to put files on the server</strong>: the file manager of the control panel, or FTP/SFTP with a
+	program such as FileZilla.</li>
+	<li><strong>A database on the host</strong>, with its own name, user and password, which are different from your
+	local ones.</li>
+	<li><strong>HTTPS</strong>: a certificate, so the address starts with <em>https://</em>. Most hosts give you a free
+	one (Let's Encrypt).</li>
+</ul>
+<p>A Joomla site is always two things: the <strong>files</strong> (Joomla, extensions, images, and the file
+<em>configuration.php</em>) and the <strong>database</strong> (all content and settings). Moving a site means copying
+both, and then telling <em>configuration.php</em> the new database details and folders. A backup extension does
+that for you; you can also do it by hand.</p>
+<figure class="screenshot-todo"><figcaption>Diagram: the local site (files + database) on your computer; arrows to the
+host: the files via FTP or the file manager, the database via export and import; the domain name pointing to the
+host.</figcaption></figure>
+
+<h2>The tutorials of this chapter</h2>
+<ul>
+	<li><a href="sb:17.1">17.1 Choose a host and get a domain</a></li>
+	<li><a href="sb:17.2">17.2 Move your local site to the host with Akeeba Backup</a></li>
+	<li><a href="sb:17.3">17.3 Move your site by hand: files, database and configuration.php</a> (a how-to guide, for
+	when you cannot or do not want to use an extension)</li>
+	<li><a href="sb:17.4">17.4 After going live</a></li>
+</ul>
+<p>After this chapter, the work on a live site continues with the Site Maintenance series: updates, backups and
+security.</p>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/hosting">User Guide: Hosting</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/getting-started/getting-started-hosting-setup">User Guide: Hosting Setup</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/hosting/hosting-cpanel-hosting">User Guide: cPanel Hosting</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/hosting/hosting-auto-installer-installation">User Guide: Auto-Installer Installation</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/hosting-notes">User Guide: Hosting Notes</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/hosting-notes/hosting-notes-what-is-the-difference-between-a-sub-domain-parked-domain-and-an-add-on-domain-3f">User Guide: What is the difference between a sub-domain, parked domain and an add-on domain?</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/hosting-notes/hosting-notes-nginx">User Guide: Nginx</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/hosting-notes/hosting-notes-apache-php-handler">User Guide: Apache PHP Handler</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>The diagram of moving files and database (see the placeholder).</li>
+		<li>A link to the Site Maintenance series, once it exists.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

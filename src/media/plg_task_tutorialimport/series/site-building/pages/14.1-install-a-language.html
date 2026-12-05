@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>14.1 Install a language</title>
+	<meta name="description" content="Install the Dutch language pack, so Joomla can show its own texts in Dutch on the site and in the Administrator.">
+</head>
+<body>
+<main>
+<h1>14.1 Install a language</h1>
+
+<p>The club site is going to get a Dutch version. Before you write a single Dutch page, Joomla itself has to speak
+Dutch: the buttons, the login form, the dates and all the other texts that Joomla shows. In this tutorial you add Dutch
+to the site and try it out in the Administrator.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:8.1">8.1 Install an extension</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the club site on your local server, and your computer must be connected to the internet: Joomla downloads
+the Dutch language from the Joomla website.</p>
+
+<h2>Steps</h2>
+<h3>Install the Dutch language</h3>
+<ol>
+	<li>Click <strong>System</strong> in the menu on the left. <strong>Result:</strong> The System dashboard opens.</li>
+	<li>In the panel <strong>Install</strong>, click <strong>Languages</strong>. <strong>Result:</strong> The page
+	<strong>Install Languages</strong> opens with a list of all languages that are available for your version of
+	Joomla.</li>
+	<li>In the field <strong>Search Languages</strong>, type <em>Dutch</em> and press Enter. <strong>Result:</strong>
+	One row is left: Dutch, with the <strong>Language Tag</strong> <em>nl-NL</em>.</li>
+	<li>Click <strong>Install</strong> in that row. <strong>Result:</strong> Joomla downloads and installs the language
+	pack and shows a message that the installation was successful.</li>
+</ol>
+<figure class="screenshot-todo"><figcaption>Screenshot: Install Languages, filtered on Dutch, with the Install
+button.</figcaption></figure>
+
+<h3>Look at the installed languages</h3>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Manage</strong> click <strong>Languages</strong>.
+	<strong>Result:</strong> The page <strong>Languages: Installed (Site)</strong> lists English and Dutch. The star in
+	the column <strong>Default</strong> is at English: visitors still see the site in English.</li>
+	<li>Change the list above the table from <strong>Site</strong> to <strong>Administrator</strong>.
+	<strong>Result:</strong> The page <strong>Languages: Installed (Administrator)</strong> also lists English and
+	Dutch. A language pack has two parts: one for the site and one for the Administrator.</li>
+	<li>Click <strong>System</strong>, then in the panel <strong>Manage</strong> click <strong>Content
+	Languages</strong>. <strong>Result:</strong> Next to English there is now also a content language Dutch, but it is
+	not published. You need it in <a href="sb:14.2">14.2 Make the site multilingual</a>.</li>
+</ol>
+
+<h3>Try the Administrator in Dutch</h3>
+<ol>
+	<li>Click the user menu at the top right, then <strong>Edit Account</strong>. <strong>Result:</strong> The form with
+	your own account opens.</li>
+	<li>Click the tab <strong>Basic Settings</strong>.</li>
+	<li>Set <strong>Backend Language</strong> to Dutch.</li>
+	<li>Click <strong>Save &amp; Close</strong>. <strong>Result:</strong> The Administrator is now in Dutch: the menu on
+	the left, the buttons and the messages.</li>
+	<li>Open your account again (it is now called <em>Account bewerken</em>), set the backend language back to
+	<em>- Use Default -</em> (now in Dutch) and save. <strong>Result:</strong> The Administrator is in English
+	again.</li>
+</ol>
+<figure class="screenshot-todo"><figcaption>Screenshot: the Administrator dashboard in Dutch.</figcaption></figure>
+
+<h3>View the result</h3>
+<ol>
+	<li>View the site. <strong>Result:</strong> Nothing has changed yet: the site is still in English, because English is
+	the default site language. Installing a language only makes it available.</li>
+</ol>
+<p>You installed the Dutch language pack. Joomla can now show all its own texts in Dutch, on the site and in the
+Administrator, and each user can choose the language of the Administrator. In the next tutorial the site itself gets
+a Dutch version.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>No tour yet: installing a language downloads a language pack from the internet, and that does not work in the
+	browser Playground. Outline of a tour that could be made once the Playground can provide a language pack:</p>
+	<ol>
+		<li>System, then Install: Languages.</li>
+		<li>Search for Dutch and click Install.</li>
+		<li>System, then Manage: Languages; switch between Site and Administrator.</li>
+		<li>System, then Manage: Content Languages: the unpublished Dutch content language.</li>
+		<li>Edit Account, Basic Settings, Backend Language: Dutch; Save &amp; Close; look at the Dutch Administrator.</li>
+	</ol>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Language pack</strong>: an extension with the translated texts of Joomla for one language, for both the
+	site and the Administrator.</li>
+	<li><strong>Language tag</strong>: the code of a language and country, such as <em>en-GB</em> or <em>nl-NL</em>.</li>
+	<li><strong>Site language and Administrator language</strong>: the language of the texts that visitors see and the
+	language of the Administrator; each has its own default, and a user can choose another one in their account.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/extensions/extensions-installing-an-extension">User Guide: Installing an Extension</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/languages/languages-setup-a-multilingual-site">User Guide: Setup a Multilingual Site</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshot of Install Languages, filtered on Dutch.</li>
+		<li>Screenshot of the Administrator dashboard in Dutch.</li>
+		<li>Check the exact name of the Dutch language in the list (Dutch / Nederlands) and the Dutch labels used in the
+		last part, on a site with the Dutch pack for Joomla 6.2 installed.</li>
+		<li>A Guided Tour, if the Playground can ever install a language pack.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

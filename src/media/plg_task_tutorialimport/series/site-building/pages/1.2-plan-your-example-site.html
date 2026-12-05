@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>1.2 Plan your example site</title>
+	<meta name="description" content="You have a plan of the Greenway Cycling Club site on paper: its pages, the categories of its articles and its menus.">
+</head>
+<body>
+<main>
+<h1>1.2 Plan your example site</h1>
+
+<p>The Greenway Cycling Club wants a website. Before you start building, you sit down with a sheet of paper (or a text
+file) and work out what the site must do, which pages it needs and how visitors find their way. The rest of this series
+builds exactly the site you plan here.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:1">1 What does a website need?</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>A sheet of paper and a pencil, or an empty text file. Nothing has to be installed.</p>
+
+<h2>Steps</h2>
+<h3>Who is the site for?</h3>
+<ol>
+	<li>Write down who visits the site and what they come for:
+		<ul>
+			<li><em>People who want to ride with the club</em>: when and where are the next rides, how hard are they, how do I join?</li>
+			<li><em>Members</em>: the ride calendar, club documents, ride reports.</li>
+			<li><em>The board</em>: tell people about the club, post news, answer questions.</li>
+		</ul>
+	</li>
+	<li>Write down who works on the site: the <em>webmaster</em> (you) builds it, the <em>secretary</em> posts news and answers the contact form, and <em>ride leaders</em> write ride reports.</li>
+</ol>
+
+<h3>List the pages</h3>
+<ol>
+	<li>Write down every page the site needs, one per line: <em>Home</em>, <em>About Us</em>, <em>History</em>, <em>The Board</em>, <em>Rides</em>, <em>Planned Rides</em>, <em>Ride Reports</em>, <em>News</em>, <em>Members</em>, <em>Ride Calendar</em>, <em>Documents</em>, <em>Contact</em>, <em>Privacy</em>.</li>
+	<li>Next to each page, write what is on it. <strong>Result:</strong> A list like this one:
+		<ul>
+			<li><strong>Home</strong>: the latest news and the next rides.</li>
+			<li><strong>About Us</strong>: a short text about the club. <strong>History</strong>: how the club started. <strong>The Board</strong>: who is on the board.</li>
+			<li><strong>Rides</strong>: an overview of the rides. <strong>Planned Rides</strong>: one item per ride, with its date, distance, difficulty and start location. <strong>Ride Reports</strong>: stories and photos of past rides.</li>
+			<li><strong>News</strong>: news items, newest first.</li>
+			<li><strong>Members</strong> (only after logging in): <strong>Ride Calendar</strong> and <strong>Documents</strong>, such as the minutes of meetings.</li>
+			<li><strong>Contact</strong>: a form to send a message to the secretary.</li>
+			<li><strong>Privacy</strong>: the privacy policy.</li>
+		</ul>
+	</li>
+</ol>
+
+<h3>Draw the site map</h3>
+<ol>
+	<li>Put the pages in a tree: a page that belongs to another page goes under it. <strong>Result:</strong> The site map of the club site:
+		<ul>
+			<li>Home
+				<ul>
+					<li>About Us
+						<ul>
+							<li>History</li>
+							<li>The Board</li>
+						</ul>
+					</li>
+					<li>Rides
+						<ul>
+							<li>Planned Rides</li>
+							<li>Ride Reports</li>
+						</ul>
+					</li>
+					<li>News</li>
+					<li>Members (members only)
+						<ul>
+							<li>Ride Calendar</li>
+							<li>Documents</li>
+						</ul>
+					</li>
+					<li>Contact</li>
+					<li>Privacy</li>
+				</ul>
+			</li>
+		</ul>
+	</li>
+</ol>
+<figure class="screenshot-todo"><figcaption>Image: a hand-drawn sketch of the site map as boxes and lines, as a reader might make it on paper</figcaption></figure>
+
+<h3>Sort the content into categories</h3>
+<p>Most pages show articles. Articles are sorted into categories, like files into folders. A category can hold many
+articles, and a page can show all articles of a category.</p>
+<ol>
+	<li>Look at your list of pages and group the texts that are alike. <strong>Result:</strong> These categories:
+		<ul>
+			<li><em>About</em>: the articles About Us, History and The Board.</li>
+			<li><em>News</em>: the news items.</li>
+			<li><em>Rides</em>, with two categories under it:
+				<ul>
+					<li><em>Planned Rides</em>: one article per ride.</li>
+					<li><em>Ride Reports</em>: one article per report.</li>
+				</ul>
+			</li>
+			<li><em>Members</em>: the ride calendar and the documents, only for members.</li>
+		</ul>
+	</li>
+	<li>Note which pages are not articles: <em>Contact</em> is a contact form, and the next rides on <em>Home</em> are a list made from the category <em>Planned Rides</em>.</li>
+	<li>Note the extra information each ride needs: <em>distance in km</em>, <em>difficulty</em> and <em>start location</em>. These become custom fields in chapter 10.</li>
+</ol>
+
+<h3>Plan the menus</h3>
+<p>A menu is a list of links to pages. One site can have several menus, in different places on the page.</p>
+<ol>
+	<li>Write down the menus and their links. <strong>Result:</strong>
+		<ul>
+			<li><strong>Main Menu</strong>, at the top of every page: <em>Home</em>, <em>About Us</em> (with <em>History</em> and <em>The Board</em> under it), <em>Rides</em> (with <em>Planned Rides</em> and <em>Ride Reports</em> under it), <em>News</em> and <em>Contact</em>.</li>
+			<li><strong>Members Menu</strong>, shown only after a member has logged in: <em>Ride Calendar</em> and <em>Documents</em>.</li>
+			<li><strong>Footer Menu</strong>, at the bottom of every page: <em>Privacy</em> and <em>Contact</em>.</li>
+		</ul>
+	</li>
+	<li>Decide what each menu link shows:
+		<ul>
+			<li><em>Home</em>: the latest news (featured articles).</li>
+			<li><em>About Us</em>, <em>History</em>, <em>The Board</em>, <em>Privacy</em>: one article each.</li>
+			<li><em>Rides</em>, <em>Planned Rides</em>, <em>Ride Reports</em>, <em>News</em>: all articles of a category, newest first.</li>
+			<li><em>Ride Calendar</em>, <em>Documents</em>: articles of the category <em>Members</em>.</li>
+			<li><em>Contact</em>: the contact form of the secretary.</li>
+		</ul>
+	</li>
+</ol>
+
+<h3>View the result</h3>
+<ol>
+	<li>Put your notes together on one sheet: who the site is for, the site map, the categories and the menus. <strong>Result:</strong> The plan of the Greenway Cycling Club site.</li>
+	<li>Keep the plan at hand. <strong>Result:</strong> You use it in chapter 5, when you build the categories and menus, and in the chapters after it.</li>
+</ol>
+<p>You have planned the whole site before building anything: its pages, how they hang together, where the content goes
+and how visitors find it. Changing a plan on paper is much easier than changing a site that is half built.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>No tour: this happens on paper, outside Joomla.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Site map</strong>: a tree of all the pages of a site, showing which page belongs under which.</li>
+	<li><strong>Page</strong>: what a visitor sees at one address of the site; in Joomla, a page is made by a menu item.</li>
+	<li><strong>Content type</strong>: the kind of content a page shows, such as one article, a list of articles, or a contact form.</li>
+	<li><strong>Article</strong>: one piece of text, such as a news item or a ride report.</li>
+	<li><strong>Category</strong>: a group of articles that are alike; categories can have categories under them.</li>
+	<li><strong>Menu</strong>: a list of links to the pages of a site; a site can have several menus.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/getting-started/getting-started-articles-and-categories">User Guide: Articles and Categories</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/articles/articles-articles-categories">User Guide: Articles: Categories</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Image: a hand-drawn sketch of the site map (boxes and lines), as a reader might make it.</li>
+		<li>The plan follows docs/writing-tutorials.md; the theme of the running example is still a proposal. Chapters 5 (categories, menus), 9.1 (contact), 10 (fields for rides), 11 (members) and 16 (privacy) must use exactly these names.</li>
+		<li>Open question for chapter 5: is <em>Ride Calendar</em> an article in <em>Members</em>, or a list of <em>Planned Rides</em> with member-only details? This page says an article in <em>Members</em>.</li>
+		<li>Maybe a printable template (PDF) of an empty plan sheet.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

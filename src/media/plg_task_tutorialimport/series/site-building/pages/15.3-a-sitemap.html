@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>15.3 A sitemap</title>
+	<meta name="description" content="Give search engines a list of all pages of the club site, so they find new ride reports quickly.">
+</head>
+<body>
+<main>
+<h1>15.3 A sitemap</h1>
+
+<p>Every week a ride leader writes a new ride report. Search engines find a new page by following links, which can
+take a while. A sitemap is a list of all the pages of the site that you hand to search engines, so they know at once
+which pages there are and which ones changed.</p>
+
+<!--
+	Draft: Joomla 6.2 has no sitemap of its own. The steps below need a sitemap extension from the
+	Joomla Extensions Directory. Before this becomes a real tutorial, choose one extension and write
+	the steps with its labels, or turn this page into a short explanation without steps.
+-->
+<p><strong>Note:</strong> Joomla itself does not make a sitemap for search engines. You need an extension for that.
+This tutorial is not finished yet.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:15.1">15.1 Robots and site metadata</a></li>
+	<li><a href="sb:8.1">8.1 Install an extension</a> and <a href="sb:8.3">8.3 Is this extension safe?</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the club site with its menus. A sitemap extension builds its list from the menus of the site: every page
+that you can reach from a menu is in it.</p>
+
+<h2>Steps</h2>
+<h3>Choose and install a sitemap extension</h3>
+<ol>
+	<li>Go to the Joomla Extensions Directory (extensions.joomla.org) and look in the category for site maps. Choose an
+	extension that supports Joomla 6 and makes an XML sitemap. Check it as in <a href="sb:8.3">8.3</a>.</li>
+	<li>Install it as in <a href="sb:8.1">8.1</a>.</li>
+</ol>
+
+<h3>Make the sitemap</h3>
+<ol>
+	<li>Open the extension and make a sitemap with the <em>Main Menu</em> (and on a multilingual site also the
+	<em>Hoofdmenu</em>). Leave out the <em>Members Menu</em>: those pages are only for members.</li>
+	<li>Copy the address of the XML sitemap that the extension shows.</li>
+</ol>
+
+<h3>Tell search engines where the sitemap is</h3>
+<ol>
+	<li>Open the file <em>robots.txt</em> in the root folder of the site in a text editor.</li>
+	<li>Add a line at the end, with the full address of the sitemap, for example: <em>Sitemap:
+	https://www.greenwaycycling.example/index.php?option=...</em> (the address that the extension gave you).</li>
+	<li>Save the file. When the site is live (chapter <a href="sb:17">17</a>), you can also submit the address in the
+	webmaster tools of a search engine.</li>
+</ol>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open the address of the sitemap in your browser. <strong>Result:</strong> An XML list with the address of every
+	page in the Main Menu, and of the articles in the categories those menu items show.</li>
+</ol>
+<p>Search engines now have a complete list of the pages of the club site. A new ride report is in the list as soon as
+it is published.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>No tour: this needs an extension that is not part of Joomla, downloaded from the internet.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Sitemap</strong>: a file (usually XML) with the addresses of all pages of a site, for search engines.
+	Not the same as a page with an overview of the site for visitors (an HTML sitemap).</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/seo/seo-using-a-sitemap">User Guide: Using a Sitemap</a></li>
+	<li><a href="https://www.sitemaps.org/">sitemaps.org: the sitemap protocol</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Core Joomla 6.2 has no sitemap feature (no component or plugin for it). Decide: choose one sitemap extension
+		from the JED and write the steps with its labels, or turn this page into a short explanation without steps (see the
+		sheet comment).</li>
+		<li>Screenshots, once an extension is chosen.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

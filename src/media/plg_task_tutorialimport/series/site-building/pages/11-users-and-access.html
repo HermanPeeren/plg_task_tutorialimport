@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>11 Users and access</title>
+	<meta name="description" content="Members who register and log in, pages only for members, ride leaders who write their own reports, and safe logins.">
+</head>
+<body>
+<main>
+<h1>11 Users and access</h1>
+
+<p>Until now the Greenway Cycling Club site has one user: you. Everything on it is public, and only you can change
+it. A club is more than a webmaster, though. Members want a place of their own on the website, and the ride leaders
+want to write their ride reports themselves, without sending them to you first.</p>
+
+<p>In this chapter the website gets its members.</p>
+
+<h2>What you can do after this chapter</h2>
+<ul>
+	<li>Let visitors register as members and log in.</li>
+	<li>Make pages that only members who have logged in can see, and links that only guests see.</li>
+	<li>Give the ride leaders a group of their own, which may write ride reports in one category and nowhere else.</li>
+	<li>Give the ride leaders a simple administrator backend with only what they need.</li>
+	<li>Make logins safer with stronger passwords, multi-factor authentication and passkeys.</li>
+</ul>
+
+<h2>The ideas behind it</h2>
+<p>Joomla answers two questions about every user: <em>what may this user see?</em> and <em>what may this user
+do?</em> Both answers start with the <strong>user groups</strong> a user is in.</p>
+<ul>
+	<li><strong>User groups</strong> form a tree. A new Joomla site has groups such as <em>Public</em>, <em>Guest</em>,
+	<em>Registered</em>, <em>Author</em>, <em>Editor</em> and <em>Super Users</em>. A group under another group gets
+	everything its parent group gets. A visitor who has not logged in is in <em>Guest</em>; a member who has logged in
+	is in <em>Registered</em>.</li>
+	<li><strong>What a user may see</strong> is decided by <strong>viewing access levels</strong>. An access level is
+	a list of user groups. Every article, category, menu item and module has an <strong>Access</strong> field with an
+	access level: <em>Public</em> (everybody), <em>Guest</em> (only visitors who have not logged in),
+	<em>Registered</em> (users who have logged in), and levels you make yourself.</li>
+	<li><strong>What a user may do</strong> is decided by <strong>permissions</strong> (the Access Control List, ACL):
+	actions such as <em>Site Login</em>, <em>Create</em>, <em>Edit</em>, <em>Edit Own</em> and <em>Edit State</em>
+	(publish), allowed or denied per user group. Permissions are set for the whole site in the Global Configuration and
+	can be changed lower down: per component, per category, per article. A setting that is not changed is inherited
+	from the level above.</li>
+</ul>
+<figure class="screenshot-todo">
+	<figcaption>Diagram: a user is in user groups; the groups are in viewing access levels (what the user may see) and
+	have permissions (what the user may do) on the site, the components, the categories and the articles.</figcaption>
+</figure>
+
+<h2>Tutorials in this chapter</h2>
+<ul>
+	<li><a href="sb:11.1">11.1 Let visitors register and log in</a>: registration, activation and the login form.</li>
+	<li><a href="sb:11.2">11.2 A members-only area</a>: a Members Menu and pages that only members see.</li>
+	<li><a href="sb:11.3">11.3 Authors who write only in their own category</a>: ride leaders who write ride
+	reports on the website.</li>
+	<li><a href="sb:11.4">11.4 A simpler backend for your editors</a>: a backend with only the ride reports.</li>
+	<li><a href="sb:11.5">11.5 Safer logins: multi-factor and passkeys</a>: password rules, multi-factor
+	authentication and logging in without a password.</li>
+</ul>
+<p>Before you start, the site needs its menus and pages: see <a href="sb:5">5 Menus and navigation</a>.</p>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/users">User Guide: Users</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/users/users-access-control">User Guide: Access Control</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Diagram of users, user groups, viewing access levels and permissions.</li>
+		<li>Check the title of chapter 5 in the link to the prerequisites.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

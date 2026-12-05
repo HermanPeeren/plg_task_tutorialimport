@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>10 Custom fields</title>
+	<meta name="description" content="What custom fields and field groups are, which field types there are, and where you can use them.">
+</head>
+<body>
+<main>
+<h1>10 Custom fields</h1>
+
+<p>Every ride of the Greenway Cycling Club has the same details: where it starts, how long it is, how hard it is.
+Typed into the text of each article, they end up in a different place and a different form every time. In this chapter
+you give the ride articles their own fields for these details, so every ride shows them in the same way.</p>
+
+<h2>What you will be able to do</h2>
+<ul>
+	<li>Add fields to articles and fill them in per article.</li>
+	<li>Group fields on a tab of their own, and use fields where you choose instead of type: lists, radio buttons,
+	dates, images.</li>
+	<li>Make a field that repeats, such as a list of coffee stops.</li>
+	<li>Add fields to contacts, the contact form and user profiles.</li>
+	<li>Change how a field looks on the site with a layout override.</li>
+</ul>
+
+<h2>The ideas behind it</h2>
+<p>A <em>custom field</em> is an extra input in the form of an article (or a contact, a user, a category). Its value is
+shown on the site with the item. You define a field once; every item it applies to gets it.</p>
+<ul>
+	<li>The <strong>field type</strong> sets what is entered: <em>Text</em> and <em>Text Area</em> for words,
+	<em>Integer</em> and <em>Number</em> for numbers, <em>List</em>, <em>Radio</em> and <em>Checkboxes</em> to choose,
+	<em>Calendar</em> for a date, <em>Media</em> and <em>List of Images</em> for images, <em>URL</em>, <em>Editor</em>,
+	<em>Colour</em>, <em>User</em>, <em>User Groups</em>, <em>SQL</em>, <em>Note</em>, and <em>Subform</em> to repeat a group of
+	fields. Each type is a plugin of the type <em>fields</em>.</li>
+	<li>A <strong>field group</strong> puts fields together on a tab of their own in the form.</li>
+	<li>The <strong>context</strong> is what a field belongs to: articles (<strong>Content &gt; Fields</strong>), contacts
+	and the contact form (<strong>Components &gt; Contacts &gt; Fields</strong>), or users (<strong>Users &gt;
+	Fields</strong>).</li>
+	<li>A field can be limited to some <strong>categories</strong>: the ride fields only appear for articles in the ride
+	categories.</li>
+</ul>
+<figure class="screenshot-todo"><figcaption>Diagram: a field group with fields, assigned to the ride categories; the article form with the tab of the group, and the ride article on the site with the values</figcaption></figure>
+
+<h2>Tutorials in this chapter</h2>
+<ul>
+	<li><a href="sb:10.1">10.1 Your first custom field</a></li>
+	<li><a href="sb:10.2">10.2 Field groups and choice fields</a></li>
+	<li><a href="sb:10.3">10.3 Repeating fields: subform</a></li>
+	<li><a href="sb:10.4">10.4 Fields for contacts and users</a></li>
+	<li><a href="sb:10.5">10.5 Show fields your own way: field overrides</a></li>
+</ul>
+<p>Each field type has more options than these tutorials use. The User Guide has a reference page for every type.</p>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/fields">User Guide: Fields</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/fields/fields-fields-and-field-groups">User Guide: Fields and Field Groups</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/fields/fields-adding-custom-fields-parameters">User Guide: Adding Custom Fields: Parameters</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Diagram of fields, field group, categories and the result on the site.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

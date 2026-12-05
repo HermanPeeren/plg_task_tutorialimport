@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>9.3 Banners</title>
+	<meta name="description" content="The banners of the club's sponsors are in the sidebar of every page, and Joomla counts how often they are shown and clicked.">
+	<meta name="tutorial-tour" content="banners.json">
+	<meta name="tutorial-tour-steps" content="35">
+</head>
+<body>
+<main>
+<h1>9.3 Banners</h1>
+
+<p>The local bike shop sponsors the club's new jerseys, and in return it wants to be seen on the club site. In this
+tutorial you put the shop's advertisement in the sidebar of every page, linked to the shop's website. At the end of the
+season you can tell the shop how often its banner was shown and clicked.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:6.2">6.2 Core site modules for your example site</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>An image for the banner, for example the logo or advertisement of the sponsor, uploaded to the folder
+<em>images/banners</em> with <strong>Content &gt; Media</strong>. A new Joomla site has a few example images in that
+folder; <em>shop-ad.jpg</em> is fine for this tutorial.</p>
+
+<h2>Steps</h2>
+<h3>The sponsor as a client</h3>
+<ol>
+	<li>Click <strong>Components &gt; Banners &gt; Clients</strong>, then <strong>New</strong>. <strong>Result:</strong>
+	The form for a new client opens. A client is whoever a banner is for.</li>
+	<li>Fill in:
+	<ul>
+		<li><strong>Name:</strong> <em>Wheelhouse Bike Shop</em></li>
+		<li><strong>Contact Name:</strong> <em>Sam Wheeler</em></li>
+		<li><strong>Contact Email:</strong> <em>sam@example.org</em></li>
+	</ul>
+	</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+
+<h3>A category for the sponsors</h3>
+<ol>
+	<li>Click <strong>Components &gt; Banners &gt; Categories</strong>, then <strong>New</strong>.</li>
+	<li>Type the <strong>Title</strong> <em>Sponsors</em> and click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<p>The module that shows the banners chooses them by category. Later, a category <em>Events</em> could hold banners for
+the club's own events, shown somewhere else.</p>
+
+<h3>The banner</h3>
+<ol>
+	<li>Click <strong>Components &gt; Banners &gt; Banners</strong>, then <strong>New</strong>.</li>
+	<li>On the tab <strong>Details</strong>, fill in:
+	<ul>
+		<li><strong>Name:</strong> <em>Wheelhouse Bike Shop</em></li>
+		<li><strong>Type:</strong> <em>Image</em> (the default)</li>
+		<li><strong>Image:</strong> click <strong>Select</strong>, open the folder <em>banners</em>, click your image and
+		then <strong>Select</strong></li>
+		<li><strong>Click URL:</strong> the website of the sponsor, for example <em>https://www.example.com</em></li>
+		<li><strong>Category:</strong> <em>Sponsors</em></li>
+	</ul>
+	</li>
+	<li>Click the tab <strong>Banner Details</strong> and choose <em>Wheelhouse Bike Shop</em> at
+	<strong>Client</strong>. Set <strong>Track Impressions</strong> and <strong>Track Clicks</strong> to <em>Yes</em> if
+	you want the details of every view and click; the totals are counted anyway.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<figure class="screenshot-todo"><figcaption>Screenshot: the banner form with the image and the Click URL</figcaption></figure>
+
+<h3>The module</h3>
+<ol>
+	<li>Click <strong>Content &gt; Site Modules</strong>, then <strong>New</strong>, and choose
+	<strong>Banners</strong>.</li>
+	<li>Fill in:
+	<ul>
+		<li><strong>Title:</strong> <em>Our Sponsors</em></li>
+		<li><strong>Category:</strong> <em>Sponsors</em></li>
+		<li><strong>Count:</strong> the number of banners to show at a time; leave <em>5</em></li>
+		<li><strong>Position:</strong> <em>Sidebar-right [sidebar-right]</em>, in the group <em>Cassiopeia</em></li>
+	</ul>
+	</li>
+	<li>Click the tab <strong>Menu Assignment</strong> and choose <strong>On all pages</strong>.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+
+<h3>View the result</h3>
+<ol>
+	<li>View the site. <strong>Result:</strong> The module <em>Our Sponsors</em> with the banner of the Wheelhouse Bike
+	Shop is in the right sidebar of every page.</li>
+	<li>Click the banner. <strong>Result:</strong> The website of the sponsor opens in a new window.</li>
+	<li>In the Administrator, click <strong>Components &gt; Banners &gt; Banners</strong>. <strong>Result:</strong> The
+	columns <strong>Impressions</strong> and <strong>Clicks</strong> show how often the banner was shown and clicked.</li>
+</ol>
+<figure class="screenshot-todo"><figcaption>Screenshot: the club site with the sponsor banner in the right sidebar</figcaption></figure>
+<p>You made a client, a banner category and a banner, and a module that shows the banners of that category. Add a
+banner for every sponsor in the category <em>Sponsors</em>; with <strong>Randomise</strong> in the module, they take
+turns at the top.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Banner</strong>: an image (or custom HTML) with a link, managed in the Banners component.</li>
+	<li><strong>Client</strong>: the party a banner is for, such as a sponsor; Joomla keeps the counts per client.</li>
+	<li><strong>Banner category</strong>: the group of banners a Banners module shows.</li>
+	<li><strong>Banners module</strong>: the module that shows the banners in a position.</li>
+	<li><strong>Impressions and clicks</strong>: how often a banner was shown and clicked.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/components/banners-banners">User Guide: Banners</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots of the banner form and of the site with the banner.</li>
+		<li>A real sponsor image for the example site instead of shop-ad.jpg.</li>
+		<li>The tour has not yet been played through in the Playground (35 steps: perhaps split off the client part).</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

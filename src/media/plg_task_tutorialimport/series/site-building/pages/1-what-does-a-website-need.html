@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>1 What does a website need?</title>
+	<meta name="description" content="What happens when someone opens a page of a Joomla site, what a website needs to run, and the plan of the example site.">
+</head>
+<body>
+<main>
+<h1>1 What does a website need?</h1>
+
+<p>Before you install anything, it helps to know what happens when someone opens a page of the Greenway Cycling Club
+site, and which parts are needed to make that work. In this chapter you also look at a ready-made Joomla site and draw
+up the plan of the site you are going to build.</p>
+
+<h2>After this chapter</h2>
+<ul>
+	<li>You know what a web server, PHP and a database do for a Joomla site.</li>
+	<li>You know the difference between a local site on your own computer and a live site on a host.</li>
+	<li>You know the difference between the frontend (what visitors see) and the backend (the Administrator).</li>
+	<li>You have a plan of the example site: its pages, categories and menus.</li>
+</ul>
+
+<h2>What happens when someone opens a page</h2>
+<p>A Joomla page does not exist as a file. It is made at the moment a visitor asks for it:</p>
+<ol>
+	<li>The visitor's <strong>browser</strong> asks for a page, for example <code>https://www.example.org/rides</code>.</li>
+	<li>The <strong>web server</strong> (for example Apache or Nginx) receives the request. It sees that the page must be
+	made by PHP and hands the request to Joomla.</li>
+	<li><strong>Joomla</strong>, a program written in the language <strong>PHP</strong>, works out what the page should
+	show.</li>
+	<li>Joomla asks the <strong>database</strong> (for example MySQL or MariaDB) for the content: the articles, menus,
+	modules and settings.</li>
+	<li>Joomla puts the content into the template and makes an <strong>HTML page</strong>. The web server sends it back to
+	the browser, which shows it to the visitor.</li>
+</ol>
+
+<figure class="diagram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" width="760" height="230" role="img" aria-labelledby="sb1-diagram-title sb1-diagram-desc" font-family="Arial, Helvetica, sans-serif" font-size="15">
+	<title id="sb1-diagram-title">How a Joomla page is made</title>
+	<desc id="sb1-diagram-desc">The browser sends a request to the web server. The web server hands it to PHP, which runs Joomla. Joomla gets the content from the database. Joomla makes an HTML page, which the web server sends back to the browser.</desc>
+	<defs>
+		<marker id="sb1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+			<path d="M 0 0 L 10 5 L 0 10 z" fill="#000"/>
+		</marker>
+	</defs>
+	<rect x="0" y="0" width="760" height="230" fill="#fff"/>
+	<g fill="#fff" stroke="#000" stroke-width="2">
+		<rect x="10" y="60" width="140" height="70" rx="6"/>
+		<rect x="210" y="60" width="140" height="70" rx="6"/>
+		<rect x="410" y="60" width="140" height="70" rx="6"/>
+		<rect x="610" y="60" width="140" height="70" rx="6"/>
+	</g>
+	<g fill="#000" text-anchor="middle">
+		<text x="80" y="100" font-weight="bold">Browser</text>
+		<text x="280" y="100" font-weight="bold">Web server</text>
+		<text x="480" y="92" font-weight="bold">PHP</text>
+		<text x="480" y="112">(Joomla)</text>
+		<text x="680" y="100" font-weight="bold">Database</text>
+	</g>
+	<g stroke="#000" stroke-width="2" fill="none" marker-end="url(#sb1-arrow)">
+		<line x1="150" y1="80" x2="208" y2="80"/>
+		<line x1="350" y1="80" x2="408" y2="80"/>
+		<line x1="550" y1="80" x2="608" y2="80"/>
+		<line x1="610" y1="112" x2="552" y2="112"/>
+		<line x1="410" y1="112" x2="352" y2="112"/>
+		<line x1="210" y1="112" x2="152" y2="112"/>
+	</g>
+	<g fill="#000" text-anchor="middle" font-size="13">
+		<text x="180" y="50">request</text>
+		<text x="380" y="50">runs</text>
+		<text x="580" y="50">query</text>
+		<text x="580" y="150">content</text>
+		<text x="380" y="150">HTML page</text>
+		<text x="180" y="150">HTML page</text>
+	</g>
+	<text x="380" y="205" fill="#000" text-anchor="middle" font-size="13">Web server, PHP and database together: the server that runs your site</text>
+</svg>
+<figcaption>From request to HTML page: browser, web server, PHP (Joomla), database, and back</figcaption>
+</figure>
+
+<h2>What a website needs</h2>
+<ul>
+	<li><strong>A web server</strong>, with <strong>PHP</strong> and a <strong>database</strong>. Joomla 6 needs PHP 8.3
+	or later, and one of these databases: MySQL 8.0.13 or later, MariaDB 10.4 or later, or PostgreSQL 12 or later. The web
+	server is usually Apache or Nginx.</li>
+	<li><strong>Joomla</strong> itself: the files that you put on the web server, and the tables it makes in the
+	database.</li>
+	<li>For a live site: <strong>hosting</strong> (a company that runs the web server, PHP and database for you) and a
+	<strong>domain name</strong>, such as <code>greenwaycycling.example</code>, that points to that server.</li>
+</ul>
+
+<h2>A local site and a live site</h2>
+<p>You do not need a host to start. In chapter 2 you install a web server, PHP and a database on your own computer. That
+is a <strong>local site</strong>: only you can see it, at an address that starts with <code>http://localhost</code>. You
+can try things out there without anyone seeing your mistakes. In chapter 17 you move the finished site to a host: then it
+is a <strong>live site</strong> that everyone can visit.</p>
+
+<h2>Frontend and backend</h2>
+<p>Every Joomla site has two sides:</p>
+<ul>
+	<li>The <strong>frontend</strong> or <strong>site</strong>: the pages visitors see, at the address of the site, such as
+	<code>http://localhost/greenway</code>.</li>
+	<li>The <strong>backend</strong> or <strong>Administrator</strong>: where you build and manage the site, at the same
+	address followed by <code>/administrator</code>. Only users with the right permissions can log in there.</li>
+</ul>
+
+<h2>Tutorials in this chapter</h2>
+<ul>
+	<li><a href="sb:1.1">1.1 Take a look at a Joomla site (optional)</a>: look around on a free Joomla site, frontend and backend.</li>
+	<li><a href="sb:1.2">1.2 Plan your example site</a>: draw up the pages, categories and menus of the Greenway Cycling Club site.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/getting-started/getting-started-introduction-to-joomla">User Guide: Introduction to Joomla</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/getting-started/getting-started-joomla-core-features">User Guide: Joomla Core Features</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/getting-started/getting-started-hosting-setup">User Guide: Hosting Setup</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/reference/reference-where-are-the-web-pages-3f">User Guide: Where are the web pages?</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>GAP in the User Guide: "Hosting Setup" lists the requirements for Joomla 4 and 5 only, not for Joomla 6. The requirements on this page come from the Joomla 6.2.0 installer (installation/src/Helper/DatabaseHelper.php: MySQL 8.0.13, MariaDB 10.4, PostgreSQL 12.0) and index.php (JOOMLA_MINIMUM_PHP 8.3.0). Recommended versions and web server versions (Apache, Nginx, IIS) still need a source.</li>
+		<li>The diagram is an inline SVG; check how the importer and the guide.joomla.org template show it (size on small screens, dark mode). It may be replaced by an image in images/1/.</li>
+		<li>The example domain name <code>greenwaycycling.example</code> must match what chapter 17 uses.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

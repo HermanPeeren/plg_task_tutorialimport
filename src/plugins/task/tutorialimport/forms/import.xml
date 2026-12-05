@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+	<fields name="params">
+		<fieldset name="task_params">
+			<field
+				name="series_folder"
+				type="text"
+				label="PLG_TASK_TUTORIALIMPORT_FIELD_SERIES_FOLDER_LABEL"
+				description="PLG_TASK_TUTORIALIMPORT_FIELD_SERIES_FOLDER_DESC"
+				hint="media/plg_task_tutorialimport/series/site-building"
+				filter="string"
+			/>
+
+			<field
+				name="note_place"
+				type="note"
+				label="PLG_TASK_TUTORIALIMPORT_NOTE_PLACE_LABEL"
+				description="PLG_TASK_TUTORIALIMPORT_NOTE_PLACE_DESC"
+			/>
+			<field
+				name="parent_category"
+				type="category"
+				extension="com_content"
+				label="PLG_TASK_TUTORIALIMPORT_FIELD_PARENT_CATEGORY_LABEL"
+				description="PLG_TASK_TUTORIALIMPORT_FIELD_PARENT_CATEGORY_DESC"
+				default="0"
+				filter="int"
+				>
+				<option value="0">PLG_TASK_TUTORIALIMPORT_OPTION_TOP_LEVEL</option>
+			</field>
+			<field
+				name="parent_menuitem"
+				type="menuitem"
+				label="PLG_TASK_TUTORIALIMPORT_FIELD_PARENT_MENUITEM_LABEL"
+				description="PLG_TASK_TUTORIALIMPORT_FIELD_PARENT_MENUITEM_DESC"
+				default="0"
+				filter="int"
+				>
+				<option value="0">PLG_TASK_TUTORIALIMPORT_OPTION_TOP_LEVEL</option>
+			</field>
+			<field
+				name="menutype"
+				type="menu"
+				label="PLG_TASK_TUTORIALIMPORT_FIELD_MENUTYPE_LABEL"
+				description="PLG_TASK_TUTORIALIMPORT_FIELD_MENUTYPE_DESC"
+				default="mainmenu"
+				clientid="0"
+				showon="parent_menuitem:0"
+			/>
+			<field
+				name="sidemenu_position"
+				type="text"
+				label="PLG_TASK_TUTORIALIMPORT_FIELD_SIDEMENU_POSITION_LABEL"
+				description="PLG_TASK_TUTORIALIMPORT_FIELD_SIDEMENU_POSITION_DESC"
+				default="sidebar-left"
+				filter="cmd"
+			/>
+			<field
+				name="search_position"
+				type="text"
+				label="PLG_TASK_TUTORIALIMPORT_FIELD_SEARCH_POSITION_LABEL"
+				description="PLG_TASK_TUTORIALIMPORT_FIELD_SEARCH_POSITION_DESC"
+				default="sidebar-right"
+				filter="cmd"
+			/>
+
+			<field
+				name="note_content"
+				type="note"
+				label="PLG_TASK_TUTORIALIMPORT_NOTE_CONTENT_LABEL"
+			/>
+			<field
+				name="language"
+				type="contentlanguage"
+				label="PLG_TASK_TUTORIALIMPORT_FIELD_LANGUAGE_LABEL"
+				description="PLG_TASK_TUTORIALIMPORT_FIELD_LANGUAGE_DESC"
+				default=""
+				>
+				<option value="">PLG_TASK_TUTORIALIMPORT_OPTION_SERIES_LANGUAGE</option>
+				<option value="*">JALL</option>
+			</field>
+			<field
+				name="state"
+				type="radio"
+				layout="joomla.form.field.radio.switcher"
+				label="PLG_TASK_TUTORIALIMPORT_FIELD_STATE_LABEL"
+				description="PLG_TASK_TUTORIALIMPORT_FIELD_STATE_DESC"
+				default="1"
+				filter="integer"
+				>
+				<option value="0">JUNPUBLISHED</option>
+				<option value="1">JPUBLISHED</option>
+			</field>
+			<field
+				name="show_drafts"
+				type="radio"
+				layout="joomla.form.field.radio.switcher"
+				label="PLG_TASK_TUTORIALIMPORT_FIELD_SHOW_DRAFTS_LABEL"
+				description="PLG_TASK_TUTORIALIMPORT_FIELD_SHOW_DRAFTS_DESC"
+				default="1"
+				filter="integer"
+				>
+				<option value="0">JNO</option>
+				<option value="1">JYES</option>
+			</field>
+			<field
+				name="no_translation"
+				type="radio"
+				layout="joomla.form.field.radio.switcher"
+				label="PLG_TASK_TUTORIALIMPORT_FIELD_NO_TRANSLATION_LABEL"
+				description="PLG_TASK_TUTORIALIMPORT_FIELD_NO_TRANSLATION_DESC"
+				default="1"
+				filter="integer"
+				>
+				<option value="0">JNO</option>
+				<option value="1">JYES</option>
+			</field>
+
+			<field
+				name="time_budget"
+				type="number"
+				label="PLG_TASK_TUTORIALIMPORT_FIELD_TIME_BUDGET_LABEL"
+				description="PLG_TASK_TUTORIALIMPORT_FIELD_TIME_BUDGET_DESC"
+				default="20"
+				min="5"
+				max="300"
+				step="1"
+				filter="int"
+			/>
+		</fieldset>
+	</fields>
+</form>

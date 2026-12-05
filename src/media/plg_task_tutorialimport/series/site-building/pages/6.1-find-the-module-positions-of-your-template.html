@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>6.1 Find the module positions of your template</title>
+	<meta name="description" content="Make the site show the names of all places where Cassiopeia can show modules, and find them back in the list of site modules.">
+	<meta name="tutorial-tour" content="find-the-module-positions-of-your-template.json">
+	<meta name="tutorial-tour-steps" content="10">
+</head>
+<body>
+<main>
+<h1>6.1 Find the module positions of your template</h1>
+
+<p>Before you add more blocks to the pages of the club site, you want to know where they can go. In this tutorial you
+let the site show a name on every place where a block can be put, and you see which blocks are already there.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:6">6 Modules and module positions</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the club site as it is at the end of <a href="sb:5">chapter 5</a>: the categories and articles, the Main
+Menu in the position <em>menu</em> with the module <em>In This Section</em> in the sidebar
+(<a href="sb:5.5">5.5</a>), and the Footer Menu at the bottom (<a href="sb:5.4">5.4</a>). The site uses Cassiopeia,
+the site template that comes with Joomla.</p>
+
+<h2>Steps</h2>
+<h3>Switch on the preview of module positions</h3>
+<ol>
+	<li>Click <strong>System</strong> in the menu on the left. <strong>Result:</strong> The System Dashboard opens.</li>
+	<li>In the box <strong>Templates</strong>, click <strong>Site Templates</strong>. <strong>Result:</strong> The page
+		<em>Templates: Templates (Site)</em> lists <strong>Cassiopeia Details and Files</strong>. Under it you read
+		<em>No preview available. You can enable preview in the options.</em></li>
+	<li>Click <strong>Options</strong> in the toolbar. <strong>Result:</strong> The options of the templates open, on the
+		tab <strong>Templates</strong>.</li>
+	<li>Set <strong>Preview Module Positions</strong> to <strong>Enabled</strong>.</li>
+	<li>Click <strong>Save &amp; Close</strong>. <strong>Result:</strong> The message <em>Configuration saved.</em> Under
+		<strong>Cassiopeia Details and Files</strong> there is now a link <strong>Preview</strong>.</li>
+</ol>
+
+<h3>Look at the positions</h3>
+<ol>
+	<li>Click <strong>Preview</strong>. <strong>Result:</strong> The home page of the site opens in a new tab. Every
+		module position shows as a box with <em>Position:</em> and its name, and <em>Style:</em> with the module style. A
+		position without a module still shows its name.
+		<figure class="image"><img src="images/6.1/module-positions.png" alt="The module positions of Cassiopeia shown on the home page" width="1280" height="1997" loading="lazy">
+<figcaption>The home page with the preview of module positions (tp=1): every position of Cassiopeia as a box.</figcaption></figure>
+	</li>
+	<li>Look at the address of the page. <strong>Result:</strong> It ends with <em>?tp=1&amp;template=cassiopeia</em>.
+		The <em>tp=1</em> asks for the preview. You can add <em>?tp=1</em> to the address of any page of the site
+		yourself, or <em>&amp;tp=1</em> if the address already has a question mark.</li>
+	<li>Find the positions from top to bottom: <em>topbar</em> and <em>below-top</em> above the logo, <em>menu</em> and
+		<em>search</em> in the header, <em>banner</em>, <em>top-a</em> and <em>top-b</em> under the header,
+		<em>sidebar-left</em>, the main content with <em>breadcrumbs</em>, <em>main-top</em> and <em>main-bottom</em>,
+		<em>sidebar-right</em>, then <em>bottom-a</em>, <em>bottom-b</em> and <em>footer</em>. Close the tab.</li>
+</ol>
+
+<h3>Find the positions of the modules</h3>
+<ol>
+	<li>Click <strong>Content &gt; Site Modules</strong>. <strong>Result:</strong> The list of site modules. The column
+		<strong>Position</strong> shows the position of each module: <em>Main Menu</em> in <em>menu</em>, <em>In This
+		Section</em> and <em>Login Form</em> in <em>sidebar-right</em>, <em>Footer Menu</em> in <em>footer</em> and
+		<em>Breadcrumbs</em> in <em>breadcrumbs</em>.</li>
+	<li>Click the filter <strong>- Select Position -</strong> (click <strong>Filter Options</strong> first if you do not
+		see it) and choose <em>sidebar-right</em>. <strong>Result:</strong> Only the modules in that position are
+		listed. Click <strong>Clear</strong> to see all modules again.</li>
+	<li>Click <strong>Login Form</strong>, then click the field <strong>Position</strong> on the right.
+		<strong>Result:</strong> The list of positions has a group <em>Cassiopeia</em> with the positions you saw in the
+		preview, each as a readable name with the real name in square brackets, such as <em>Sidebar-right
+		[sidebar-right]</em>. You choose a position from this list when you make a module.</li>
+	<li>Click <strong>Close</strong>.</li>
+</ol>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open the site and add <em>?tp=1</em> to the address. <strong>Result:</strong> The page shows the positions, as
+		with the link Preview.</li>
+	<li>Remove <em>?tp=1</em> again. <strong>Result:</strong> The normal page.</li>
+</ol>
+<p>You switched on the preview of module positions and saw where Cassiopeia can show modules, and in which positions
+the modules of the club site are. On a live site, switch <strong>Preview Module Positions</strong> off again: anyone can
+add <em>?tp=1</em> to an address.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Module position</strong>: a named place on the page where the template shows modules, such as
+		<em>sidebar-right</em> or <em>footer</em>. Each template has its own positions.</li>
+	<li><strong>Template preview (positions)</strong>: with <strong>Preview Module Positions</strong> enabled,
+		<em>tp=1</em> in the address shows the name of every position on the page.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/modules/modules-module-positions">User Guide: Module Positions</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>The guided tour is not yet tested in the Joomla Playground.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

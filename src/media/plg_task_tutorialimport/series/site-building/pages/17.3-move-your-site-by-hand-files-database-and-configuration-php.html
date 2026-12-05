@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>17.3 Move your site by hand: files, database and configuration.php</title>
+	<meta name="description" content="Move a Joomla site to another server without an extension: copy the files, export and import the database, and adjust configuration.php.">
+</head>
+<body>
+<main>
+<h1>17.3 Move your site by hand: files, database and configuration.php</h1>
+
+<h2>Goal</h2>
+<p>Move the club site from your local server to the host without a backup extension: copy the files, copy the
+database, and change <em>configuration.php</em> so the site finds its database and folders on the host. Use this when
+you cannot use <a href="sb:17.2">17.2</a>, or to understand what a backup extension does for you.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:17.1">17.1 Choose a host and get a domain</a>: a hosting plan with a domain, access to the control
+	panel, phpMyAdmin (or another database tool) and FTP or the file manager.</li>
+	<li>On your computer: a zip program, a text editor, and phpMyAdmin of your local server (most local server packages
+	include it).</li>
+</ul>
+
+<h2>Steps</h2>
+<h3>Prepare the local site</h3>
+<ol>
+	<li>In the Administrator of the local site, click <strong>System</strong>, then in the panel
+	<strong>Maintenance</strong> click <strong>Clear Cache</strong> and delete all cache files. They do not need to
+	move.</li>
+	<li>Look up the database name and table prefix: <strong>System</strong>, panel <strong>Setup</strong>,
+	<strong>Global Configuration</strong>, tab <strong>Server</strong>, part <strong>Database</strong>
+	(<strong>Database Name</strong> and <strong>Database Tables Prefix</strong>).</li>
+</ol>
+
+<h3>Copy the files</h3>
+<ol>
+	<li>Zip the whole folder of the local site (for example <em>greenway</em>), with all subfolders and the hidden file
+	<em>.htaccess</em> if you have one.</li>
+	<li>Upload the zip file to the folder of the domain on the host with the file manager of the control panel (or with
+	FTP), and extract it there with the file manager. Make sure the files end up directly in the folder of the domain
+	(<em>index.php</em> must be in that folder, not in a subfolder <em>greenway</em>).</li>
+	<li>Delete the zip file on the host.</li>
+</ol>
+<p>Without a file manager that can extract, upload the unzipped folder with FTP/SFTP instead. That takes longer:
+Joomla has thousands of files.</p>
+
+<h3>Copy the database</h3>
+<ol>
+	<li>Open phpMyAdmin of your local server and click the database of the site in the list on the left.</li>
+	<li>Click the tab <em>Export</em>, choose the quick method and the format <em>SQL</em>, and start the export.
+	<strong>Result:</strong> A file <em>.sql</em> with all tables of the site.</li>
+	<li>In the control panel of the host, create a new database and a database user with a strong password, and give
+	the user all privileges on the database. Write down the database name, user, password and database host.</li>
+	<li>Open phpMyAdmin on the host (through the control panel), click the new, empty database, click the tab
+	<em>Import</em>, choose the <em>.sql</em> file and start the import. <strong>Result:</strong> The database on the
+	host has the same tables as the local one, with the same prefix.</li>
+</ol>
+<p>If the <em>.sql</em> file is too large for the import, zip it first (phpMyAdmin imports <em>.zip</em> and
+<em>.gz</em> files), or ask the host to import it.</p>
+
+<h3>Adjust configuration.php</h3>
+<ol>
+	<li>Open the file <em>configuration.php</em> in the folder of the domain on the host, with the editor of the file
+	manager (or download it, edit it and upload it again).</li>
+	<li>Change these lines to the values of the host:
+	<ul>
+		<li><em>public $host</em>: the database host</li>
+		<li><em>public $user</em>: the database user</li>
+		<li><em>public $password</em>: the password of the database user</li>
+		<li><em>public $db</em>: the database name</li>
+		<li><em>public $dbprefix</em>: leave it as it was (the tables kept their prefix)</li>
+		<li><em>public $log_path</em> and <em>public $tmp_path</em>: the full paths of the folders
+		<em>administrator/logs</em> and <em>tmp</em> on the host. The file manager or the host's documentation shows the
+		full path of the domain folder, such as <em>/home/greenway/public_html</em>.</li>
+		<li><em>public $live_site</em>: leave it empty (<em>''</em>)</li>
+		<li><em>public $cookie_domain</em> and <em>public $cookie_path</em>: leave them empty, unless you had set
+		them</li>
+	</ul>
+	</li>
+	<li>Save the file. If the host allows it, make it read-only (permissions 444) afterwards.</li>
+	<li>If you used friendly URLs with URL rewriting (<a href="sb:4.2">4.2</a>) and there is no <em>.htaccess</em> on
+	the host yet, rename <em>htaccess.txt</em> to <em>.htaccess</em>.</li>
+</ol>
+
+<h3>Check the site</h3>
+<ol>
+	<li>Open the address of the site. <strong>Result:</strong> The club site.</li>
+	<li>Log in to the Administrator at <em>/administrator</em> with your usual account.</li>
+	<li>Click <strong>System</strong>, then in the panel <strong>Information</strong> click <strong>System
+	Information</strong>, tab <strong>Folder Permissions</strong>. <strong>Result:</strong> All folders are
+	<em>Writable</em>. If not, ask the host to fix the permissions.</li>
+	<li>In <strong>Global Configuration</strong>, check <strong>Path to Temp Folder</strong> on the tab
+	<strong>Server</strong> and <strong>Path to Log Folder</strong> on the tab <strong>Logging</strong>.</li>
+</ol>
+<p>Then continue with <a href="sb:17.4">17.4 After going live</a>.</p>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/system/system-backup">User Guide: Backup</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/hosting/hosting-moving-the-site-among-directories-sub-directories">User Guide: Moving the Site among Directories/Sub-directories</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/configuration/configuration-global-configuration">User Guide: Global Configuration</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots of phpMyAdmin Export and Import (labels differ between phpMyAdmin versions: check against a current
+		version).</li>
+		<li>Screenshot of the file manager of a control panel with the extracted files.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

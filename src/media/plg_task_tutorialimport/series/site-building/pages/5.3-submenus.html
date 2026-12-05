@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>5.3 Submenus</title>
+	<meta name="description" content="About Us and Rides get pages under them in the Main Menu, and the menu keeps them open on the pages where they belong.">
+	<meta name="tutorial-tour" content="submenus.json">
+	<meta name="tutorial-tour-steps" content="19">
+</head>
+<body>
+<main>
+<h1>5.3 Submenus</h1>
+
+<p>The club wants a page about its history and one about the board, and the rides should be split into planned rides
+and reports of rides done. Those pages belong under About Us and Rides. In this tutorial you put them there, so the menu
+stays short and a visitor sees the extra links only where they matter.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:5.2">5.2 Build the main menu and choose the home page</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the categories, articles and Main Menu of <a href="sb:5.2">5.2</a>: the menu items Home, About Us, Rides and
+News, and the articles <em>History</em> and <em>The Board</em> in the category About.</p>
+
+<h2>Steps</h2>
+<h3>Add menu items under About Us</h3>
+<ol>
+	<li>Click <strong>Menus &gt; Main Menu</strong>, then <strong>New</strong>. <strong>Result:</strong> The form for a
+		new menu item opens.</li>
+	<li>Fill in:
+		<ul>
+			<li><strong>Title</strong>: <em>History</em></li>
+			<li><strong>Menu Item Type</strong>: <strong>Articles &gt; Single Article</strong></li>
+			<li><strong>Select Article</strong>: <em>History</em></li>
+			<li><strong>Parent Item</strong> (on the right): <em>About Us</em></li>
+		</ul>
+	</li>
+	<li>Click the arrow next to <strong>Save &amp; Close</strong>, then <strong>Save &amp; New</strong>.</li>
+	<li>Fill in:
+		<ul>
+			<li><strong>Title</strong>: <em>The Board</em></li>
+			<li><strong>Menu Item Type</strong>: <strong>Articles &gt; Single Article</strong></li>
+			<li><strong>Select Article</strong>: <em>The Board</em></li>
+			<li><strong>Parent Item</strong>: <em>About Us</em></li>
+		</ul>
+	</li>
+	<li>Click the arrow next to <strong>Save &amp; Close</strong>, then <strong>Save &amp; New</strong>.</li>
+</ol>
+
+<h3>Add menu items under Rides</h3>
+<ol>
+	<li>Fill in:
+		<ul>
+			<li><strong>Title</strong>: <em>Planned Rides</em></li>
+			<li><strong>Menu Item Type</strong>: <strong>Articles &gt; Category Blog</strong></li>
+			<li><strong>Choose a Category</strong>: <em>Planned Rides</em></li>
+			<li><strong>Parent Item</strong>: <em>Rides</em></li>
+		</ul>
+	</li>
+	<li>Click the arrow next to <strong>Save &amp; Close</strong>, then <strong>Save &amp; New</strong>.</li>
+	<li>Fill in:
+		<ul>
+			<li><strong>Title</strong>: <em>Ride Reports</em></li>
+			<li><strong>Menu Item Type</strong>: <strong>Articles &gt; Category Blog</strong></li>
+			<li><strong>Choose a Category</strong>: <em>Ride Reports</em></li>
+			<li><strong>Parent Item</strong>: <em>Rides</em></li>
+		</ul>
+	</li>
+	<li>Click <strong>Save &amp; Close</strong>. <strong>Result:</strong> The list shows History and The Board indented
+		under About Us, and Planned Rides and Ride Reports indented under Rides.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the menu items of the Main Menu, with the submenu items indented under About Us and Rides.</figcaption>
+</figure>
+
+<h3>Keep the submenu of the current page open</h3>
+<p>The Main Menu module shows a submenu closed, with an arrow to open it. On the pages inside a submenu, the submenu
+should stay open.</p>
+<ol>
+	<li>Click <strong>Content &gt; Site Modules</strong>. <strong>Result:</strong> The list of site modules, with the module
+		<em>Main Menu</em> in the position <em>sidebar-right</em>.</li>
+	<li>Click <strong>Main Menu</strong>. <strong>Result:</strong> The module opens. On the tab <strong>Module</strong>,
+		<strong>Start Level</strong> and <strong>End Level</strong> say which levels of the menu it shows, and
+		<strong>Sub-menu Items</strong> is <em>Show</em>.</li>
+	<li>Click the tab <strong>Advanced</strong>.</li>
+	<li>In <strong>Menu Class</strong>, type <em>nav-active-open</em>.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open the site. <strong>Result:</strong> About Us and Rides have an arrow next to them in the Main Menu.</li>
+	<li>Click the arrow next to <strong>About Us</strong>. <strong>Result:</strong> History and The Board appear under
+		About Us.</li>
+	<li>Click <strong>History</strong>. <strong>Result:</strong> The History page, with the submenu of About Us still open
+		and History marked as the current page.
+		<figure class="screenshot-todo">
+			<figcaption>Screenshot: the History page with the open submenu of About Us in the Main Menu.</figcaption>
+		</figure>
+	</li>
+	<li>Click the arrow next to <strong>Rides</strong>, then <strong>Planned Rides</strong>. <strong>Result:</strong> The
+		submenu of Rides is open; the submenu of About Us is closed.</li>
+</ol>
+<p>You put menu items under other menu items by choosing their Parent Item. The Main Menu now has two submenus, and the
+menu module keeps the submenu of the current page open. In <a href="sb:5.5">5.5 Split menu</a> you show the submenus in
+a place of their own.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Parent item</strong>: the menu item another menu item is placed under.</li>
+	<li><strong>Submenu</strong>: the menu items under a parent item; a menu module can show them, hide them or show them
+		on request.</li>
+	<li><strong>Menu levels</strong>: the top items of a menu are level 1, the items under them level 2, and so on; a menu
+		module shows the levels from its Start Level to its End Level.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/menus/menus-submenus">User Guide: Submenus</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/menus/keep-submenus-open">User Guide: Keep submenus open</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>This tutorial replaces Content Management 10.1 Submenus. The CM version should then be replaced by a link to
+			this SB tutorial. The CM version also shows several menu modules for one menu, each with another Base Item and
+			Start Level; that part is now in <a href="sb:5.5">5.5 Split menu</a> (in a simpler form).</li>
+		<li>Screenshots: the menu items with the submenus, the History page with the open submenu.</li>
+		<li>Check on the site that nav-active-open keeps the submenu open in the sidebar of Cassiopeia (Joomla 6.0 or later).</li>
+		<li>The tour has not been run in a Playground yet.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

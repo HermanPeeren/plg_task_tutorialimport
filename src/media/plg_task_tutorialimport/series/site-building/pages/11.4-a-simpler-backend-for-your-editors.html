@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>11.4 A simpler backend for your editors</title>
+	<meta name="description" content="Ride leaders log in to the administrator backend and see only their own menu with the ride reports.">
+	<meta name="tutorial-tour" content="a-simpler-backend-for-your-editors.json">
+	<meta name="tutorial-tour-steps" content="27">
+</head>
+<body>
+<main>
+<h1>11.4 A simpler backend for your editors</h1>
+
+<p>Some ride leaders prefer to write and correct their reports in the administrator backend, where they also see the
+list of all reports. The full backend, with its menus for System, Users and Menus, would only confuse them. In this
+tutorial you let the ride leaders into the backend and give them a backend with one short menu: the ride reports
+and a button to write a new one.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:11.3">11.3 Authors who write only in their own category</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need what you made in tutorial 11.3: the user group and viewing access level <em>Ride Leaders</em>, the
+permissions <em>Create</em> and <em>Edit Own</em> for Ride Leaders in the category <em>Ride Reports</em>, and the ride
+leader <em>rita</em>.</p>
+
+<h2>Steps</h2>
+<h3>Let ride leaders log in to the backend</h3>
+<ol>
+	<li>Click <strong>System</strong>, then <strong>Global Configuration</strong>, then the tab
+	<strong>Permissions</strong>.</li>
+	<li>Click <strong>Ride Leaders</strong> in the list of groups and set <strong>Administrator Login:</strong>
+	<em>Allowed</em>.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+	<li>Click <strong>Content &gt; Articles</strong>, then <strong>Options</strong>, then the tab
+	<strong>Permissions</strong>.</li>
+	<li>Click <strong>Ride Leaders</strong> and set <strong>Access Administration Interface:</strong>
+	<em>Allowed</em>.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<p>Ride leaders can now log in to the backend and open the list of articles. What they may change there still
+follows the permissions of tutorial 11.3: they can create articles only in <em>Ride Reports</em> and edit only their
+own.</p>
+
+<h3>A menu for the backend</h3>
+<ol>
+	<li>Click <strong>Menus &gt; Manage</strong>. Above the list, choose <strong>Administrator</strong> instead of
+	<strong>Site</strong>. <strong>Result:</strong> The list of backend menus, still empty.</li>
+	<li>Click <strong>New</strong>.
+		<ul>
+			<li><strong>Title:</strong> <em>Ride Leader Menu</em></li>
+			<li><strong>Unique Name:</strong> <em>rideleadermenu</em></li>
+		</ul>
+	</li>
+	<li>Click <strong>Save &amp; Close</strong>, then click <strong>Ride Leader Menu</strong> in the list.</li>
+	<li>Click <strong>New</strong>.
+		<ul>
+			<li><strong>Title:</strong> <em>Ride Reports</em></li>
+			<li><strong>Menu Item Type:</strong> <em>Articles &gt; List All Articles</em></li>
+			<li>Under <strong>Filters</strong>, <strong>Category:</strong> <em>Ride Reports</em></li>
+		</ul>
+	</li>
+	<li>Click <strong>Save &amp; New</strong>.
+		<ul>
+			<li><strong>Title:</strong> <em>Write a Ride Report</em></li>
+			<li><strong>Menu Item Type:</strong> <em>Articles &gt; Create an Article</em></li>
+		</ul>
+	</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+
+<h3>Backend modules for ride leaders</h3>
+<p>Everything around the content of a backend page is a module: the menu on the left, the title, the toolbar with
+the buttons, the user menu at the top right. The standard ones have the access level <em>Special</em>, which ride
+leaders are not in. They get copies of their own.</p>
+<ol>
+	<li>Click <strong>Content &gt; Administrator Modules</strong>. Choose <strong>All</strong> in the list with the
+	number of items (top right), so that you see all modules.</li>
+	<li>Tick <strong>Title</strong>, <strong>Toolbar</strong> and <strong>User Status</strong>.</li>
+	<li>Click <strong>Actions</strong>, then <strong>Batch</strong>.
+		<ul>
+			<li><strong>Set Access Level:</strong> <em>Ride Leaders</em></li>
+			<li><strong>Set Position:</strong> <em>Keep original Position</em></li>
+			<li>Choose <strong>Copy</strong>.</li>
+		</ul>
+	</li>
+	<li>Click <strong>Process</strong>. <strong>Result:</strong> Three copies, with <em>(2)</em> after their titles
+	and the access level <em>Ride Leaders</em>. They are unpublished.</li>
+	<li>Tick the three copies, then click <strong>Actions</strong> and <strong>Publish</strong>.</li>
+	<li>Click <strong>New</strong>, then <strong>Administrator Menu</strong>.
+		<ul>
+			<li><strong>Title:</strong> <em>Ride Leader Menu</em></li>
+			<li><strong>Menu to Show:</strong> <em>Ride Leader Menu</em></li>
+			<li><strong>Check Menu:</strong> <em>No</em> (otherwise Joomla warns that important backend links are
+			missing from this menu)</li>
+			<li><strong>Position:</strong> <em>menu</em></li>
+			<li><strong>Access:</strong> <em>Ride Leaders</em></li>
+		</ul>
+	</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: Administrator Modules with the copies of Title, Toolbar and User Status and the Ride
+	Leader Menu, all with the access level Ride Leaders</figcaption>
+</figure>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open the backend in a private browser window and log in as <em>rita</em>. <strong>Result:</strong> The menu on
+	the left shows only <em>Ride Reports</em> and <em>Write a Ride Report</em>.</li>
+	<li>Click <strong>Ride Reports</strong>. <strong>Result:</strong> The list of ride reports, with the toolbar.</li>
+	<li>Click <strong>Write a Ride Report</strong>. <strong>Result:</strong> A new article; the only category Rita can
+	choose is <em>Ride Reports</em>, and she cannot change its status.</li>
+	<li>Log out with the user menu at the top right.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the backend as Rita sees it, with only the Ride Leader Menu</figcaption>
+</figure>
+<p>Ride leaders now have a backend of their own: one menu, the reports, and the buttons they need. You built it
+with the same tools as the front end of the site: a menu, modules and access levels.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser. In the tour, the
+	ride leader <em>rita</em> has the password <em>ride-leader-rita</em>.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Administrator Login</strong>: the permission to log in to the backend; set per user group in the
+	Global Configuration.</li>
+	<li><strong>Custom administrator menu</strong>: a menu of the type Administrator, shown with an
+	<em>Administrator Menu</em> module.</li>
+	<li><strong>Administrator modules</strong>: the parts of every backend page (menu, title, toolbar, user menu,
+	dashboard blocks); like site modules, they have an access level.</li>
+	<li><strong>Dashboards</strong>: the backend start pages, filled with administrator modules; the Home Dashboard
+	shows the modules in the position <em>cpanel</em> that the user may see.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/menus/menus-adding-a-custom-administrator-menu">User Guide: Adding a Custom Administrator Menu</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/modules/modules-administrator-modules">User Guide: Administrator Modules</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/articles/articles-article-configure-edit-screen">User Guide: Configure Edit Screen</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots of the Administrator Modules list and of the backend as Rita sees it.</li>
+		<li>The Home Dashboard of ride leaders is almost empty: add a part that copies <em>Recently Added Articles</em>
+		(position <em>cpanel</em>) for them, showing only Ride Reports.</li>
+		<li>Edit screen options (Articles: Options, tab Editing Layout, and the tab Configure Edit Screen of an article)
+		are a concept of this item but not yet in the steps: decide whether they fit here.</li>
+		<li>Check on a real site that the toolbar and the article form work for Rita with only these copies.</li>
+		<li>Test the tour in the Joomla Playground.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

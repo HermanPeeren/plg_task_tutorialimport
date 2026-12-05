@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>5.4 Adding another menu</title>
+	<meta name="description" content="The club site gets a Footer Menu with a link to the privacy statement at the bottom of every page.">
+	<meta name="tutorial-tour" content="adding-another-menu.json">
+	<meta name="tutorial-tour-steps" content="25">
+</head>
+<body>
+<main>
+<h1>5.4 Adding another menu</h1>
+
+<p>Every page of the club site should have a link to the privacy statement, but that link does not belong between
+About Us and Rides. Such links usually sit in a small row at the bottom of the page. In this tutorial you make that
+row.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:5.2">5.2 Build the main menu and choose the home page</a></li>
+	<li><a href="cm:9.2">CM 9.2 Menu Item Modules</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the site of <a href="sb:5.2">5.2</a> and an article <em>Privacy</em> in the category
+<em>Uncategorised</em>, with a sentence such as <em>The Greenway Cycling Club only keeps the data it needs to organise
+rides for its members.</em> The real privacy statement comes later in the series.</p>
+
+<h2>Steps</h2>
+<h3>Make the menu</h3>
+<ol>
+	<li>Click <strong>Menus &gt; Manage</strong>. <strong>Result:</strong> The list of menus, with only the
+		<em>Main Menu</em>.</li>
+	<li>Click <strong>New</strong>. <strong>Result:</strong> The form for a new menu opens.</li>
+	<li>Fill in:
+		<ul>
+			<li><strong>Title</strong>: <em>Footer Menu</em></li>
+			<li><strong>Unique Name</strong>: <em>footermenu</em> (Joomla uses this name inside; lower case, no spaces)</li>
+			<li><strong>Description</strong>: <em>Links at the bottom of every page</em></li>
+		</ul>
+	</li>
+	<li>Click <strong>Save &amp; Close</strong>. <strong>Result:</strong> The list shows the Footer Menu, without menu
+		items. In the menu on the left, <strong>Menus</strong> now also has <em>Footer Menu</em>.</li>
+</ol>
+
+<h3>Add a menu item</h3>
+<ol>
+	<li>Click <strong>Menus &gt; Footer Menu</strong>, then <strong>New</strong>.</li>
+	<li>Fill in:
+		<ul>
+			<li><strong>Title</strong>: <em>Privacy</em></li>
+			<li><strong>Menu Item Type</strong>: <strong>Articles &gt; Single Article</strong></li>
+			<li><strong>Select Article</strong>: <em>Privacy</em></li>
+		</ul>
+	</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+	<li>Open the site. <strong>Result:</strong> The link Privacy is nowhere: a menu only shows up on the site in a menu
+		module.</li>
+</ol>
+
+<h3>Show the menu with a menu module</h3>
+<ol>
+	<li>Click <strong>Content &gt; Site Modules</strong>, then <strong>New</strong>. <strong>Result:</strong> The page
+		<strong>Select a Module Type</strong>.</li>
+	<li>Click <strong>Menu</strong>. <strong>Result:</strong> The form for a new menu module opens.</li>
+	<li>Fill in:
+		<ul>
+			<li><strong>Title</strong>: <em>Footer Menu</em></li>
+			<li><strong>Select Menu</strong>: <em>Footer Menu</em></li>
+			<li>Next to the title, set <strong>Title</strong> to <strong>Hide</strong>: a footer needs no heading.</li>
+			<li><strong>Position</strong> (on the right): <em>Footer [footer]</em>, in the group <em>Cassiopeia</em></li>
+		</ul>
+	</li>
+	<li>Click the tab <strong>Menu Assignment</strong>. <strong>Result:</strong> <strong>Module Assignment</strong> is
+		<em>On all pages</em>: that is what a footer needs.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the new menu module Footer Menu with Select Menu Footer Menu, Title hidden and Position footer.</figcaption>
+</figure>
+<p>A shortcut for next time: in <strong>Menus &gt; Manage</strong>, a menu without a module has the button <strong>Add a
+module for this menu</strong>. It opens the same form with the menu already chosen.</p>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open the site. <strong>Result:</strong> At the bottom of the page, the link <strong>Privacy</strong>.
+		<figure class="screenshot-todo">
+			<figcaption>Screenshot: the bottom of the home page with the Footer Menu.</figcaption>
+		</figure>
+	</li>
+	<li>Click <strong>About Us</strong>, then <strong>Privacy</strong>. <strong>Result:</strong> The link is at the bottom
+		of every page, and it opens the privacy statement.</li>
+</ol>
+<p>The site now has two menus. You made the second one in three parts: the menu, its menu items, and a menu module that
+places it on the page. The same three parts come back for every menu you add, such as the Members Menu in
+<a href="sb:5.7">5.7</a>.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Menu</strong>: a container for menu items; a site can have as many as it needs.</li>
+	<li><strong>Menu module</strong>: shows a menu on the site, in a position of the template and on the pages of its menu
+		assignment.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-manual/menus/menus-adding-a-new-menu">User Guide: Adding a New Menu</a></li>
+	<li><a href="https://guide.joomla.org/user-manual/menus/menus-menu-positions">User Guide: Menu Positions</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>This tutorial replaces Content Management 10.4 Adding a New Menu (draft by Robin Clapp). The CM version should
+			then be replaced by a link to this SB tutorial.</li>
+		<li>Screenshots: the menu module form, the footer of the site.</li>
+		<li>Contact is to be added to the Footer Menu in the chapter on contacts.</li>
+		<li>The tour has not been run in a Playground yet.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

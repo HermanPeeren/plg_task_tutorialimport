@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>2.1 Make a backup and download it</title>
+	<meta name="description" content="Make a complete backup of the live club site with Akeeba Backup, download it to your computer, keep a second copy and clean up old backups on the server.">
+</head>
+<body>
+<main>
+<h1>2.1 Make a backup and download it</h1>
+
+<p>Tomorrow you want to update the club site. Before you do, you make a backup: one file with the whole site, files and
+database together. You download it to your own computer and put a second copy somewhere safe, so that you can put the
+site back whatever happens to the host.</p>
+
+<!--
+	Draft: Akeeba Backup is a third-party extension. Its labels below are written from its documentation
+	and must be checked against the current Akeeba Backup Core for Joomla 6 before publication.
+-->
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:17.2">17.2 Move your local site to the host with Akeeba Backup</a>: Akeeba Backup is on the live
+	site, because it came along when you moved the site.</li>
+	<li><a href="sm:2">2 Backups</a>: why you keep backups away from the server.</li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the live club site with Akeeba Backup Core, and a folder on your computer for the backups, for example
+<em>Documents/Greenway backups</em>. A second place for a copy helps: a cloud drive or an external disk.</p>
+
+<h2>Steps</h2>
+<h3>Check the backup profile</h3>
+<ol>
+	<li>In the Administrator of the live site, click <strong>Components &gt; Akeeba Backup</strong>.
+	<strong>Result:</strong> The control panel of Akeeba Backup opens. At the top it shows the active profile, <em>Default
+	Backup Profile</em>.</li>
+	<li>Look at the messages at the top of the control panel. If Akeeba Backup asks you to run the
+	<strong>Configuration Wizard</strong> on the new server, run it: it tests the host and chooses the best settings.
+	<strong>Result:</strong> The wizard ends with a message that the configuration is done.</li>
+</ol>
+<p>A <strong>backup profile</strong> is the set of settings of a backup: what goes in it, in which format, and where it
+is stored. One profile is enough for the club site.</p>
+
+<h3>Make the backup</h3>
+<ol>
+	<li>Click <strong>Backup Now</strong>. <strong>Result:</strong> The page to start a backup opens, with a field for a
+	short description.</li>
+	<li>Type a description that tells you later why you made it, for example <em>Before the update to Joomla
+	6.2.3</em>.</li>
+	<li>Click <strong>Backup Now!</strong> and leave the page open. <strong>Result:</strong> A progress bar; after a
+	few minutes the message that the backup is complete.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: Akeeba Backup, the backup is complete</figcaption>
+</figure>
+
+<h3>Download it</h3>
+<ol>
+	<li>Click <strong>Manage Backups</strong>. <strong>Result:</strong> The list of backups, newest at the top, with the
+	description, the date, the duration and the size.</li>
+	<li>In the row of your backup, click <strong>Download</strong> and confirm. <strong>Result:</strong> A file with
+	the extension <em>.jpa</em> is downloaded, for example
+	<em>site-greenwaycycling.example-20261205-091512utc.jpa</em>.</li>
+	<li>Check that the size of the downloaded file is the same as the size in the list. A file that is smaller is
+	broken: download it again (or download it with FTP from the backup folder of Akeeba Backup).</li>
+	<li>Move the file to your backup folder, and copy it to your second place.</li>
+</ol>
+<p>The backup holds everything of the site: the password of the database in <em>configuration.php</em> and the names
+and email addresses of all members. Keep the copies where only you (and the board of the club) can get at them.</p>
+
+<h3>Clean up the server</h3>
+<p>Backups on the server take space, and space at the host is limited. Once a backup is safely on your computer, it
+does not have to stay on the server.</p>
+<ol>
+	<li>In <strong>Manage Backups</strong>, keep the three newest backups.</li>
+	<li>Tick the older backups and click <strong>Delete Files</strong>. <strong>Result:</strong> The archives are
+	removed from the server; the rows stay in the list, so you can still see when you made which backup.</li>
+</ol>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open your backup folder. <strong>Result:</strong> The <em>.jpa</em> file of today, with the right size.</li>
+	<li>Open your second place. <strong>Result:</strong> The same file.</li>
+	<li>In <strong>Manage Backups</strong>, look at the list. <strong>Result:</strong> Today's backup at the top;
+	older backups without files.</li>
+</ol>
+<p>You made a complete backup of the live site and keep it in two places outside the host. Make one like this before
+every update, and download one every month. In <a href="sm:2.2">2.2 Back up automatically</a> the site makes the
+weekly backup by itself; in <a href="sm:2.3">2.3 Restore a backup on your local computer</a> you check that the backup
+works.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>No tour: this uses Akeeba Backup, a third-party extension that is not in a Joomla Playground, and a download to
+	your own computer.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Backup profile</strong>: the settings of a backup in Akeeba Backup: what goes in, the format and where it
+	is stored.</li>
+	<li><strong>Backup archive</strong>: one file (<em>.jpa</em>) with all files and the database of the site and a
+	script to restore it.</li>
+	<li><strong>Off-site backup</strong>: a copy of the backup outside the server of the host, on your computer and in
+	a second place.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/system/system-backup">User Guide: Backup</a></li>
+	<li><a href="https://www.akeeba.com/documentation.html">Akeeba Backup documentation</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Check all Akeeba labels (Backup Now, Backup Now!, Manage Backups, Download, Delete Files, Configuration Wizard,
+		Default Backup Profile) against the current Akeeba Backup Core for Joomla 6.</li>
+		<li>Check how Akeeba Backup Core shows the download (a warning dialog about downloading through the browser?) and
+		the name pattern of the archive.</li>
+		<li>Check whether Akeeba Backup asks to run the Configuration Wizard again after a site has been moved to a new
+		server.</li>
+		<li>Screenshots: the control panel of Akeeba Backup on the live site, the completed backup, Manage Backups with the
+		Download button.</li>
+		<li>Akeeba Backup is a third-party extension: confirm with the documentation team that a tutorial may name it.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

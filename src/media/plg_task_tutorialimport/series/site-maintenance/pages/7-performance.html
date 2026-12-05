@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>7 Performance</title>
+	<meta name="description" content="Make the club site fast, measure how fast it is, check that everyone can use it, and keep old links working.">
+</head>
+<body>
+<main>
+<h1>7 Performance</h1>
+
+<p>After a summer of rides, the home page of the Greenway Cycling Club shows the latest ride reports, each with a
+large photo, and it has become slow, especially on a phone. A member who uses a screen reader says that the photos
+are just "image" to her. And a link to last year's spring ride, shared on a forum, now ends on an error page.</p>
+
+<p>In this chapter you make the club site faster, you measure how it performs, you check that everyone can use it,
+and you keep old links working.</p>
+
+<h2>What you can do after this chapter</h2>
+<ul>
+	<li>Switch on caching, so Joomla does not build every page again for every visitor.</li>
+	<li>Measure how fast a page loads and what makes it slow, with your browser and with an online test.</li>
+	<li>Check the accessibility of a page with the accessibility checker of Joomla and fix the most common errors.</li>
+	<li>Find the addresses that give a <em>404</em> error and send visitors to the right page.</li>
+</ul>
+
+<h2>The ideas behind it</h2>
+<p>A page of a Joomla site is made at the moment a visitor asks for it: PHP runs, the database is queried, the
+template puts it all together, and the browser then loads the CSS, JavaScript and images. Every part can be made
+faster, and every part can be measured:</p>
+<ul>
+	<li><strong>Cache</strong>: Joomla stores parts of pages, or whole pages, and gives the stored copy to the next
+	visitor. That saves work on the server.</li>
+	<li><strong>Page weight</strong>: what the browser has to download. Large photos are the most common cause of a slow
+	page; compression helps for the rest.</li>
+	<li><strong>Server health</strong>: how fast the server answers, and whether the site is online at all. A monitoring
+	service checks this for you, day and night.</li>
+</ul>
+<p>Performance is more than speed. A site performs well when <em>every</em> visitor can use it: also someone who
+cannot see the photos, uses only a keyboard, or has a slow connection. And a site keeps its visitors when old links
+keep working: an address that gives a <em>404</em> error loses the visitor and, after a while, its place in search
+engines.</p>
+<p>Measure before and after every change. Then you know whether the change helped.</p>
+<figure class="screenshot-todo">
+	<figcaption>Diagram: a visitor asks for a page; the server (PHP, database, cache) makes it; the browser loads CSS,
+	JavaScript and images; where cache, compression, image size and redirects come in.</figcaption>
+</figure>
+
+<h2>Tutorials in this chapter</h2>
+<ul>
+	<li><a href="sm:7.1">7.1 Cache</a>: system cache, the page cache and clearing the cache.</li>
+	<li><a href="sm:7.2">7.2 Measure your site</a>: the speed of a page, what slows it down, and keeping an eye on the
+	server.</li>
+	<li><a href="sm:7.3">7.3 Check the accessibility of your pages</a>: the accessibility checker of Joomla and the most
+	common errors.</li>
+	<li><a href="sm:7.4">7.4 Broken links and redirects</a>: collect the addresses that give a 404 and redirect them.</li>
+</ul>
+<p>The search engine side of a live site, such as the 404 errors that a search engine reports, follows in
+<a href="sm:8">8 Search engines after going live</a>.</p>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/performance">User Guide: Performance</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/system/system-cache">User Guide: Cache</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Diagram of how a page is made and where cache, compression, image size and redirects come in.</li>
+		<li>Check the URL of the User Guide category <em>Performance</em>.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

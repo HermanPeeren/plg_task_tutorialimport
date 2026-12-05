@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>10.1 Use the Joomla command line</title>
+	<meta name="description" content="Put the club site offline and online, empty the cache, list the extensions, check for updates and reset a password, with commands in a terminal.">
+</head>
+<body>
+<main>
+<h1>10.1 Use the Joomla command line</h1>
+
+<p>Rita, one of the ride leaders, has forgotten her password, and the club site needs a short break while you change
+something. In this tutorial you do these jobs, and a few more, by typing commands instead of clicking. You practise
+on the copy of the club site on your own computer; at the host it works the same way.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sm:10">10 The command line</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the local copy of the club site, <em>http://localhost/greenway</em>, with the user <em>rita</em>, and the
+folder of the site on your computer, for example <em>C:\wamp\www\greenway</em> with WampServer. For the last part you
+need SSH access to the live site at the host: an address, a user name and a password or key from the host.</p>
+
+<h2>Steps</h2>
+<h3>Open a terminal in the folder of the site</h3>
+<ol>
+	<li>Open a terminal: on Windows <em>Terminal</em> or <em>PowerShell</em>, on macOS and Linux
+	<em>Terminal</em>.</li>
+	<li>Go to the folder of the site: type <em>cd C:\wamp\www\greenway</em> (or the folder of your own local server)
+	and press Enter.</li>
+	<li>Type <em>php -v</em> and press Enter. <strong>Result:</strong> The version of PHP, for example <em>PHP
+	8.3.6 (cli)</em>. Joomla 6 needs PHP 8.3 or later.</li>
+</ol>
+<p>If the terminal does not know <em>php</em>, type the full path to the PHP of your local server instead, for example
+<em>C:\wamp\bin\php\php8.3.6\php.exe</em>, everywhere this tutorial says <em>php</em>.</p>
+
+<h3>Find the commands</h3>
+<ol>
+	<li>Type <em>php cli/joomla.php list</em> and press Enter. <strong>Result:</strong> The version of Joomla and the
+	list of <strong>Available commands</strong>, in groups: <em>cache</em>, <em>config</em>, <em>core</em>,
+	<em>database</em>, <em>extension</em>, <em>finder</em>, <em>maintenance</em>, <em>scheduler</em>,
+	<em>session</em>, <em>site</em>, <em>update</em> and <em>user</em>.</li>
+	<li>Type <em>php cli/joomla.php site:down --help</em>. <strong>Result:</strong> How to use the command, and what it
+	does: it puts the site into offline mode.</li>
+</ol>
+<p>Every command has <em>--help</em>. Extensions can add their own commands; they show up in the same list.</p>
+<figure class="screenshot-todo"><figcaption>Screenshot: a terminal with the output of php cli/joomla.php
+list</figcaption></figure>
+
+<h3>Put the site offline and online</h3>
+<ol>
+	<li>Type <em>php cli/joomla.php site:down</em>. <strong>Result:</strong> <em>Site Offline</em> and <em>[OK] Website
+	is now offline</em>.</li>
+	<li>Open <em>http://localhost/greenway</em> in a private browser window. <strong>Result:</strong> The offline
+	message of the club site, with a login form.</li>
+	<li>Type <em>php cli/joomla.php config:get offline</em>. <strong>Result:</strong> A small table with
+	<em>offline</em> and the value <em>true</em>.</li>
+	<li>Type <em>php cli/joomla.php site:up</em>. <strong>Result:</strong> <em>[OK] Website is now online</em>. Reload
+	the page in the private window: the club site is back.</li>
+</ol>
+<p><em>site:down</em> does the same as <strong>Site Offline</strong> in the Global Configuration: it changes the file
+<em>configuration.php</em>. <em>config:get</em> shows any setting of that file; <em>config:set</em> changes one.</p>
+
+<h3>Empty the cache</h3>
+<ol>
+	<li>Type <em>php cli/joomla.php cache:clean</em>. <strong>Result:</strong> <em>Cleaning System Cache</em> and
+	<em>[OK] Cache cleaned</em>.</li>
+</ol>
+<p>With <em>cache:clean expired</em> only the cache that is out of date is removed. See <a href="sm:7.1">7.1</a> for
+what the cache does.</p>
+
+<h3>List the extensions</h3>
+<ol>
+	<li>Type <em>php cli/joomla.php extension:list --type=plugin</em>. <strong>Result:</strong> A table of all plugins
+	with <strong>Name</strong>, <strong>Extension ID</strong>, <strong>Version</strong>, <strong>Type</strong> and
+	<strong>Enabled</strong>.</li>
+	<li>Find <em>plg_task_globalcheckin</em> in the list: the plugin of the task in <a href="sm:9.1">9.1</a>.</li>
+</ol>
+<p>The command shows the system names of extensions, not the names you see in the Administrator. The <em>Extension
+ID</em> is what you give to <em>extension:disable</em> and <em>extension:enable</em>: a way to switch off an extension
+that breaks the Administrator.</p>
+
+<h3>Check for updates</h3>
+<ol>
+	<li>Type <em>php cli/joomla.php core:update:check</em>. <strong>Result:</strong> <em>Joomla! Update Status</em>,
+	your version, and either <em>[OK] You already have the latest Joomla version</em> or a note that a new version is
+	available.</li>
+	<li>Type <em>php cli/joomla.php update:extensions:check</em>. <strong>Result:</strong> <em>[OK] There are no updates
+	available.</em>, or a table of the extensions that have an update.</li>
+</ol>
+<p>How you install the updates is in <a href="sm:3">chapter 3</a>.</p>
+
+<h3>Give a user a new password</h3>
+<ol>
+	<li>Type <em>php cli/joomla.php user:reset-password --username=rita</em>. <strong>Result:</strong> <em>Change
+	Password</em> and the question <em>Please enter a new password</em>.</li>
+	<li>Type a new password for Rita and press Enter. You do not see what you type. <strong>Result:</strong> <em>[OK]
+	Password changed!</em></li>
+	<li>Log in on the site as <em>rita</em> with the new password, in the private window. <strong>Result:</strong> The
+	login works.</li>
+</ol>
+<p>Give Rita the new password in a safe way, and ask her to change it. The same command works for your own Super User
+account when you are locked out (<a href="sm:5.2">5.2</a>).</p>
+
+<h3>Tasks and the search index</h3>
+<ol>
+	<li>Type <em>php cli/joomla.php scheduler:list</em>. <strong>Result:</strong> The scheduled tasks of the site with
+	their <strong>ID</strong>, <strong>Title</strong>, <strong>Type</strong>, <strong>State</strong> and
+	<strong>Next Run</strong>.</li>
+	<li>Type <em>php cli/joomla.php scheduler:run --id=</em> followed by the ID of <em>Check in forgotten ride
+	reports</em>, for example <em>--id=4</em>. <strong>Result:</strong> <em>Run Tasks</em>, a line that the task was
+	processed, and <em>Finished running 1 tasks</em>.</li>
+	<li>Type <em>php cli/joomla.php finder:index</em>. <strong>Result:</strong> The Smart Search indexer updates the
+	index and shows the time it took.</li>
+</ol>
+<p>These are the commands of the cron jobs in <a href="sm:8.2">8.2</a> and <a href="sm:9.2">9.2</a>.</p>
+
+<h3>The same at the host</h3>
+<ol>
+	<li>In your terminal, type <em>ssh</em>, your user name at the host, <em>@</em> and the address the host gave you,
+	for example <em>ssh greenway@greenwaycycling.example</em>. Log in with your password or key.
+	<strong>Result:</strong> The prompt of the server of the host.</li>
+	<li>Go to the folder of the site, for example <em>cd public_html</em>.</li>
+	<li>Type <em>php -v</em>. If the version is older than PHP 8.3, ask the host for the path to a newer PHP, for
+	example <em>/usr/bin/php8.3</em>, and use that instead of <em>php</em>.</li>
+	<li>Type <em>php cli/joomla.php list</em>. <strong>Result:</strong> The same list of commands, now for the live
+	club site.</li>
+	<li>Type <em>exit</em> to close the connection.</li>
+</ol>
+<p>On the live site, every command works at once and for real: there is no <strong>Cancel</strong>. Try a command on
+your local copy first.</p>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open <em>http://localhost/greenway</em>. <strong>Result:</strong> The club site is online, and Rita can log in
+	with her new password.</li>
+</ol>
+<p>You found Joomla's commands and their help, put the site offline and online, emptied the cache, listed the
+extensions, checked for updates, gave a user a new password and ran a task and the indexer, all without the
+Administrator. On the host it works the same, over SSH.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>No tour: this happens in a terminal, not in the Administrator, and a browser Playground has no terminal.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Joomla CLI</strong>: the command line tool <em>cli/joomla.php</em>, which you run with PHP in the
+	folder of the site.</li>
+	<li><strong>Command</strong>: a job for the CLI, written as group and name, such as <em>site:down</em>,
+	<em>cache:clean</em>, <em>extension:list</em>, <em>core:update:check</em> (also <em>core:check-updates</em>) and
+	<em>user:reset-password</em>.</li>
+	<li><strong>Option</strong>: extra information for a command after two dashes, such as <em>--type=plugin</em> or
+	<em>--help</em>.</li>
+	<li><strong>SSH</strong>: a safe connection to a terminal on the server of the host.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/command-line-interface/command-line-interface-using-the-cli">User Guide: Using the CLI</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/command-line-interface/command-line-interface-joomla-cli-installation">User Guide: Joomla CLI Installation</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshot of a terminal with the list of commands.</li>
+		<li>Run every step on a fresh local copy of the club site: the outputs were taken from the help texts and the
+		source of Joomla 6.2.2 and from the read-only commands <em>list</em>, <em>extension:list</em>,
+		<em>scheduler:list</em> and <em>config:get</em> on the development site; <em>site:down</em>, <em>site:up</em>,
+		<em>cache:clean</em>, <em>user:reset-password</em>, <em>scheduler:run</em>, <em>finder:index</em> and the update
+		checks were not run.</li>
+		<li>Check whether <em>user:reset-password</em> applies the password rules of the site (minimum length and so on)
+		and what it says when a password does not meet them.</li>
+		<li>The path to PHP of WampServer (<em>C:\wamp\bin\php\php8.3.6\php.exe</em>) is an example; check it against the
+		local server tutorials of Site Building (<a href="sb:2.1a">SB 2.1a</a> and the others).</li>
+		<li>The ID of the task in <em>scheduler:run --id=4</em> is an example; on a site after 9.1 it is usually 4.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

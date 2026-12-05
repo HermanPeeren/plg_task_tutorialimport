@@ -15,8 +15,9 @@ https://guide.joomla.org/tutorials are the model; this is what they have in comm
 
 1. **Opening**: one or two short paragraphs about what we are going to make on the example site, in everyday words,
    without the concepts that the tutorial teaches.
-2. **Prerequisites**: the tutorials to do first, as links (`href="sb:5.2"` for another item of the series,
-   `href="cm:2.2"` for a Content Management tutorial; the importer turns them into real links).
+2. **Prerequisites**: the tutorials to do first, as links (`href="sb:5.2"` for a Site Building item, `href="sm:3.1"`
+   for a Site Maintenance item, `href="cm:2.2"` for a Content Management tutorial; the importer turns them into real
+   links).
 3. **Setup**: what must exist before the steps start.
 4. **Steps**: `h3` per part, an `ol` per part. One action per `li`, with the labels exactly as Joomla shows them in
    `<strong>`, values to type in `<em>`, and `<strong>Result:</strong>` for what the reader then sees. End with a
@@ -59,15 +60,17 @@ organises rides every weekend. (This is a proposal; the sheet still says "theme 
 - Later: custom fields for rides (distance in km, difficulty, start location), a contact form for the secretary,
   sponsors as banners, members who register and log in, ride leaders who write ride reports in their own category,
   a Dutch version of the site, and going live on a host.
+- In Site Maintenance the site is live on a host (Site Building 17); the local copy stays for trying things out
+  and for restoring backups.
 - Site name: *Greenway Cycling Club*. Local address: `http://localhost/greenway` (the folder name may differ per
   local server tool).
 
 ## Guided tours
 
-A tour is a Joomla Playground blueprint in `tours/en/<alias>.json`, in the format of the tours in
+A tour is a Joomla Playground blueprint in `tours/en/<alias>.json` (Site Maintenance: `tours/en/site-maintenance/<alias>.json`), in the format of the tours in
 https://github.com/joomla-projects/joomla-playground/tree/main/web/public/blueprints/tours: a `runPHP` step that creates
 what the Setup section needs, the `runPHP` step that patches the guided tours plugin, and a `runSql` step that inserts
-the tour (`uid` `joomlaguide-sb-<alias>`) and its steps into `#__guidedtours` and `#__guidedtour_steps`. Its link:
+the tour (`uid` `joomlaguide-sb-<alias>`, for Site Maintenance `joomlaguide-sm-<alias>`) and its steps into `#__guidedtours` and `#__guidedtour_steps`. Its link:
 
 `https://joomla-projects.github.io/joomla-playground/?blueprint-url=https://raw.githubusercontent.com/HermanPeeren/plg_task_tutorialimport/main/tours/en/<alias>.json`
 

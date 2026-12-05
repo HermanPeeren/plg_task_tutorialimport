@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>7.3 Check the accessibility of your pages</title>
+	<meta name="description" content="Check a ride report with the accessibility checker of Joomla, fix the errors it finds, and check whole pages of the club site.">
+	<meta name="tutorial-tour" content="check-the-accessibility-of-your-pages.json">
+	<meta name="tutorial-tour-steps" content="22">
+</head>
+<body>
+<main>
+<h1>7.3 Check the accessibility of your pages</h1>
+
+<p>Marian, a member of the club, is blind and reads the club site with a screen reader. She writes that the photos in
+the ride reports are just "image" to her, and that a link in a report only says "click here". In this tutorial you
+check a ride report with the accessibility checker that is built into Joomla, and you fix what it finds. Then you check
+whole pages of the site.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="cm:4.3">CM 4.3 Intro Image and Full Article Image</a></li>
+	<li><a href="cm:3.2">CM 3.2 Headings</a> and <a href="cm:3.4">CM 3.4 Links</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the ride report <em>Spring Ride along the River</em>, with a photo as <strong>Full Article
+Image</strong> (tab <strong>Images and Links</strong>) without an <strong>Image Description (Alt Text)</strong>.
+Give its text a heading and a link like these (with <strong>Toggle Editor</strong> you can paste the HTML):</p>
+<pre><code>&lt;p&gt;Twelve riders, a light headwind and the first sunny day of the year. We rode 45 km along the river.&lt;/p&gt;
+&lt;h4&gt;Route&lt;/h4&gt;
+&lt;p&gt;The route of the spring ride is in the route planner: &lt;a href="https://www.example.org/routes/spring-ride"&gt;click here&lt;/a&gt;.&lt;/p&gt;</code></pre>
+<p>The plugin <strong>System - Joomla Accessibility Checker</strong> must be enabled; it is on a new Joomla site.</p>
+
+<h2>Steps</h2>
+<h3>Check the ride report</h3>
+<ol>
+	<li>Click <strong>Content &gt; Articles</strong>, then <em>Spring Ride along the River</em>.</li>
+	<li>Click <strong>Accessibility Check</strong> in the toolbar. <strong>Result:</strong> A window shows the ride
+	report as it looks on the site, with a round button in the bottom right corner that shows the number of
+	issues.</li>
+	<li>Click that button. <strong>Result:</strong> A panel with the errors and warnings that the checker found. On the
+	page, a marker stands next to each issue.</li>
+	<li>Step through the issues with the arrow buttons of the panel. <strong>Result:</strong> At the photo:
+	<em>Missing alt text!</em> At the heading <em>Route</em>: headings should not skip levels. At the link: the link
+	text may not be descriptive enough.</li>
+	<li>Close the window.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the Accessibility Check window with the panel of the checker open and the marker at the
+	photo</figcaption>
+</figure>
+
+<h3>Describe the photo</h3>
+<ol>
+	<li>Click the tab <strong>Images and Links</strong>.</li>
+	<li>Under <strong>Full Article Image</strong>, type in <strong>Image Description (Alt Text)</strong>: <em>Twelve
+	riders in green club jerseys on the path along the river</em>.</li>
+</ol>
+<p>Describe what the photo shows and why it is there, in one sentence. Words like "photo" or "image" are not needed:
+a screen reader already says that it is an image. If a picture only decorates and tells nothing, tick <strong>No
+Description</strong> instead.</p>
+
+<h3>Fix the heading</h3>
+<ol>
+	<li>Click the tab <strong>Content</strong>.</li>
+	<li>Click in the heading <em>Route</em>.</li>
+	<li>In the toolbar of the editor, open the list of formats (it shows <em>Heading 4</em>) and choose <em>Heading
+	2</em>.</li>
+</ol>
+<p>Screen reader users jump from heading to heading to find their way. The title of the article is the main heading;
+a heading in the text that skips a level makes them think something is missing. Choose a heading for its level, not
+for its size: change the size with CSS if needed.</p>
+
+<h3>Make the link text say where it goes</h3>
+<ol>
+	<li>Click in the link <em>click here</em>.</li>
+	<li>Click the link button in the toolbar of the editor (or press <kbd>Ctrl</kbd>+<kbd>K</kbd>).
+	<strong>Result:</strong> The window of the link opens.</li>
+	<li>Change <strong>Text to display</strong> into <em>route of the spring ride</em>.</li>
+	<li>Click <strong>Save</strong> in that window.</li>
+	<li>Change the sentence around it so that it reads well: <em>See the route of the spring ride in the route
+	planner.</em></li>
+</ol>
+<p>Screen reader users often list all links of a page. A list with "click here", "click here" and "more" tells them
+nothing.</p>
+
+<h3>Check again</h3>
+<ol>
+	<li>Click <strong>Save</strong>.</li>
+	<li>Click <strong>Accessibility Check</strong>, then the round button. <strong>Result:</strong> No errors. Read the
+	warnings that are left: they are things the checker cannot judge, so you decide.</li>
+	<li>Close the window and click <strong>Save &amp; Close</strong>.</li>
+</ol>
+
+<h3>Check whole pages of the site</h3>
+<p>The button in the article form checks the main content of one page. To check the menus, modules and footer as well,
+let the checker show on every page. Do this on the local copy: every visitor sees the checker when it is on.</p>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Manage</strong> click <strong>Plugins</strong>.</li>
+	<li>Search for <em>accessibility checker</em> and click <strong>System - Joomla Accessibility Checker</strong>.</li>
+	<li>Set <strong>Show Always</strong> to <em>On</em>.</li>
+	<li>Change <strong>Target Area to Check</strong> from <em>main</em> into <em>body</em>, to check the whole page.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+	<li>Open the local site and visit the home page, a ride report, the contact page and <em>Join the Club</em>.
+	<strong>Result:</strong> On every page the round button of the checker, with the issues of that page.</li>
+	<li>When you are done, open the plugin again, set <strong>Show Always</strong> to <em>Off</em> and
+	<strong>Target Area to Check</strong> back to <em>main</em>, and click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<p>Issues in menus, modules and the template come back on every page. Fix them once, in the module or the template
+settings, or report them to the maker of the template.</p>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open the ride report on the site. <strong>Result:</strong> The same report as before, but a screen reader now
+	describes the photo, reads the heading <em>Route</em> at the right level, and announces the link as <em>route of the
+	spring ride</em>.</li>
+</ol>
+<p>You checked a ride report with the accessibility checker, fixed a missing description, a skipped heading level and
+a vague link, and checked whole pages. Ask the ride leaders to click <strong>Accessibility Check</strong> before they
+save a new report.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser. The Playground
+	already has the club site with the ride report, its photo, the heading and the link. In the Playground you can
+	leave <strong>Show Always</strong> on: nobody else sees that site.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Accessibility</strong>: everyone can use the site, also people who cannot see, cannot use a mouse or
+	read with a screen reader.</li>
+	<li><strong>Accessibility checker</strong>: the plugin <strong>System - Joomla Accessibility Checker</strong>, with
+	the <strong>Accessibility Check</strong> button in the article form and, with <strong>Show Always</strong>, on every
+	page of the site.</li>
+	<li><strong>Alt text</strong>: the description of an image that a screen reader reads aloud and that shows when the
+	image does not load.</li>
+	<li><strong>Heading levels</strong>: headings form an outline of the page; a level must not be skipped.</li>
+	<li><strong>Link text</strong>: the words of a link must say where it goes, also when read out of context.</li>
+	<li><strong>Errors and warnings</strong>: errors are certain problems; warnings are possible problems that you must
+	judge yourself.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/performance/performance-accessibility-checker">User Guide: Accessibility Checker</a></li>
+	<li><a href="https://sa11y.netlify.app/">Sa11y, the checker that Joomla uses</a></li>
+	<li><a href="https://www.w3.org/WAI/fundamentals/accessibility-intro/">W3C: Introduction to Web Accessibility</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots: the Accessibility Check window with the panel open; the tab Images and Links with the alt
+		text; the checker on the front end with Show Always on.</li>
+		<li>The texts of the checker panel come from Sa11y and are not in the Joomla language files; the messages quoted
+		here are from its English language file in Joomla 6.2.2 (<em>media/vendor/sa11y/js/lang/en.js</em>). Check
+		the names of the buttons of the panel in a real check.</li>
+		<li>Check the label <strong>Text to display</strong> in the link window of TinyMCE in Joomla 6.2.</li>
+		<li>Check whether the checker reports the heading jump from the article title to Heading 4 (it depends on the
+		level of the title in the page; Cassiopeia shows the article title as a heading).</li>
+		<li>Test the tour in the Joomla Playground (the selectors were checked against the templates of Joomla 6.2.2,
+		not in the Playground itself); check that the Accessibility Check window works in the Playground.</li>
+		<li>Check the titles of the CM tutorials in the prerequisites (written from their URLs).</li>
+		<li>Contrast and colours are left out here; they belong to the template (SB 7.1). Decide whether to add a
+		part.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

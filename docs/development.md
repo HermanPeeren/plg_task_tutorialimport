@@ -25,18 +25,22 @@ src/
     series.json                          the Site Building series: its items, their parents and page files
     pages/                               one plain HTML page per item
     images/                              screenshots, per item number
-tours/en/                                Joomla Playground blueprints with the guided tours (not in the package)
+  media/plg_task_tutorialimport/series/site-maintenance/
+                                         the Site Maintenance series, laid out the same way
+tours/en/                                Joomla Playground blueprints with the guided tours (not in the package):
+                                         Site Building at the top, Site Maintenance in site-maintenance/
 docs/
   writing-tutorials.md                   how a tutorial page is written; the running example
   page-template.html                     the skeleton of a page
   site-building-items.json               the Site Building tab of the planning sheet, as data
+  site-maintenance-items.json            the Site Maintenance tab of the planning sheet, as data
 tests/
   Unit/                                  PHPUnit, no Joomla, no database
   Support/                               an in-memory writer and a fake clock
   Fixtures/series/                       a small series of four pages
   cypress/                               specs against the development site (e2e/), screenshot runs (capture/)
 build/build.php                          zips src/ into build/plg_task_tutorialimport-<version>.zip
-tools/                                   install-local.php, add-import-task.php, place-screenshots.php,
+tools/                                   install-local.php, add-import-task.php, place-screenshots.php (screenshots/),
                                          phpstan-bootstrap.php
 ```
 
@@ -65,15 +69,27 @@ What the import makes of it:
 | Series | Joomla |
 |---|---|
 | the series (item without parent) | a category under the chosen parent category, an article, a menu item under the chosen parent menu item |
-| a chapter (item under the root) | a category under the series' category, an article, a menu item under the series' menu item |
-| any other item | an article in its chapter's category, a menu item under its parent's menu item |
+| any other item (a chapter or a page) | an article in the series' category, a menu item under its parent's menu item |
 | the whole series | a menu module (side menu) and a Smart Search module on all those menu items |
+
+The chapters are only in the menu: all articles of a series are in its one category. (Version 0.1.0 also made a
+category per chapter; running the task again moves the articles into the series' category and leaves those chapter
+categories empty, to be removed by hand.)
 
 Every record gets a key in its Note, `tutorialimport:<series alias>:<number>[:category|:menu|:sidemenu|:search]`, so
 the next run finds it and updates it instead of adding another.
 
 In the pages, `href="sb:5.2"` links to another page of the series (by the series' `code`), and `href="cm:2.2"` to a
 URL from `links`. The links point to the menu item of the page.
+
+A series can link to another series with `"related": {"sb": "site-building"}`: a prefix and the alias of that series.
+Such a link goes to the other series' menu item when that series is imported on the same site, otherwise to the URL
+for it in `links`, and otherwise the link is removed and its text stays. Site Maintenance links to Site Building this
+way.
+
+The task's **Series** field chooses a bundled series (`ImportFactory::BUNDLED`) or *My own series*, which reads the
+folder in **Series folder** (relative to the site root). A new bundled series needs an entry in `BUNDLED`, an option
+in `forms/import.xml` and a language string; `PackageTest` checks that they match.
 
 ## How a run works in portions
 
@@ -112,7 +128,8 @@ php tools/add-import-task.php
 php joomla/cli/joomla.php scheduler:run --id=<the id it printed>
 ```
 
-`tools/add-import-task.php` adds the task for the bundled series, under the top level of the Main Menu.
+`tools/add-import-task.php` adds the task for Site Building, under the top level of the Main Menu. For Site
+Maintenance: `php tools/add-import-task.php '{"series":"site-maintenance"}' "Import Site Maintenance tutorials"`.
 
 ## Commands
 
@@ -126,8 +143,8 @@ php joomla/cli/joomla.php scheduler:run --id=<the id it printed>
 | `composer build` | the installable zip |
 | `composer install-local` | build, then install into `/joomla` |
 | `npm run cypress` | the Cypress specs against `/joomla` (`cypress.env.json`) |
-| `npm run screenshots` | takes the Site Building screenshots on `/joomla`; see the spec for the site settings it expects |
-| `php tools/place-screenshots.php` | copies them into `images/<number>/` and replaces their screenshot-todo figures |
+| `npm run screenshots` | takes the screenshots of every series (`tests/cypress/capture/<series>.cy.js`) on `/joomla`; see the Site Building spec for the site settings it expects |
+| `php tools/place-screenshots.php <series>` | copies them into `images/<number>/` and replaces their screenshot-todo figures; the list per series is in `tools/screenshots/<series>.php` |
 
 ## Known limits
 

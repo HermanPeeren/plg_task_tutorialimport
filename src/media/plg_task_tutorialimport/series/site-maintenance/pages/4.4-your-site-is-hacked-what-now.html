@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>4.4 Your site is hacked: what now?</title>
+	<meta name="description" content="What to do, in which order, when the club site has been hacked: take it offline, keep a copy, restore a clean backup, close the hole and change all passwords.">
+</head>
+<body>
+<main>
+<h1>4.4 Your site is hacked: what now?</h1>
+
+<h2>Goal</h2>
+<p>Get the club site clean and safe again after a hack, and keep it from happening a second time. Use this guide when
+you see signs such as: pages with texts or links that nobody in the club wrote, visitors who are sent to another
+site, a Super User you do not know, a warning from a search engine or a browser, unknown files on the server, or a
+message from the host that the site sends spam or has been suspended.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sm:2.3">2.3 Restore a backup on your local computer</a>: you know how to restore a backup, and you have
+	backups from before the hack.</li>
+	<li>The login details of the hosting control panel, the database and SFTP.</li>
+</ul>
+
+<h2>Steps</h2>
+<h3>Stop the damage</h3>
+<ol>
+	<li>Write down what you see, with the date and time, and make screenshots. You need this later to find the cause
+	and to show the host.</li>
+	<li>If you can still log in to the Administrator: click <strong>System</strong>, then <strong>Global
+	Configuration</strong>, and set <strong>Site Offline</strong> on the tab <strong>Site</strong> to <em>Yes</em>.
+	Click <strong>Save &amp; Close</strong>.</li>
+	<li>If you cannot log in, or the hack also works on the offline page: ask the host to block the site, or block it
+	yourself in the control panel (for example with a password on the folder of the site).</li>
+	<li>Tell the host. They often see more than you do (access logs, other sites on the same server) and may already
+	know the cause.</li>
+</ol>
+
+<h3>Keep a copy of the hacked site</h3>
+<ol>
+	<li>Make a full backup of the site as it is now, files and database (<a href="sm:2.1">2.1</a>), and download it.</li>
+	<li>Give the file a name that says what it is, such as <em>greenway-HACKED-2026-12-05.zip</em>, and keep it apart
+	from your normal backups.</li>
+</ol>
+<p>Never restore this copy on a live server. It is only for finding out what happened.</p>
+
+<h3>Find out how they got in</h3>
+<ol>
+	<li>Click <strong>Users &gt; User Actions Log</strong> (<a href="sm:5.3">5.3</a>). Look for logins you do not
+	recognise, many failed logins, new users, and installed extensions or changed templates.</li>
+	<li>Click <strong>Users &gt; Manage</strong>, filter on <em>Super Users</em> and sort by <strong>Registered</strong>.
+	Note every account you do not know.</li>
+	<li>Click <strong>System</strong>, then in the panel <strong>Update</strong> click <strong>Joomla</strong> and
+	<strong>Extensions</strong>. An old version of Joomla or of an extension is the most common cause.</li>
+	<li>Click <strong>System</strong>, then in the panel <strong>Manage</strong> click <strong>Extensions</strong>. Check
+	every extension against the Vulnerable Extensions
+	List of the Joomla project.</li>
+	<li>In the file manager of the host, sort the files by date. Files that changed on the day of the hack, and PHP
+	files in <em>images</em>, <em>media</em> or <em>tmp</em>, are suspect.</li>
+	<li>Ask the host for the access logs around the time of the hack.</li>
+</ol>
+<p>You do not need to find everything. You do need to know which hole was used, otherwise the same thing happens again
+after the clean-up.</p>
+
+<h3>Clean the site</h3>
+<p>The safest way is to put back a clean backup:</p>
+<ol>
+	<li>Choose the last backup from <em>before</em> the hack. If you do not know when it started, go further back.</li>
+	<li>Restore it on your local computer first (<a href="sm:2.3">2.3</a>) and check it: no unknown users, no strange
+	pages, no unknown files.</li>
+	<li>Delete all files of the site on the host (keep the hacked copy that you downloaded), and empty the database.</li>
+	<li>Restore the clean backup on the host.</li>
+</ol>
+<p>Without a clean backup:</p>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Update</strong> click <strong>Joomla</strong>. With no
+	update available, click <strong>Reinstall Joomla! core files</strong>: this replaces every core file with a clean
+	one.</li>
+	<li>Reinstall every extension from a fresh download from its developer.</li>
+	<li>Remove every file that is not part of Joomla or an extension, and every user you do not know.</li>
+</ol>
+<p>This does not catch everything (for example hidden code in the database or in your template). If you are not sure
+the site is clean, ask for help: in the Security part of the Joomla forum, or from a professional.</p>
+
+<h3>Close the hole</h3>
+<ol>
+	<li>Update Joomla and all extensions to the latest version (<a href="sm:3.1">3.1</a>, <a href="sm:3.3">3.3</a>),
+	before the site goes online again.</li>
+	<li>Uninstall the extension that was used to get in if there is no fixed version, and every extension that you do
+	not use.</li>
+	<li>Go through the checklist of <a href="sm:4.1">4.1</a>.</li>
+</ol>
+
+<h3>Change all passwords</h3>
+<ol>
+	<li>The passwords of every Super User and every other account with backend access. Click <strong>Users &gt;
+	Manage</strong>, tick these users, click <strong>Actions</strong>, then <strong>Batch</strong>, set
+	<strong>Require Password Reset</strong> to <em>Yes</em> and click <strong>Process</strong>: they have to choose a
+	new password at their next login. Change your own password yourself.</li>
+	<li>Make multi-factor authentication compulsory for all of them (<a href="sm:4.3">4.3</a>).</li>
+	<li>The password of the database user: change it in the control panel of the host, then in
+	<em>configuration.php</em> (<em>public $password</em>).</li>
+	<li>The passwords of the hosting control panel, SFTP/FTP and the mailbox the site sends mail with (and then the
+	<strong>SMTP Password</strong> in the Global Configuration).</li>
+</ol>
+
+<h3>Back online</h3>
+<ol>
+	<li>Set <strong>Site Offline</strong> to <em>No</em>.</li>
+	<li>If a search engine or browser warned against the site, ask for a review in its search console
+	(<a href="sm:8.1">8.1</a>).</li>
+	<li>Make a new backup of the clean site, and keep an eye on the User Actions Log and the list of users for the next
+	few weeks.</li>
+</ol>
+
+<h3>Personal data</h3>
+<ol>
+	<li>The club site stores names and email addresses of members. If the attackers could have seen them, this is a
+	data breach. In the European Union, the club must report it to the data protection authority within 72 hours, and
+	in serious cases also tell the members.</li>
+	<li>Let the board decide this; give them what you know: what happened, since when, and what data was on the site.</li>
+</ol>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/security/security-best-practices">User Guide: Best Practices</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/security">User Guide: Security</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Links to the Vulnerable Extensions List and the Security section of the Joomla forum (check the current
+		addresses).</li>
+		<li>Check whether <em>Reinstall Joomla! core files</em> is still the label in Joomla 6.2 when no update is
+		available, and where it is (the language string exists in <em>com_joomlaupdate.ini</em>).</li>
+		<li>Check the facts about reporting a data breach (GDPR article 33: 72 hours) with someone who knows the law, or
+		link to an official page; the club may not be in the EU.</li>
+		<li>Maybe a short list of the most common signs of a hack with a screenshot of each (a defaced page, a search
+		engine warning).</li>
+		<li>Should this guide mention changing <em>$secret</em> in <em>configuration.php</em>, which logs everyone out?
+		Check whether that is still useful in Joomla 6.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>2.3 Restore a backup on your local computer</title>
+	<meta name="description" content="Restore a backup of the live club site on your own computer with Akeeba Kickstart, and change the settings that must differ on a copy.">
+</head>
+<body>
+<main>
+<h1>2.3 Restore a backup on your local computer</h1>
+
+<p>You have a backup of the club site, but does it work? There is only one way to find out: put it back. In this
+tutorial you restore the backup of the live site on your own computer, next to the local site you built. You end up
+with an exact copy of the live site, with all ride reports and members of this week, on which you can test updates
+without risk.</p>
+
+<!--
+	Draft: Akeeba Kickstart and the restoration script of Akeeba Backup are third-party software. Their labels below
+	are written from their documentation and must be checked against the current versions before publication.
+-->
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sm:2.1">2.1 Make a backup and download it</a>: a <em>.jpa</em> file of the live site on your
+	computer.</li>
+	<li><a href="sb:2">2 A web server on your own computer</a>: your local server, and how to make a database in
+	<a href="sb:2.2">2.2 Create a database for your site</a>.</li>
+	<li><a href="sb:17.2">17.2 Move your local site to the host with Akeeba Backup</a>: you used Kickstart there to
+	restore on the host; now you do the same on your own computer.</li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need your local server running, the newest backup of the live site (the <em>.jpa</em> file), and Akeeba
+Kickstart Core, which you downloaded in <a href="sb:17.2">17.2</a> (download it again from the website of Akeeba if
+you no longer have it). Your local site at <code>http://localhost/greenway</code> stays as it is: the copy gets its
+own folder and its own database.</p>
+
+<h2>Steps</h2>
+<h3>Make room for the copy</h3>
+<ol>
+	<li>Make a new database with its own user, as in <a href="sb:2.2">2.2</a>, but with the name
+	<em>greenway_live</em> for both the user and the database. Write down the four values: database
+	<em>greenway_live</em>, user <em>greenway_live</em>, the password and host <em>localhost</em>.</li>
+	<li>In the web folder of your local server, make a new folder <em>greenway-live</em>, next to the folder
+	<em>greenway</em>: <em>C:\wamp64\www\greenway-live</em> with WampServer, <em>htdocs/greenway-live</em> with MAMP,
+	<em>/var/www/html/greenway-live</em> on Linux.</li>
+	<li>Copy the <em>.jpa</em> file into the new folder. Unzip Akeeba Kickstart and copy <em>kickstart.php</em> into the
+	same folder. <strong>Result:</strong> The folder <em>greenway-live</em> holds two files.</li>
+</ol>
+
+<h3>Unpack the backup</h3>
+<ol>
+	<li>Open <em>http://localhost/greenway-live/kickstart.php</em> in your browser. <strong>Result:</strong> Kickstart
+	opens and has found the backup file.</li>
+	<li>Start the extraction. <strong>Result:</strong> A progress bar; then all files of the live site are in the folder
+	<em>greenway-live</em>.</li>
+	<li>Click <strong>Run the Installer</strong>. <strong>Result:</strong> The restoration script of Akeeba Backup opens
+	in a new browser tab. It checks your local server first.</li>
+</ol>
+
+<h3>Restore the database and the settings</h3>
+<ol>
+	<li>Continue to the database step. Fill in the four values you wrote down: host <em>localhost</em>, user and
+	database <em>greenway_live</em>, and the password. Leave the table prefix as it is.</li>
+	<li>Continue. <strong>Result:</strong> The database of the live site is imported into
+	<em>greenway_live</em>.</li>
+	<li>At the site setup step, change the <strong>Site name</strong> to <em>Greenway Cycling Club (local copy)</em>,
+	so that you always see on which site you are. Leave the address of the site empty: the script works out the new
+	address itself. If there is an option to force HTTPS, switch it off: your local server has no certificate.</li>
+	<li>Continue to the end of the restoration script. <strong>Result:</strong> A message that the restoration is
+	done.</li>
+	<li>Go back to the tab of Kickstart and click the button to clean up. <strong>Result:</strong> Kickstart removes the
+	backup file, the restoration script and itself from the folder.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the database step of the Akeeba restoration script, filled in for the local copy</figcaption>
+</figure>
+
+<h3>Change what must differ on a copy</h3>
+<p>The copy has all settings of the live site. Some of them do not work on your computer, and some must not: the copy
+should never send mail to members or redirect visitors to the live domain.</p>
+<ol>
+	<li>Open the file <em>.htaccess</em> in the folder <em>greenway-live</em> with a text editor. Remove the redirect
+	from <em>www</em> to the domain without <em>www</em> that you added in <a href="sb:17.4">17.4 After going live</a>
+	(the two lines you added between <em>## Begin - Custom redirects</em> and <em>## End - Custom
+	redirects</em>). Remove the
+	<em>#</em> in front of <em>RewriteBase /</em> and make it <em>RewriteBase /greenway-live</em>. Save the file.</li>
+	<li>Open <em>http://localhost/greenway-live/administrator</em> and log in with the Super User account of the live
+	site. <strong>Result:</strong> The Administrator, with the site name <em>Greenway Cycling Club (local
+	copy)</em>.</li>
+	<li>Click <strong>System</strong>, then in the panel <strong>Setup</strong> click <strong>Global
+	Configuration</strong>. On the tab <strong>Server</strong>, set:
+		<ul>
+			<li><strong>Force HTTPS:</strong> <em>None</em></li>
+			<li><strong>Error Reporting:</strong> <em>Maximum</em> (on a copy you want to see errors)</li>
+			<li><strong>Send Mail:</strong> <em>No</em>, or the settings of your mail catcher (<a href="sb:4.3">4.3
+			Sending mail from your site</a>)</li>
+		</ul>
+	</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+	<li>If the live site uses automated updates (<a href="sm:3.2">3.2</a>): click <strong>System</strong>, in the panel
+	<strong>Update</strong> click <strong>Joomla</strong>, then <strong>Options</strong>, and set <strong>Automated
+	Update</strong> to <em>No</em>. Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open <em>http://localhost/greenway-live</em>. <strong>Result:</strong> The club site, with the ride reports and
+	the news of this week, exactly as on the live site.</li>
+	<li>Click a few menu items, open a ride report and log in as a member. <strong>Result:</strong> Everything works,
+	with the friendly URLs.</li>
+	<li>Open <em>http://localhost/greenway</em>. <strong>Result:</strong> Your old local site, unchanged.</li>
+</ol>
+<p>Your backup works: you restored it and have a working copy of the live site on your own computer. Do this every
+three to six months with a fresh backup. Before a big change, such as a major upgrade (<a href="sm:3.4">3.4</a>),
+restore the newest backup and try the change on the copy first.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>No tour: this happens on your own computer, with a backup file, Akeeba Kickstart and your local server.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Restore</strong>: putting the files and the database of a backup back, on the same server or on
+	another.</li>
+	<li><strong>Kickstart</strong>: a single PHP file that unpacks an Akeeba backup archive and starts its restoration
+	script.</li>
+	<li><strong>Test copy</strong>: a copy of the live site on another address, to test changes without risk.</li>
+	<li><strong>Settings that differ on a copy</strong>: the database, the address, HTTPS, mail, error reporting and
+	the redirects in <em>.htaccess</em>.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/system/system-backup">User Guide: Backup</a></li>
+	<li><a href="https://www.akeeba.com/documentation.html">Akeeba Backup and Kickstart documentation</a></li>
+	<li><a href="sb:17.3">17.3 Move your site by hand</a>: a restore without an extension</li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Check all labels of Kickstart (start of the extraction, Run the Installer, clean up) and of the restoration
+		script (its steps, the database fields, the site setup fields, an option to force HTTPS) against the current
+		Akeeba Kickstart Core and Akeeba Backup Core for Joomla 6.</li>
+		<li>Check whether the restoration script changes <em>RewriteBase</em> and the <em>.htaccess</em> itself when
+		restoring to a subfolder, so that the step about <em>.htaccess</em> can be shorter.</li>
+		<li>Check that logging in as a member on the copy works with the session and cookie settings of the live site
+		(cookie domain, cookie path).</li>
+		<li>Screenshots: Kickstart with the backup found, the database step of the restoration script, the copy in the
+		browser.</li>
+		<li>Decide whether to warn about personal data of members on a local copy (privacy, <a href="sb:16">16
+		Privacy</a>).</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

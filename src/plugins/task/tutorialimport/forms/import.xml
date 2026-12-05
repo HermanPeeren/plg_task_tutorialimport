@@ -3,12 +3,25 @@
 	<fields name="params">
 		<fieldset name="task_params">
 			<field
+				name="series"
+				type="list"
+				label="PLG_TASK_TUTORIALIMPORT_FIELD_SERIES_LABEL"
+				description="PLG_TASK_TUTORIALIMPORT_FIELD_SERIES_DESC"
+				default="site-building"
+				validate="options"
+				>
+				<option value="site-building">PLG_TASK_TUTORIALIMPORT_OPTION_SITE_BUILDING</option>
+				<option value="site-maintenance">PLG_TASK_TUTORIALIMPORT_OPTION_SITE_MAINTENANCE</option>
+				<option value="custom">PLG_TASK_TUTORIALIMPORT_OPTION_CUSTOM</option>
+			</field>
+			<field
 				name="series_folder"
 				type="text"
 				label="PLG_TASK_TUTORIALIMPORT_FIELD_SERIES_FOLDER_LABEL"
 				description="PLG_TASK_TUTORIALIMPORT_FIELD_SERIES_FOLDER_DESC"
-				hint="media/plg_task_tutorialimport/series/site-building"
+				hint="images/my-series"
 				filter="string"
+				showon="series:custom"
 			/>
 
 			<field

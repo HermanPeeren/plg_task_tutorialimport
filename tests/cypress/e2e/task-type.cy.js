@@ -17,7 +17,7 @@ describe('The tutorial import task type', () => {
     cy.visit('/administrator/index.php?option=com_scheduler&task=task.add&type=tutorialimport.import');
 
     [
-      'series_folder', 'parent_category', 'parent_menuitem', 'menutype',
+      'series', 'series_folder', 'parent_category', 'parent_menuitem', 'menutype',
       'sidemenu_position', 'search_position', 'language',
     ].forEach((name) => cy.get(`#jform_params_${name}`).should('exist'));
 

@@ -22,7 +22,9 @@ final class Series
 {
 	/**
 	 * @param   list<SeriesItem>                      $items  Parents before children; the first is the root.
-	 * @param   array<string, array<string, string>>  $links  Per prefix, per number, the URL.
+	 * @param   array<string, array<string, string>>  $links    Per prefix, per number, the URL.
+	 * @param   array<string, string>                 $related  Per prefix, the alias of another series
+	 *                                                          imported by this plugin, such as sb => site-building.
 	 */
 	public function __construct(
 		public readonly string $folder,
@@ -33,7 +35,8 @@ final class Series
 		public readonly string $description,
 		public readonly string $tourBaseUrl,
 		public readonly array $items,
-		public readonly array $links
+		public readonly array $links,
+		public readonly array $related = []
 	) {
 	}
 
@@ -54,43 +57,18 @@ final class Series
 	}
 
 	/**
-	 * The item's chapter: the ancestor right under the root. The root is its own chapter,
-	 * and so is a chapter.
-	 */
-	public function chapterOf(SeriesItem $item): SeriesItem
-	{
-		$current = $item;
-
-		while ($current->parent !== null) {
-			$parent = $this->item($current->parent);
-
-			if ($parent === null || $parent->isRoot()) {
-				return $current;
-			}
-
-			$current = $parent;
-		}
-
-		return $current;
-	}
-
-	/**
-	 * The chapters: the items right under the root.
-	 *
-	 * @return  list<SeriesItem>
-	 */
-	public function chapters(): array
-	{
-		$root = $this->root()->number;
-
-		return array_values(array_filter($this->items, static fn (SeriesItem $item): bool => $item->parent === $root));
-	}
-
-	/**
 	 * The key that marks what the importer made for an item, in the `note` of the record.
 	 */
 	public function key(SeriesItem $item, string $kind = ''): string
 	{
-		return 'tutorialimport:' . $this->alias . ':' . $item->number . ($kind === '' ? '' : ':' . $kind);
+		return self::keyOf($this->alias, $item->number, $kind);
+	}
+
+	/**
+	 * The key of an item of any series, also one that is not read here, such as a related series.
+	 */
+	public static function keyOf(string $alias, string $number, string $kind = ''): string
+	{
+		return 'tutorialimport:' . $alias . ':' . $number . ($kind === '' ? '' : ':' . $kind);
 	}
 }

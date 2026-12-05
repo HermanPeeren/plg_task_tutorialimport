@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>8.2 Keep the search index and the sitemap up to date</title>
+	<meta name="description" content="Make sure new ride reports are found by the search box of the club site and by search engines: keep the Smart Search index fresh and give search engines a list of pages.">
+	<meta name="tutorial-tour" content="keep-the-search-index-and-the-sitemap-up-to-date.json">
+	<meta name="tutorial-tour-steps" content="12">
+</head>
+<body>
+<main>
+<h1>8.2 Keep the search index and the sitemap up to date</h1>
+
+<p>Every week there is a new ride report on the club site. Members who type <em>mill</em> in the search box should
+find last Sunday's ride to the old mill, and search engines should know about the report as soon as possible. In this
+tutorial you check that the club's own search keeps up with new reports, rebuild it when it does not, and give search
+engines a list of the pages of the site.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sm:8.1">8.1 Monitor your site in a search console</a></li>
+	<li><a href="sm:9.1">9.1 Schedule a task</a></li>
+	<li><a href="sb:9.2">SB 9.2 Site search with Smart Search</a> and <a href="sb:15.3">SB 15.3 A sitemap</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the live club site with the Smart Search box and search page of <a href="sb:9.2">SB 9.2</a>, a few ride
+reports in the category <em>Ride Reports</em>, and the site in Google Search Console (<a href="sm:8.1">8.1</a>). For
+the automatic part you need the control panel of the host, with cron jobs.</p>
+
+<h2>Steps</h2>
+<h3>Check that the index updates itself</h3>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Manage</strong> click <strong>Plugins</strong>.</li>
+	<li>Type <em>smart search</em> in the search field and press Enter. <strong>Result:</strong> The plugins
+	<strong>Content - Smart Search</strong>, <strong>Extension - Smart Search</strong> and the plugins whose names
+	start with <strong>Smart Search -</strong>, such as <strong>Smart Search - Content</strong> and <strong>Smart
+	Search - Categories</strong>.</li>
+	<li>Check that <strong>Content - Smart Search</strong> and <strong>Smart Search - Content</strong> have a green
+	tick under <strong>Status</strong>. If one has a grey cross, click the cross to enable it.</li>
+</ol>
+<p>When you or a ride leader saves an article, <em>Content - Smart Search</em> updates the index for that article at
+once, with the help of <em>Smart Search - Content</em>. A new ride report is in the search box the moment it is
+saved. The index is not updated when articles change in another way: an import, a change directly in the database,
+or a plugin that was disabled for a while.</p>
+<figure class="image"><img src="images/8.2/smart-search-plugins.png" alt="The list of plugins filtered on smart search" width="1280" height="720" loading="lazy">
+<figcaption>Plugins, filtered on smart search: Content - Smart Search and the Smart Search plugins are enabled.</figcaption></figure>
+
+<h3>Update the index by hand</h3>
+<ol>
+	<li>Click <strong>Components &gt; Smart Search &gt; Index</strong>. <strong>Result:</strong> The page
+	<strong>Smart Search: Indexed Content</strong>, with all indexed items. If the content plugin is disabled, a
+	warning at the top says that changes to content will not update the index.</li>
+	<li>Click <strong>Index</strong> in the toolbar. <strong>Result:</strong> The window <strong>Smart Search
+	Indexer</strong> shows the progress and then <em>The indexing process is complete. It is now safe to close this
+	window.</em></li>
+	<li>Close the window. <strong>Result:</strong> The list shows the new and changed items.</li>
+</ol>
+<p>The indexer only does the items that changed since the last time, so it is quick. If the search box shows results
+that no longer exist, or after a big import, start again with an empty index: <strong>Maintenance &gt; Clear
+Index</strong>, then <strong>Index</strong>. On a large site, do that when few visitors are on the site: while the
+index is empty, the search finds nothing.</p>
+
+<h3>Rebuild the index automatically</h3>
+<p>Joomla 6 has no scheduled task for Smart Search: when you click <strong>New</strong> in <strong>Scheduled
+Tasks</strong> (<a href="sm:9.1">9.1</a>), there is no card for it. It does have a command for the command line,
+<em>finder:index</em>, which you can let the host run every night with a cron job.</p>
+<ol>
+	<li>In the control panel of the host, open the cron jobs (in cPanel: <strong>Cron Jobs</strong>).</li>
+	<li>Add a cron job that runs once a day at night, for example at 03:30, with this command. Use the path to PHP and
+	to the site that your host gives you:
+	<pre><code>/usr/bin/php /home/greenway/public_html/cli/joomla.php finder:index &gt; /dev/null 2&gt;&amp;1</code></pre>
+	</li>
+	<li>Save the cron job.</li>
+	<li>Change a ride report in a way that skips the index (or just wait for the next change), and the next morning open
+	<strong>Components &gt; Smart Search &gt; Index</strong>. Sort the list on <strong>Last Updated</strong>,
+	newest first. <strong>Result:</strong> Items that changed have the date of last night: the command only indexes
+	what changed.</li>
+</ol>
+<p>To start with an empty index every month, add a second cron job, on the first day of the month, with
+<em>finder:index purge</em> at the end instead of <em>finder:index</em>. It empties the index and builds it again,
+and keeps the search filters you made. More about the command line in <a href="sm:10.1">10.1</a>. If your host has no
+cron jobs, add a click on <strong>Index</strong> to your monthly check (<a href="sm:1.1">1.1</a>).</p>
+
+<h3>A list of pages for search engines</h3>
+<p>Joomla 6 does not make an XML sitemap by itself: there is no sitemap component or plugin in the core. You have
+three choices; pick one:</p>
+<ul>
+	<li><strong>A sitemap extension</strong> (as in <a href="sb:15.3">SB 15.3</a>). It builds the list from your menus
+	and adds new articles by itself. Check after every update of the extension that its address still works.</li>
+	<li><strong>The feed of the ride reports.</strong> Every category blog of Joomla has an RSS feed with the latest
+	articles, and Google accepts a feed as a sitemap. It holds only the newest reports (the number is the
+	<strong>Default Feed Limit</strong> in the Global Configuration), but that is exactly what is new; search engines
+	find the older pages through the menus.</li>
+	<li><strong>No list at all.</strong> Search engines follow the links of your menus. On a small site like the club's,
+	where every page can be reached from the Main Menu, that works too; it is just slower for new pages.</li>
+</ul>
+<ol>
+	<li>Open the address of your sitemap in the browser. With an extension, this is the address the extension shows.
+	For the feed of the ride reports, open the Ride Reports page and add <em>?format=feed&amp;type=rss</em> to the
+	address, for example
+	<em>https://greenwaycycling.example/rides/ride-reports?format=feed&amp;type=rss</em>.
+	<strong>Result:</strong> An XML page with the newest ride report at the top.</li>
+	<li>In Google Search Console, click <strong>Sitemaps</strong> (under <strong>Indexing</strong>).</li>
+	<li>Under <strong>Add a new sitemap</strong>, type the part of the address after the domain and click
+	<strong>Submit</strong>. <strong>Result:</strong> The sitemap is in the list of <strong>Submitted
+	sitemaps</strong>, after a while with the status <em>Success</em> and the number of pages Google found in it.</li>
+	<li>For other search engines, add the full address to the file <em>robots.txt</em> in the root folder of the site,
+	on a line of its own at the end: <em>Sitemap: https://greenwaycycling.example/...</em></li>
+</ol>
+<figure class="screenshot-todo"><figcaption>Screenshot: Search Console, Sitemaps, with the submitted sitemap and the
+status Success</figcaption></figure>
+
+<h3>View the result</h3>
+<ol>
+	<li>Publish a new ride report and, on the site, type a word from its text in the search box. <strong>Result:</strong>
+	The new report is in the results at once.</li>
+	<li>A few days later, look at <strong>Sitemaps</strong> in Search Console. <strong>Result:</strong> The date under
+	<strong>Last read</strong> is recent: Google reads the list regularly.</li>
+</ol>
+<p>The club's own search now keeps up with every new ride report, it is rebuilt every night, and search engines have
+a list of the pages, so they find new reports without waiting for a link.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do the Smart Search part of this tutorial step by step in a Joomla Playground: a Joomla site that runs in your
+	browser. The cron job and Search Console happen outside Joomla, so they are not in the tour.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Smart Search index</strong>: the list of words and the pages they are on, in the database of the site,
+	that the search box uses.</li>
+	<li><strong>Content - Smart Search</strong>: the plugin that updates the index when content is saved.</li>
+	<li><strong>Indexer</strong>: rebuilds the index for items that changed; with <em>Clear Index</em> or
+	<em>finder:index purge</em> it starts from an empty index.</li>
+	<li><strong>finder:index</strong>: the command for the indexer on the command line, for a cron job.</li>
+	<li><strong>Sitemap</strong>: a list of the addresses of a site for search engines; in Joomla 6 made by an
+	extension, or replaced by a feed or by the links of the menus.</li>
+	<li><strong>Submit a sitemap</strong>: give its address to a search engine, in its search console or in
+	<em>robots.txt</em>.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/seo/seo-using-a-sitemap">User Guide: Using a Sitemap</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/smart-search/smart-search-setting-up-automatic-smart-search-indexing">User Guide: Setting up Automatic Smart Search Indexing</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/smart-search/smart-search-smart-search-on-large-sites">User Guide: Smart Search on Large Sites</a></li>
+	<li><a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap">Google Search Central: Build and submit a sitemap</a> (also about RSS feeds as sitemaps)</li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshot: the Sitemaps report in Search Console.</li>
+		<li>Test the tour in the Joomla Playground (the blueprint was checked against a local Joomla 6.2.2 copy, not in
+		the Playground itself).</li>
+		<li>Test the cron job with <em>finder:index</em> on a real host, and find a simple way for the reader to see that
+		it ran (the step with <strong>Last Updated</strong> is weak: an unchanged item keeps its old date).</li>
+		<li>Check that Google still accepts an RSS feed of a Joomla category blog as a sitemap, and the feed address
+		with friendly URLs (<em>?format=feed&amp;type=rss</em>).</li>
+		<li>The old article <em>Setting up Automatic Smart Search Indexing</em> writes <em>finder:index --purge</em>;
+		Joomla 6.2.2 has <em>purge</em> as an argument (<em>finder:index purge</em>), as used here. Update the old article
+		too.</li>
+		<li>Search Console labels (Sitemaps, Add a new sitemap, Submit, Submitted sitemaps, Success, Last read) are not
+		checked against the current interface.</li>
+		<li>Decide whether this tutorial should recommend one sitemap extension (as for <a href="sb:15.3">SB
+		15.3</a>).</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

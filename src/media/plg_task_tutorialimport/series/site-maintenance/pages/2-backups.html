@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>2 Backups</title>
+	<meta name="description" content="A backup strategy for the club site: what to back up, how often, where to keep the copies, and why you test a restore.">
+</head>
+<body>
+<main>
+<h1>2 Backups</h1>
+
+<p>Years of ride reports, the photos of every club tour, the accounts of all members: the club site holds a lot that
+nobody wants to type in again. A failed update, a hacked site, a host that goes bankrupt or a volunteer who deletes the
+wrong category can take it away in a minute. With a good backup you put the site back in an hour.</p>
+<p>In this chapter you make backups of the club site, let them be made automatically, and restore one on your own
+computer, to be sure that it works.</p>
+
+<h2>What you can do after this chapter</h2>
+<ul>
+	<li>Make a complete backup of the live site and keep a copy away from the host.</li>
+	<li>Let the site make a backup by itself every week, and keep only the latest few.</li>
+	<li>Restore a backup on your own computer, so that you have a working copy of the live site to test on.</li>
+</ul>
+
+<h2>The ideas behind it</h2>
+<p>A Joomla site has two parts, and a backup needs both:</p>
+<ul>
+	<li>The <strong>files</strong>: Joomla itself, the extensions, the template, the images and documents in the folder
+	<em>images</em>, and <em>configuration.php</em> with the settings of the site.</li>
+	<li>The <strong>database</strong>: the articles, categories, menus, modules, users and almost all settings.</li>
+</ul>
+<p>A backup tool such as Akeeba Backup puts both, together with a restoration script, into one <strong>backup
+archive</strong>. A good <strong>backup strategy</strong> answers four questions:</p>
+<ul>
+	<li><strong>How often?</strong> As often as you can bear to lose. The club site changes a few times a week, so a
+	weekly backup is the minimum; make an extra one before every update or big change.</li>
+	<li><strong>How many?</strong> Keep several, not only the last one. A problem is sometimes noticed weeks later, when
+	the last backups already contain it.</li>
+	<li><strong>Where?</strong> Not only on the server of the host. If the server is lost or hacked, the backups on it
+	are lost too. Keep copies on your own computer and in a second place, such as a cloud drive or an external disk.</li>
+	<li><strong>Does it work?</strong> A backup you have never restored is a hope, not a backup. Restore one now and then
+	on your own computer.</li>
+</ul>
+<p>Most hosts make backups of their servers too. Use them as an extra, not as your only backup: you do not decide how
+often they are made, how long they are kept, or how quickly you can get one back.</p>
+<figure class="screenshot-todo">
+	<figcaption>Diagram: the live site on the host, backup archives on the server, a copy on your computer and in a
+	second place, and a restore on your local server</figcaption>
+</figure>
+
+<h2>Tutorials in this chapter</h2>
+<ul>
+	<li><a href="sm:2.1">2.1 Make a backup and download it</a>: a backup with Akeeba Backup, downloaded to your
+	computer.</li>
+	<li><a href="sm:2.2">2.2 Back up automatically</a>: a weekly backup as a scheduled task, and how many to keep.</li>
+	<li><a href="sm:2.3">2.3 Restore a backup on your local computer</a>: a working copy of the live site with Akeeba
+	Kickstart.</li>
+</ul>
+<p>You moved the site to the host with a backup in <a href="sb:17.2">17.2 Move your local site to the host with Akeeba
+Backup</a>; this chapter uses the same tools.</p>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/system/system-backup">User Guide: Backup</a></li>
+	<li><a href="https://www.akeeba.com/documentation.html">Akeeba Backup documentation</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Diagram of the backup strategy (where the copies are).</li>
+		<li>The Backup article of the User Guide also describes backups with the tools of the host (cPanel) and by hand
+		(phpMyAdmin, mysqldump, zip); decide whether this series needs a how-to guide for a backup without an
+		extension.</li>
+		<li>Akeeba Backup is a third-party extension: confirm with the documentation team that the tutorials may name
+		it (the same question as in Site Building 17.2).</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>3.3 Update extensions</title>
+	<meta name="description" content="Update Akeeba Backup and the other extensions of the club site, enter a download key for a paid extension, and check for extensions with a known security problem.">
+</head>
+<body>
+<main>
+<h1>3.3 Update extensions</h1>
+
+<p>Joomla is not the only software on the club site. Akeeba Backup, the extensions you installed in Site Building and
+the language pack of the Dutch version all get new versions too, and an old extension is the most common way into a
+Joomla site. In this tutorial you update them, deal with an extension that needs a download key, and check that none of
+them has a known security problem.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sm:3.1">3.1 Update Joomla</a></li>
+	<li><a href="sb:8.3">8.3 Is this extension safe?</a>: update sites and where an extension comes from.</li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the live club site with at least one extension that has an update waiting, for example Akeeba Backup.
+Make a backup first (<a href="sm:2.1">2.1</a>); for a big update, such as a new major version of an extension, try it
+on your local copy first (<a href="sm:2.3">2.3</a>).</p>
+
+<h2>Steps</h2>
+<h3>Find the updates</h3>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Update</strong> click <strong>Extensions</strong>.
+	<strong>Result:</strong> The page <strong>Extensions: Update</strong> opens.</li>
+	<li>Click <strong>Check For Updates</strong> in the toolbar. <strong>Result:</strong> Joomla asks every update site
+	for new versions. The list shows each extension with an update, with the version under <strong>Installed</strong>
+	and the new version under <strong>Available</strong>. Or: <em>There are no updates available at the moment. Please
+	check again later.</em></li>
+	<li>Click <strong>Changelog</strong> next to an update, if there is one, to read what the new version changes.
+	Look especially for security fixes and for changes that need you to do something.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: Extensions: Update with an update of Akeeba Backup</figcaption>
+</figure>
+
+<h3>Install the updates</h3>
+<ol>
+	<li>Tick the extensions you want to update, for example Akeeba Backup.</li>
+	<li>Click <strong>Update</strong> in the toolbar. <strong>Result:</strong> Joomla downloads and installs the new
+	versions, and shows a message per extension, such as <em>Updating package was successful.</em></li>
+	<li>Open the front end and the parts of the Administrator that use the extension, for example the control panel of
+	Akeeba Backup. <strong>Result:</strong> Everything works as before.</li>
+</ol>
+<p>Update one extension at a time when you are unsure: if something breaks, you know which update caused it.</p>
+
+<h3>Enter a download key</h3>
+<p>Paid extensions often only give updates to members with a valid subscription. Joomla then shows the message
+<em>One extension update cannot be installed until you enter its Download Key.</em></p>
+<ol>
+	<li>Click the link in that message, or click <strong>System</strong>, then in the panel <strong>Update</strong>
+	click <strong>Update Sites</strong>. <strong>Result:</strong> The page <strong>Update Sites</strong>, with <em>The
+	Download Key is missing</em> under <strong>Download Key</strong> for that extension.</li>
+	<li>Click the name of the update site. <strong>Result:</strong> The form <strong>Edit Update Site</strong>.</li>
+	<li>Paste the download key that you find in your account on the website of the maker into <strong>Download
+	Key</strong>, and click <strong>Save &amp; Close</strong>.</li>
+	<li>Go back to <strong>System</strong>, panel <strong>Update</strong>, <strong>Extensions</strong>, and install the
+	update as above.</li>
+</ol>
+<p>On the same page you see whether an update site is enabled. A disabled update site means that Joomla never looks
+for new versions of that extension. Enable it with <strong>Actions &gt; Enable</strong>.</p>
+
+<h3>Extensions without updates in Joomla</h3>
+<p>Some extensions have no update site: Joomla never tells you about a new version. Find them and update them by hand.</p>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Manage</strong> click <strong>Extensions</strong>, and
+	filter on <em>Non-core Extensions</em>.</li>
+	<li>Compare the list with <strong>Update Sites</strong>: an extension that is in the first list but has no update
+	site, you check yourself, on the website of its maker, every month.</li>
+	<li>To update one by hand, download the new version and install it over the old one with <strong>System</strong>,
+	panel <strong>Install</strong>, <strong>Extensions</strong> (<a href="sb:8.1">8.1</a>). Your settings stay.</li>
+</ol>
+
+<h3>Check for vulnerable extensions</h3>
+<ol>
+	<li>Open the Vulnerable Extensions List of the Joomla project, <em>https://vel.joomla.org</em>.</li>
+	<li>Search for each non-core extension of the club site. <strong>Result:</strong> Ideally, none of them is on the
+	list. If one is, the list says from which version the problem is fixed.</li>
+	<li>Update a listed extension at once. If there is no fixed version, uninstall it (<a href="sm:1.2">1.2</a>) and look
+	for another extension.</li>
+</ol>
+
+<h3>View the result</h3>
+<ol>
+	<li>Click <strong>Home Dashboard</strong>. <strong>Result:</strong> The card <strong>Notifications</strong> says
+	<em>Extensions are up to date.</em></li>
+	<li>Click <strong>System</strong>, panel <strong>Update</strong>, <strong>Extensions</strong>, then
+	<strong>Check For Updates</strong>. <strong>Result:</strong> <em>There are no updates available at the moment.
+	Please check again later.</em></li>
+</ol>
+<p>All extensions of the club site are up to date, and none has a known security problem. Look at the extension
+updates in your weekly check (<a href="sm:1.1">1.1</a>), and at the extensions without an update site every
+month.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>A tour still has to be made. A Joomla Playground cannot download updates, so the tour can only show the way, on
+	a playground with a made-up extension and update site (as in the tour of <a href="sb:8.3">8.3</a>). Outline:</p>
+	<ol>
+		<li>System Dashboard, panel Update, Extensions: the button Check For Updates and the columns Installed and
+		Available.</li>
+		<li>Panel Update, Update Sites: the column Download Key and the form Edit Update Site.</li>
+		<li>Panel Manage, Extensions, filter Non-core Extensions.</li>
+	</ol>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Extensions: Update</strong>: the page where Joomla lists and installs new versions of extensions.</li>
+	<li><strong>Update site</strong>: the address where an extension tells Joomla to look for new versions.</li>
+	<li><strong>Download key</strong>: a key from the maker of a paid extension that Joomla adds to the download of an
+	update.</li>
+	<li><strong>Vulnerable extension</strong>: an extension (version) with a known security problem, listed on the
+	Vulnerable Extensions List.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/extensions/extensions-installing-an-extension">User Guide: Installing an Extension</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/extensions/extensions-vulnerable-extensions">User Guide: Vulnerable Extensions</a></li>
+	<li><a href="https://vel.joomla.org">Vulnerable Extensions List</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots: Extensions: Update with an update, Update Sites with a missing download key.</li>
+		<li>Check the label <strong>Changelog</strong> in Extensions: Update (it is only shown when the extension has a
+		changelog URL) and the exact success message for a package (<em>Updating %s was successful.</em>).</li>
+		<li>The club site has no paid extension in Site Building; decide which example to use for the download key, or
+		keep it general as now.</li>
+		<li>Check that the Dutch language pack of Site Building chapter 14 is updated through Extensions: Update (and not
+		only with Joomla).</li>
+		<li>Check the address and the search of the Vulnerable Extensions List.</li>
+		<li>Make the tour of the outline above, and test it in the Joomla Playground.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

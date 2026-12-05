@@ -8,7 +8,13 @@
   "links": {
     "cm": {
       "2.2": "https://guide.example/tutorials/category"
+    },
+    "os": {
+      "3": "https://other.example/3"
     }
+  },
+  "related": {
+    "os": "other-series"
   },
   "items": [
     {"number": "1.1", "title": "First Steps", "alias": "first-steps", "parent": "1", "type": "tutorial", "file": "pages/1.1-first-steps.html"},

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>10 The command line</title>
+	<meta name="description" content="Maintain the club site by typing commands instead of clicking: Joomla's command line tool, on your own computer and at the host.">
+</head>
+<body>
+<main>
+<h1>10 The command line</h1>
+
+<p>Most of the work on the club site you do in the Administrator, in the browser. Joomla can also be run without a
+browser: you type a command, and Joomla puts the site offline, empties the cache or lists the extensions. That is
+handy when the Administrator does not work, for jobs that should run by themselves at night, and for jobs that take
+longer than a web page may take.</p>
+<p>This chapter is optional. You need a terminal on the computer where the site runs: on your own computer that is
+always possible, but not every host lets you in. If yours does not, skip this chapter; everything in it can also be
+done in the Administrator.</p>
+
+<h2>What you will be able to do</h2>
+<ul>
+	<li>Open a terminal in the folder of the club site, on your own computer or at the host.</li>
+	<li>Find the commands that Joomla has, and the help for each of them.</li>
+	<li>Put the site offline and online, empty the cache, list the extensions, check for updates and give a user a new
+	password, all from the command line.</li>
+</ul>
+
+<h2>A terminal, a shell and SSH</h2>
+<p>A <strong>terminal</strong> is a window where you type commands and read the answers. On your own computer you
+open one from the start menu or the dock (on Windows: <em>Terminal</em> or <em>PowerShell</em>; on macOS and Linux:
+<em>Terminal</em>). At the host, you open a terminal on their server with <strong>SSH</strong> (Secure Shell): the
+host gives you an address, a user name and a password or key, and you type <em>ssh</em> followed by your user name
+and the address in your own terminal. Some control panels also have a terminal in the browser.</p>
+<p>Joomla's command line tool is the file <em>cli/joomla.php</em> in the folder of the site. You run it with PHP:</p>
+<pre><code>php cli/joomla.php list</code></pre>
+<p>It works directly on the files and the database of the site, without a login: whoever can run it can do
+everything. On a host that is safe, because only you can log in with SSH. The same command can run in a cron job at
+the host, as in <a href="sm:8.2">8.2</a> and <a href="sm:9.2">9.2</a>.</p>
+<figure class="screenshot-todo"><figcaption>Diagram: your computer with a terminal, an SSH connection to the server of
+the host, and on that server the folder of the club site with cli/joomla.php, which reads configuration.php and works
+on the files and the database.</figcaption></figure>
+
+<h2>The tutorials of this chapter</h2>
+<ul>
+	<li><a href="sm:10.1">10.1 Use the Joomla command line</a></li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/command-line-interface">User Guide: Command Line Interface</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>The diagram of the terminal, SSH and cli/joomla.php (see the placeholder).</li>
+		<li>Decide whether this chapter needs a tutorial about SSH itself (keys, the first connection), or whether that
+		is left to the help pages of the host.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

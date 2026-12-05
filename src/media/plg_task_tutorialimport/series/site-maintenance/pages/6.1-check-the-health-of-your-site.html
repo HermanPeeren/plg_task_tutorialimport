@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>6.1 Check the health of your site</title>
+	<meta name="description" content="Give the club site a check-up: what it runs on, folder permissions, the database table structure, and a ride report that was left locked.">
+	<meta name="tutorial-tour" content="check-the-health-of-your-site.json">
+	<meta name="tutorial-tour-steps" content="16">
+</head>
+<body>
+<main>
+<h1>6.1 Check the health of your site</h1>
+
+<p>A few times a year, and whenever something seems odd, you give the club site a check-up. In this tutorial you look
+at what the site runs on, check that Joomla can write to its folders and that its database is in order. And you
+unlock a ride report: Rita, one of the ride leaders, was writing it when the battery of her laptop died, and now
+nobody else can open it.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sm:1.1">1.1 A weekly check in ten minutes</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the club site, live or the local copy, and an Administrator account. For the last part you need a ride
+report that is locked. Make one yourself:</p>
+<ol>
+	<li>Open the site in a second browser (or a private window) and log in to the Administrator there.</li>
+	<li>Click <strong>Content &gt; Articles</strong> and open the ride report <em>Spring Ride along the River</em>.</li>
+	<li>Close the browser window, without clicking <strong>Save</strong> or <strong>Close</strong>.</li>
+</ol>
+
+<h2>Steps</h2>
+<h3>What your site runs on</h3>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Information</strong> click <strong>System
+	Information</strong>. <strong>Result:</strong> The page <strong>System Information</strong> opens on the tab
+	<strong>System Information</strong>.</li>
+	<li>Look at <strong>PHP Version</strong>, <strong>Database Version</strong> and <strong>Joomla! Version</strong>.
+	Write them down in your maintenance notes.</li>
+	<li>Compare the PHP version and the database version with the technical requirements of Joomla (see More
+	Information). <strong>Result:</strong> You know whether your host runs versions that Joomla supports, and for how
+	long.</li>
+	<li>Click the tab <strong>PHP Settings</strong>. Look at <strong>Upload Max Filesize</strong>, <strong>Post Max
+	Size</strong> and <strong>Memory Limit</strong>. They limit, for example, how large a photo of a ride or an
+	extension package can be when you upload it.</li>
+</ol>
+<p>When you ask for help on a forum, people want to know these versions. With <strong>Download as text</strong> in
+the toolbar you get all this information in one file; Joomla replaces passwords and other private settings in it with
+<em>xxxxxx</em>.</p>
+<figure class="image"><img src="images/6.1/system-information.png" alt="System Information, tab System Information" width="1280" height="720" loading="lazy">
+<figcaption>System Information, tab System Information, with the Joomla! Version, the PHP Version and the Database Version.</figcaption></figure>
+
+<h3>Folder permissions</h3>
+<ol>
+	<li>Click the tab <strong>Folder Permissions</strong>. <strong>Result:</strong> A list of the folders that Joomla
+	needs to write to, each with the status <em>Writable</em> or <em>Unwritable</em>.</li>
+	<li>Check that every folder is <em>Writable</em>. Pay attention to the folders marked <em>(Cache folder)</em>,
+	<em>(Log folder)</em> and <em>(Temp folder)</em>.</li>
+</ol>
+<p>If a folder is <em>Unwritable</em>, Joomla cannot install or update extensions there, or cannot write its logs and
+cache. Ask your host to correct the permissions, or correct them yourself with the file manager of the control panel:
+usually 755 for folders and 644 for files.</p>
+
+<h3>The database table structure</h3>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Maintenance</strong> click <strong>Database</strong>.
+	<strong>Result:</strong> The page <strong>Maintenance: Database</strong> lists <em>Joomla CMS</em> and the
+	extensions that have their own database tables, with a column <strong>Problems</strong>.</li>
+	<li>Check the column <strong>Problems</strong>. <strong>Result:</strong> Every row says <em>No Problems</em>.</li>
+	<li>If a row shows a number of problems instead, make a backup first (<a href="sm:2.1">2.1</a>). Then tick the
+	checkbox in front of that row.</li>
+	<li>Click <strong>Update Structure</strong>. <strong>Result:</strong> Joomla adds the missing columns and indexes,
+	and the row says <em>No Problems</em>.</li>
+</ol>
+<p>Problems here usually come from an update that did not finish, or from a site that was moved with an incomplete
+copy of the database. Hover over the number of problems to see what Joomla found.</p>
+
+<h3>Unlock the ride report</h3>
+<ol>
+	<li>Click <strong>Content &gt; Articles</strong>. <strong>Result:</strong> A padlock in front of <em>Spring Ride
+	along the River</em>.</li>
+	<li>Hover over the padlock. <strong>Result:</strong> You see who opened the article for editing, and when.</li>
+	<li>Click <strong>System</strong>, then in the panel <strong>Maintenance</strong> click <strong>Global
+	Check-in</strong>. <strong>Result:</strong> The page <strong>Maintenance: Global Check-in</strong> lists the
+	database tables that have locked items, with the number of items. The articles are in the table whose name ends in
+	<em>_content</em>.</li>
+	<li>Tick the checkbox in front of the <em>_content</em> table.</li>
+	<li>Click <strong>Check-in</strong> in the toolbar. <strong>Result:</strong> The message <em>Item checked
+	in.</em></li>
+</ol>
+<p>Global Check-in unlocks all items in the table, also items that someone is editing right now. Ask the ride
+leaders first, or use it at a quiet moment. For a single article, a Super User can also click its padlock in
+<strong>Content &gt; Articles</strong>.</p>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: Maintenance: Global Check-in with the _content table ticked</figcaption>
+</figure>
+
+<h3>View the result</h3>
+<ol>
+	<li>Click <strong>Content &gt; Articles</strong>. <strong>Result:</strong> No padlock in front of <em>Spring Ride
+	along the River</em>. Anyone with the right permissions can edit it again.</li>
+	<li>Click <strong>System</strong>, then in the panel <strong>Information</strong> click
+	<strong>Warnings</strong>. <strong>Result:</strong> <em>No warnings detected.</em> If there are warnings, they are
+	about the server: the temporary folder, file uploads or the memory of PHP. Pass them on to your host.</li>
+</ol>
+<p>You checked what the club site runs on, that Joomla can write to its folders, that the database matches this
+Joomla version, and you unlocked a ride report. Add the versions you wrote down to your maintenance notes: next time,
+you see at a glance what has changed.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser. The Playground
+	already has the club site with a ride report that the ride leader Rita left locked.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>System Information</strong>: the versions and settings of PHP, the database, the web server and Joomla
+	of your site.</li>
+	<li><strong>Folder permissions</strong>: whether Joomla may write to a folder; needed for installing, updating,
+	caching and logging.</li>
+	<li><strong>Database table structure</strong>: the tables, columns and indexes that a Joomla version expects;
+	<strong>Update Structure</strong> adds what is missing.</li>
+	<li><strong>Checked out</strong>: an item that someone opened for editing is locked for others until it is closed
+	with <strong>Save &amp; Close</strong> or <strong>Close</strong>.</li>
+	<li><strong>Global Check-in</strong>: unlocks all checked out items of a database table at once.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/problems/problems-database-table-structure">User Guide: Database Table Structure</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/articles/articles-article-check-in">User Guide: Article Check-in</a></li>
+	<li><a href="https://downloads.joomla.org/technical-requirements">Joomla technical requirements</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots: Folder Permissions; Maintenance: Database; Global
+		Check-in.</li>
+		<li>Test the tour in the Joomla Playground (the selectors were checked against the templates of Joomla 6.2.2,
+		not in the Playground itself). Check in particular what Maintenance: Database shows in the Playground, which
+		uses its own database driver.</li>
+		<li>Check that the text download of System Information replaces the private settings with <em>xxxxxx</em>
+		(the model has a list of private settings; checked in the code, not in a download).</li>
+		<li>Check the URL of the technical requirements page.</li>
+		<li>1.1 also mentions Global Check-in: make sure the two tutorials do not repeat each other.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

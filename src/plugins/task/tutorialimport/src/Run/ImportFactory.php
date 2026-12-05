@@ -24,9 +24,17 @@ use Yepr\Plugin\Task\TutorialImport\Page\PageConverter;
 final class ImportFactory
 {
 	/**
-	 * The series that comes with the plugin, used when the task names no folder.
+	 * The series that come with the plugin, by the value of the task's Series field.
 	 */
-	public const BUNDLED_SERIES = 'media/plg_task_tutorialimport/series/site-building';
+	public const BUNDLED = [
+		'site-building'    => 'media/plg_task_tutorialimport/series/site-building',
+		'site-maintenance' => 'media/plg_task_tutorialimport/series/site-maintenance',
+	];
+
+	/**
+	 * The series a task imports when it names none: the first one, Site Building.
+	 */
+	public const BUNDLED_SERIES = self::BUNDLED['site-building'];
 
 	private const POSITION = '/^[A-Za-z0-9_-]*$/';
 
@@ -51,9 +59,7 @@ final class ImportFactory
 	 */
 	public function settings(object $params): ImportSettings
 	{
-		$folder = trim($this->string($params, 'series_folder'));
-		$folder = $folder === '' ? self::BUNDLED_SERIES : $folder;
-		$path   = $this->insideSite($folder);
+		$path = $this->insideSite($this->folder($params));
 
 		$menutype = $this->string($params, 'menutype') ?: 'mainmenu';
 
@@ -87,6 +93,34 @@ final class ImportFactory
 			(int) ($params->no_translation ?? 1) === 1,
 			min(300, max(5, (int) ($params->time_budget ?? 20)))
 		);
+	}
+
+	/**
+	 * The folder of the chosen series. A task saved before there was a Series field has only a
+	 * Series Folder: a folder there means its own series, an empty one the first bundled series.
+	 *
+	 * @throws  MissingConfiguration
+	 */
+	private function folder(object $params): string
+	{
+		$series = $this->string($params, 'series');
+		$folder = $this->string($params, 'series_folder');
+
+		if ($series === 'custom' || ($series === '' && $folder !== '')) {
+			if ($folder === '') {
+				throw new MissingConfiguration('Fill in the folder of your own series.');
+			}
+
+			return $folder;
+		}
+
+		$series = $series === '' ? 'site-building' : $series;
+
+		if (!isset(self::BUNDLED[$series])) {
+			throw new MissingConfiguration(\sprintf('There is no series "%s" in this plugin.', $series));
+		}
+
+		return self::BUNDLED[$series];
 	}
 
 	/**

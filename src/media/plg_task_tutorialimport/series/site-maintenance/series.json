@@ -1,0 +1,394 @@
+{
+  "title": "Site Maintenance",
+  "alias": "site-maintenance",
+  "code": "SM",
+  "language": "en-GB",
+  "description": "Tutorials that keep a live Joomla site safe, up to date and working.",
+  "tourBaseUrl": "https://joomla-projects.github.io/joomla-playground/?blueprint-url=https://raw.githubusercontent.com/HermanPeeren/plg_task_tutorialimport/main/tours/en/site-maintenance/",
+  "links": {
+    "cm": {
+      "1": "https://guide.joomla.org/tutorials/content-management/introduction",
+      "1.1": "https://guide.joomla.org/tutorials/content-management/introduction/admin-login",
+      "1.2": "https://guide.joomla.org/tutorials/content-management/introduction/site-login",
+      "1.3": "https://guide.joomla.org/tutorials/content-management/introduction/viewing-the-site",
+      "2": "https://guide.joomla.org/tutorials/content-management/content-management-first-steps",
+      "2.1": "https://guide.joomla.org/tutorials/content-management/content-management-first-steps/create-an-article-and-menu-item",
+      "2.2": "https://guide.joomla.org/tutorials/content-management/content-management-first-steps/category",
+      "2.3": "https://guide.joomla.org/tutorials/content-management/content-management-first-steps/category-menu-item",
+      "2.4": "https://guide.joomla.org/tutorials/content-management/content-management-first-steps/featured-articles",
+      "2.5": "https://guide.joomla.org/tutorials/content-management/content-management-first-steps/save-to-menu",
+      "3": "https://guide.joomla.org/tutorials/content-management/wysiwyg-editor",
+      "3.1": "https://guide.joomla.org/tutorials/content-management/wysiwyg-editor/bold-italic-and-more",
+      "3.2": "https://guide.joomla.org/tutorials/content-management/wysiwyg-editor/headings",
+      "3.3": "https://guide.joomla.org/tutorials/content-management/wysiwyg-editor/lists",
+      "3.4": "https://guide.joomla.org/tutorials/content-management/wysiwyg-editor/links",
+      "3.5": "https://guide.joomla.org/tutorials/content-management/wysiwyg-editor/tables",
+      "4": "https://guide.joomla.org/tutorials/content-management/content-images",
+      "4.1": "https://guide.joomla.org/tutorials/content-management/content-images/embedding-images-in-article-text",
+      "4.2": "https://guide.joomla.org/tutorials/content-management/content-images/managing-media",
+      "4.3": "https://guide.joomla.org/tutorials/content-management/content-images/intro-image-full-article-image",
+      "5": "https://guide.joomla.org/tutorials/content-management/delete-archive-and-filter-articles",
+      "5.1": "https://guide.joomla.org/tutorials/content-management/delete-archive-and-filter-articles/filter-articles",
+      "5.2": "https://guide.joomla.org/tutorials/content-management/delete-archive-and-filter-articles/delete-articles",
+      "5.3": "https://guide.joomla.org/tutorials/content-management/delete-archive-and-filter-articles/archive-articles",
+      "6": "https://guide.joomla.org/tutorials/content-management/pagination-read-more",
+      "6.1": "https://guide.joomla.org/tutorials/content-management/pagination-read-more/pagination",
+      "6.2": "https://guide.joomla.org/tutorials/content-management/pagination-read-more/read-more",
+      "7": "https://guide.joomla.org/tutorials/content-management/publishing-and-access-restrictions",
+      "7.1": "https://guide.joomla.org/tutorials/content-management/publishing-and-access-restrictions/publishing-articles-and-categories",
+      "7.2": "https://guide.joomla.org/tutorials/content-management/publishing-and-access-restrictions/publishing-menu-items",
+      "7.3": "https://guide.joomla.org/tutorials/content-management/publishing-and-access-restrictions/timed-publishing",
+      "7.4": "https://guide.joomla.org/tutorials/content-management/publishing-and-access-restrictions/view-access-restrictions",
+      "7.5": "https://guide.joomla.org/tutorials/content-management/publishing-and-access-restrictions/locking-an-article",
+      "7.6": "https://guide.joomla.org/tutorials/content-management/publishing-and-access-restrictions/article-permissions",
+      "8": "https://guide.joomla.org/tutorials/content-management/urls",
+      "8.1": "https://guide.joomla.org/tutorials/content-management/urls/sef-urls",
+      "8.2": "https://guide.joomla.org/tutorials/content-management/urls/article-urls",
+      "9": "https://guide.joomla.org/tutorials/content-management/modules-positions-menus",
+      "9.1": "https://guide.joomla.org/tutorials/content-management/modules-positions-menus/custom-module",
+      "9.2": "https://guide.joomla.org/tutorials/content-management/modules-positions-menus/menu-item-modules",
+      "10": "https://guide.joomla.org/tutorials/content-management/menus",
+      "10.1": "https://guide.joomla.org/tutorials/content-management/menus/submenus",
+      "10.2": "https://guide.joomla.org/tutorials/content-management/menus/split-menus",
+      "10.3": "https://guide.joomla.org/tutorials/content-management/menus/display-options-hierarchy-article-category-menu-item",
+      "10.4": "https://guide.joomla.org/tutorials/content-management/menus/adding-a-new-menu",
+      "11": "https://guide.joomla.org/tutorials/content-management/tags",
+      "11.1": "https://guide.joomla.org/tutorials/content-management/tags/content-tags",
+      "12": "https://guide.joomla.org/tutorials/content-management/metadata",
+      "12.1": "https://guide.joomla.org/tutorials/content-management/metadata/article-metadata"
+    }
+  },
+  "related": {
+    "sb": "site-building"
+  },
+  "items": [
+    {
+      "number": "0",
+      "title": "Site Maintenance",
+      "alias": "site-maintenance",
+      "parent": null,
+      "type": "overview + reference",
+      "file": "pages/0-site-maintenance.html"
+    },
+    {
+      "number": "1",
+      "title": "A maintenance routine",
+      "alias": "a-maintenance-routine",
+      "parent": "0",
+      "type": "overview",
+      "file": "pages/1-a-maintenance-routine.html"
+    },
+    {
+      "number": "1.1",
+      "title": "A weekly check in ten minutes",
+      "alias": "a-weekly-check-in-ten-minutes",
+      "parent": "1",
+      "type": "tutorial",
+      "file": "pages/1.1-a-weekly-check-in-ten-minutes.html"
+    },
+    {
+      "number": "1.2",
+      "title": "Spring cleaning: trash, versions and unused extensions",
+      "alias": "spring-cleaning-trash-versions-and-unused-extensions",
+      "parent": "1",
+      "type": "tutorial",
+      "file": "pages/1.2-spring-cleaning-trash-versions-and-unused-extensions.html"
+    },
+    {
+      "number": "2",
+      "title": "Backups",
+      "alias": "backups",
+      "parent": "0",
+      "type": "overview",
+      "file": "pages/2-backups.html"
+    },
+    {
+      "number": "2.1",
+      "title": "Make a backup and download it",
+      "alias": "make-a-backup-and-download-it",
+      "parent": "2",
+      "type": "tutorial",
+      "file": "pages/2.1-make-a-backup-and-download-it.html"
+    },
+    {
+      "number": "2.2",
+      "title": "Back up automatically",
+      "alias": "back-up-automatically",
+      "parent": "2",
+      "type": "tutorial",
+      "file": "pages/2.2-back-up-automatically.html"
+    },
+    {
+      "number": "2.3",
+      "title": "Restore a backup on your local computer",
+      "alias": "restore-a-backup-on-your-local-computer",
+      "parent": "2",
+      "type": "tutorial",
+      "file": "pages/2.3-restore-a-backup-on-your-local-computer.html"
+    },
+    {
+      "number": "3",
+      "title": "Updates",
+      "alias": "updates",
+      "parent": "0",
+      "type": "overview",
+      "file": "pages/3-updates.html"
+    },
+    {
+      "number": "3.1",
+      "title": "Update Joomla",
+      "alias": "update-joomla",
+      "parent": "3",
+      "type": "tutorial",
+      "file": "pages/3.1-update-joomla.html"
+    },
+    {
+      "number": "3.2",
+      "title": "Automated core updates and update notifications",
+      "alias": "automated-core-updates-and-update-notifications",
+      "parent": "3",
+      "type": "tutorial",
+      "file": "pages/3.2-automated-core-updates-and-update-notifications.html"
+    },
+    {
+      "number": "3.3",
+      "title": "Update extensions",
+      "alias": "update-extensions",
+      "parent": "3",
+      "type": "tutorial",
+      "file": "pages/3.3-update-extensions.html"
+    },
+    {
+      "number": "3.4",
+      "title": "Plan a major upgrade and test it on a copy",
+      "alias": "plan-a-major-upgrade-and-test-it-on-a-copy",
+      "parent": "3",
+      "type": "tutorial",
+      "file": "pages/3.4-plan-a-major-upgrade-and-test-it-on-a-copy.html"
+    },
+    {
+      "number": "4",
+      "title": "Security",
+      "alias": "security",
+      "parent": "0",
+      "type": "overview",
+      "file": "pages/4-security.html"
+    },
+    {
+      "number": "4.1",
+      "title": "Check your site against the security best practices",
+      "alias": "check-your-site-against-the-security-best-practices",
+      "parent": "4",
+      "type": "tutorial",
+      "file": "pages/4.1-check-your-site-against-the-security-best-practices.html"
+    },
+    {
+      "number": "4.2",
+      "title": "HTTP headers",
+      "alias": "http-headers",
+      "parent": "4",
+      "type": "tutorial",
+      "file": "pages/4.2-http-headers.html"
+    },
+    {
+      "number": "4.3",
+      "title": "Strong logins for everyone with backend access",
+      "alias": "strong-logins-for-everyone-with-backend-access",
+      "parent": "4",
+      "type": "tutorial",
+      "file": "pages/4.3-strong-logins-for-everyone-with-backend-access.html"
+    },
+    {
+      "number": "4.4",
+      "title": "Your site is hacked: what now?",
+      "alias": "your-site-is-hacked-what-now",
+      "parent": "4",
+      "type": "how-to guide",
+      "file": "pages/4.4-your-site-is-hacked-what-now.html"
+    },
+    {
+      "number": "5",
+      "title": "Users",
+      "alias": "users",
+      "parent": "0",
+      "type": "overview",
+      "file": "pages/5-users.html"
+    },
+    {
+      "number": "5.1",
+      "title": "Help a user: block, reset a password, change groups",
+      "alias": "help-a-user-block-reset-a-password-change-groups",
+      "parent": "5",
+      "type": "tutorial",
+      "file": "pages/5.1-help-a-user-block-reset-a-password-change-groups.html"
+    },
+    {
+      "number": "5.2",
+      "title": "Locked out: recover the Super User password",
+      "alias": "locked-out-recover-the-super-user-password",
+      "parent": "5",
+      "type": "how-to guide",
+      "file": "pages/5.2-locked-out-recover-the-super-user-password.html"
+    },
+    {
+      "number": "5.3",
+      "title": "Who did what? The user actions log",
+      "alias": "who-did-what-the-user-actions-log",
+      "parent": "5",
+      "type": "tutorial",
+      "file": "pages/5.3-who-did-what-the-user-actions-log.html"
+    },
+    {
+      "number": "5.4",
+      "title": "Mail all members",
+      "alias": "mail-all-members",
+      "parent": "5",
+      "type": "tutorial",
+      "file": "pages/5.4-mail-all-members.html"
+    },
+    {
+      "number": "5.5",
+      "title": "Handle a privacy request",
+      "alias": "handle-a-privacy-request",
+      "parent": "5",
+      "type": "tutorial",
+      "file": "pages/5.5-handle-a-privacy-request.html"
+    },
+    {
+      "number": "6",
+      "title": "Site health and problems",
+      "alias": "site-health-and-problems",
+      "parent": "0",
+      "type": "overview",
+      "file": "pages/6-site-health-and-problems.html"
+    },
+    {
+      "number": "6.1",
+      "title": "Check the health of your site",
+      "alias": "check-the-health-of-your-site",
+      "parent": "6",
+      "type": "tutorial",
+      "file": "pages/6.1-check-the-health-of-your-site.html"
+    },
+    {
+      "number": "6.2",
+      "title": "When the site shows an error",
+      "alias": "when-the-site-shows-an-error",
+      "parent": "6",
+      "type": "tutorial",
+      "file": "pages/6.2-when-the-site-shows-an-error.html"
+    },
+    {
+      "number": "6.3",
+      "title": "Common problems and their solutions",
+      "alias": "common-problems-and-their-solutions",
+      "parent": "6",
+      "type": "how-to guide",
+      "file": "pages/6.3-common-problems-and-their-solutions.html"
+    },
+    {
+      "number": "7",
+      "title": "Performance",
+      "alias": "performance",
+      "parent": "0",
+      "type": "overview",
+      "file": "pages/7-performance.html"
+    },
+    {
+      "number": "7.1",
+      "title": "Cache",
+      "alias": "cache",
+      "parent": "7",
+      "type": "tutorial",
+      "file": "pages/7.1-cache.html"
+    },
+    {
+      "number": "7.2",
+      "title": "Measure your site",
+      "alias": "measure-your-site",
+      "parent": "7",
+      "type": "tutorial",
+      "file": "pages/7.2-measure-your-site.html"
+    },
+    {
+      "number": "7.3",
+      "title": "Check the accessibility of your pages",
+      "alias": "check-the-accessibility-of-your-pages",
+      "parent": "7",
+      "type": "tutorial",
+      "file": "pages/7.3-check-the-accessibility-of-your-pages.html"
+    },
+    {
+      "number": "7.4",
+      "title": "Broken links and redirects",
+      "alias": "broken-links-and-redirects",
+      "parent": "7",
+      "type": "tutorial",
+      "file": "pages/7.4-broken-links-and-redirects.html"
+    },
+    {
+      "number": "8",
+      "title": "Search engines after going live",
+      "alias": "search-engines-after-going-live",
+      "parent": "0",
+      "type": "overview",
+      "file": "pages/8-search-engines-after-going-live.html"
+    },
+    {
+      "number": "8.1",
+      "title": "Monitor your site in a search console",
+      "alias": "monitor-your-site-in-a-search-console",
+      "parent": "8",
+      "type": "tutorial",
+      "file": "pages/8.1-monitor-your-site-in-a-search-console.html"
+    },
+    {
+      "number": "8.2",
+      "title": "Keep the search index and the sitemap up to date",
+      "alias": "keep-the-search-index-and-the-sitemap-up-to-date",
+      "parent": "8",
+      "type": "tutorial",
+      "file": "pages/8.2-keep-the-search-index-and-the-sitemap-up-to-date.html"
+    },
+    {
+      "number": "9",
+      "title": "Scheduled tasks",
+      "alias": "scheduled-tasks",
+      "parent": "0",
+      "type": "overview",
+      "file": "pages/9-scheduled-tasks.html"
+    },
+    {
+      "number": "9.1",
+      "title": "Schedule a task",
+      "alias": "schedule-a-task",
+      "parent": "9",
+      "type": "tutorial",
+      "file": "pages/9.1-schedule-a-task.html"
+    },
+    {
+      "number": "9.2",
+      "title": "Choose a scheduler: lazy scheduler, web cron or cron",
+      "alias": "choose-a-scheduler-lazy-scheduler-web-cron-or-cron",
+      "parent": "9",
+      "type": "tutorial",
+      "file": "pages/9.2-choose-a-scheduler-lazy-scheduler-web-cron-or-cron.html"
+    },
+    {
+      "number": "10",
+      "title": "The command line",
+      "alias": "the-command-line",
+      "parent": "0",
+      "type": "overview",
+      "file": "pages/10-the-command-line.html"
+    },
+    {
+      "number": "10.1",
+      "title": "Use the Joomla command line",
+      "alias": "use-the-joomla-command-line",
+      "parent": "10",
+      "type": "tutorial",
+      "file": "pages/10.1-use-the-joomla-command-line.html"
+    }
+  ]
+}

@@ -27,8 +27,8 @@ use Yepr\Plugin\Task\TutorialImport\Series\SeriesItem;
  * again after the pages changed updates exactly what changed.
  *
  * The steps:
- * 1. a category for the series, and one per chapter under it;
- * 2. an article per page, in its chapter's category, with its images copied into the site;
+ * 1. a category for the series (one category for all its pages, not one per chapter);
+ * 2. an article per page, in the series' category, with its images copied into the site;
  * 3. a menu item per page, in the hierarchy of the series, under the chosen menu item;
  * 4. the articles again, now that every page has its menu item, so that links between pages
  *    (href="sb:5.2") point to the menu item of the page they link to;
@@ -83,10 +83,9 @@ final class Importer
 		$language = $settings->language !== '' ? $settings->language : $series->language;
 		$root     = $series->root();
 
-		// 1. Categories.
-		$categories = [];
-		$rootKey    = $series->key($root, 'category');
-		$categories[$root->number] = yield from $this->category($rootKey, [
+		// 1. The category of the series: all its articles go in it; the chapters are in the menu.
+		$rootKey = $series->key($root, 'category');
+		$catid   = yield from $this->category($rootKey, [
 			'title'       => $series->title,
 			'alias'       => $series->alias,
 			'parent_id'   => $settings->parentCategory > 0 ? $settings->parentCategory : 1,
@@ -96,24 +95,10 @@ final class Importer
 			'note'        => $rootKey,
 		], $settings);
 
-		foreach ($series->chapters() as $chapter) {
-			$key = $series->key($chapter, 'category');
-			$categories[$chapter->number] = yield from $this->category($key, [
-				'title'       => $chapter->displayTitle(),
-				'alias'       => $chapter->alias,
-				'parent_id'   => $categories[$root->number],
-				'description' => '',
-				'language'    => $language,
-				'published'   => $settings->state,
-				'note'        => $key,
-			], $settings);
-		}
-
 		// 2. Articles.
 		$articles = [];
 
 		foreach ($series->items as $item) {
-			$catid = $categories[$series->chapterOf($item)->number] ?? $categories[$root->number];
 			$articles[$item->number] = yield from $this->article($series, $item, $catid, $language, $settings);
 		}
 
@@ -154,7 +139,6 @@ final class Importer
 
 		// 4. The articles again: links between pages now point to their menu items.
 		foreach ($series->items as $item) {
-			$catid = $categories[$series->chapterOf($item)->number] ?? $categories[$root->number];
 			yield from $this->article($series, $item, $catid, $language, $settings);
 		}
 
@@ -273,6 +257,15 @@ final class Importer
 			return $article === null
 				? null
 				: \sprintf('index.php?option=com_content&view=article&id=%d&catid=%d', $article['id'], $article['catid']);
+		}
+
+		// A page of another series this plugin imports: its menu item when that series is on the site too.
+		if (isset($series->related[$prefix])) {
+			$menuItem = $this->writer->findMenuItem(Series::keyOf($series->related[$prefix], $number, 'menu'));
+
+			if ($menuItem !== null) {
+				return 'index.php?Itemid=' . (int) $menuItem['id'];
+			}
 		}
 
 		return $series->links[$prefix][$number] ?? null;

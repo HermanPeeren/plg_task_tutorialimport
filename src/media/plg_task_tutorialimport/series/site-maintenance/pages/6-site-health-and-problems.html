@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>6 Site health and problems</title>
+	<meta name="description" content="Check that the club site is healthy, find out what is wrong when it shows an error, and solve the problems that occur most often.">
+</head>
+<body>
+<main>
+<h1>6 Site health and problems</h1>
+
+<p>The Greenway Cycling Club site has been online for a while, and most weeks nothing goes wrong. Then one Sunday
+evening a member writes that the ride report she wanted to read shows an error. Or the secretary says that nobody
+received the mail of the contact form. Or the whole site is a white page.</p>
+
+<p>In this chapter you learn to check that the site is healthy, to find out what is wrong when it is not, and to
+solve the problems that occur most often.</p>
+
+<h2>What you can do after this chapter</h2>
+<ul>
+	<li>See what your site runs on: the versions of PHP, the database and Joomla.</li>
+	<li>Check that Joomla can write to its folders and that the database matches the Joomla version.</li>
+	<li>Unlock articles and other items that someone left open for editing.</li>
+	<li>Make Joomla show the details of an error, find them in the log files, and switch it all off again.</li>
+	<li>Recognise the problems that occur most often and solve them.</li>
+</ul>
+
+<h2>The ideas behind it</h2>
+<p>When something is wrong, you first need to know <em>what</em> is wrong. Joomla helps in three ways:</p>
+<ul>
+	<li><strong>Checks in the Administrator.</strong> <strong>System Information</strong> shows what the site runs on and
+	whether Joomla can write to its folders. <strong>Maintenance: Database</strong> compares the tables of the database
+	with what this Joomla version expects. <strong>Global Check-in</strong> unlocks items that are still open for
+	editing. Do these checks now and then, and always before you ask for help on a forum.</li>
+	<li><strong>Errors on the screen.</strong> On a live site, visitors should see a friendly error page without
+	technical details (you set this in <a href="sb:17.4">SB 17.4</a>). While you look for a problem, you switch
+	<strong>Debug System</strong> and <strong>Error Reporting</strong> on for a short time. Then the error page shows
+	the file and the line where the error happened.</li>
+	<li><strong>Errors in log files.</strong> Joomla writes errors to files in the folder
+	<em>administrator/logs</em>. The server writes its own PHP error log; you find it through the control panel of
+	your host.</li>
+</ul>
+<p>There are two kinds of error page. When Joomla catches the error, you see <strong>Joomla's error page</strong>:
+the layout of your template (or a plain page) with a message. When the error is so serious that Joomla cannot even
+show its error page, the server shows a <strong>white page</strong> or an <em>HTTP 500</em> error. Then the details
+are only in the PHP error log of the server.</p>
+<p>Look for problems on the local copy of the site (<em>http://localhost/greenway</em>) when you can: there, the
+details of an error are seen by nobody but you. Restoring a backup of the live site on your computer is explained in
+<a href="sm:2.3">2.3 Restore a backup on your local computer</a>.</p>
+<figure class="screenshot-todo">
+	<figcaption>Diagram: something is wrong; Joomla's error page or a white page; where to look in each case (Debug
+	System and Error Reporting, the Joomla log files, the PHP error log of the host); the fix; switch the debug
+	settings off again.</figcaption>
+</figure>
+
+<h2>Tutorials in this chapter</h2>
+<ul>
+	<li><a href="sm:6.1">6.1 Check the health of your site</a>: System Information, folder permissions, the database
+	table structure and Global Check-in.</li>
+	<li><a href="sm:6.2">6.2 When the site shows an error</a>: Debug System, Error Reporting and the log files, with
+	an error you make yourself on the local copy.</li>
+	<li><a href="sm:6.3">6.3 Common problems and their solutions</a>: an unsupported PHP version, no database
+	connection, mail that does not arrive, a white page and more.</li>
+</ul>
+<p>Before you start, you need a live site and a local copy of it: see <a href="sb:17">SB 17 Going live</a> and
+<a href="sm:2">2 Backups</a>.</p>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/problems">User Guide: Problems</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/problems/problems-assorted-issues">User Guide: Assorted Issues</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Diagram: from the problem to the place to look (error page or white page, debug settings, log files).</li>
+		<li>Check that the links to <a href="sm:2">2</a> and <a href="sm:2.3">2.3</a> match what those pages finally
+		cover (a local copy of the live site).</li>
+		<li>Check the URL of the User Guide category <em>Problems</em> (the old articles are in a category under Site
+		Building in the dump).</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

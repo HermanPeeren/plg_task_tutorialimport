@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>9 Scheduled tasks</title>
+	<meta name="description" content="Let Joomla do the routine jobs of the club site by itself, at set times: scheduled tasks and the ways to start them.">
+</head>
+<body>
+<main>
+<h1>9 Scheduled tasks</h1>
+
+<p>Some jobs on the club site come back again and again. A ride leader opens a ride report, closes the browser
+without saving, and the report stays locked. The list of who did what in the Administrator grows every day. Joomla
+should look for updates and tell you about them. In this chapter you let Joomla do such jobs by itself, at the times
+you choose.</p>
+
+<h2>What you will be able to do</h2>
+<ul>
+	<li>See which tasks Joomla already runs on your site, and when they ran last.</li>
+	<li>Add a task, such as a weekly check-in of forgotten ride reports or the removal of old action logs, and run it
+	once to test it.</li>
+	<li>Choose what starts the tasks: visits to the site, a cron job at the host that calls a link, or a cron job that
+	runs a command.</li>
+</ul>
+
+<h2>Tasks and schedulers</h2>
+<p>A <strong>scheduled task</strong> is a job with a schedule: <em>check in all items that are locked for more than a
+day, every Monday night</em>. You manage tasks in <strong>System</strong>, panel <strong>Manage</strong>,
+<strong>Scheduled Tasks</strong>. Every task has a <em>task type</em>, which comes from a task plugin: Joomla has task
+types for a global check-in, deleting old action logs, rotating log files, purging old session data, update
+notifications, setting the site offline or online, resizing large images, privacy consents and calling an address on
+the web. Extensions can add more types. A new Joomla site already has three tasks: <em>Rotate Logs</em>, <em>Session
+GC</em> and <em>Update Notification</em>.</p>
+<p>A task has a time at which it is due, but Joomla is not a program that runs all the time. It only works when
+something asks it to. So something has to start the <strong>scheduler</strong>, which then runs the tasks that are
+due:</p>
+<ul>
+	<li><strong>The Lazy Scheduler</strong>: visits to the site. While a page loads in a visitor's browser, a small
+	script asks Joomla to run the due tasks. It is on by default and needs nothing, but on a quiet site tasks run
+	late.</li>
+	<li><strong>Web Cron</strong>: a cron job at the host or at an online cron service calls a secret link of the site
+	every few minutes. Tasks run on time, without visitors.</li>
+	<li><strong>The command line</strong>: a cron job on the server of the host runs Joomla's command
+	<em>scheduler:run</em>. No time limits, but your host must allow commands in cron jobs.</li>
+</ul>
+<figure class="screenshot-todo"><figcaption>Diagram: three ways to start the scheduler (a visitor's browser, a cron
+job that calls the Webcron Link, a cron job that runs cli/joomla.php scheduler:run) that all lead to the scheduler of
+Joomla, which runs the due tasks from the list of Scheduled Tasks, each with its task plugin.</figcaption></figure>
+<p>A task runs inside Joomla, so it must finish within the time and memory the server allows. Started from a web
+page, that is often a minute or less. Good task plugins do a part of the work per run and continue at the next
+run.</p>
+
+<h2>The tutorials of this chapter</h2>
+<ul>
+	<li><a href="sm:9.1">9.1 Schedule a task</a></li>
+	<li><a href="sm:9.2">9.2 Choose a scheduler: lazy scheduler, web cron or cron</a></li>
+</ul>
+<p>Tasks with their own tutorial elsewhere in this series: the update notification in
+<a href="sm:3.2">3.2 Automated core updates and update notifications</a>, and the action logs in
+<a href="sm:5.3">5.3 Who did what? The user actions log</a>.</p>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/scheduled-tasks">User Guide: Scheduled Tasks</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>The diagram of the three ways to start the scheduler (see the placeholder).</li>
+		<li>Check that tutorial 3.2 is about the task <em>Joomla! Update Notification</em>, and that 5.3 mentions the
+		task <em>Delete ActionLogs</em>, so the links in this overview fit.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

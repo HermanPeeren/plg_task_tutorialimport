@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>3.1 Update Joomla</title>
+	<meta name="description" content="Update the live club site to a new Joomla version: a backup first, the pre-update check, the update itself and a check afterwards.">
+</head>
+<body>
+<main>
+<h1>3.1 Update Joomla</h1>
+
+<p>On Monday morning the card Notifications says that a new version of Joomla is available. In this tutorial you
+install it on the club site: first a backup, then the update, then a check that the site still works. It takes about
+fifteen minutes, most of it waiting.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sm:2.1">2.1 Make a backup and download it</a></li>
+	<li><a href="sm:3">3 Updates</a>: the difference between a patch, a minor and a major version.</li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the live club site, your Super User account, and a new Joomla version that is available for it: a patch
+release such as 6.2.3 or a minor release such as 6.3.0. Choose a quiet moment, not on a Saturday morning when the ride
+leaders post their reports. For a minor release, you can first do the same on your local copy
+(<a href="sm:2.3">2.3</a>).</p>
+
+<h2>Steps</h2>
+<h3>Before the update</h3>
+<ol>
+	<li>On the Home Dashboard, look at the card <strong>Notifications</strong>. <strong>Result:</strong> A button such as
+	<em>6.2.3 Available - Update now!</em></li>
+	<li>Make a backup and download it, as in <a href="sm:2.1">2.1</a>, with the description <em>Before the update to
+	Joomla 6.2.3</em>.</li>
+	<li>If the card also says <em>Updates are available!</em> for extensions, update those first
+	(<a href="sm:3.3">3.3</a>), unless their makers say to update Joomla first.</li>
+</ol>
+
+<h3>Open Joomla Update</h3>
+<ol>
+	<li>Click the button <em>6.2.3 Available - Update now!</em> (or click <strong>System</strong>, then in the panel
+	<strong>Update</strong> click <strong>Joomla</strong>). <strong>Result:</strong> The page <strong>Joomla
+	Update</strong> opens.</li>
+	<li>For a patch release, you see <em>Update your site to "Joomla! 6.2.3"</em>. Click the link under
+	<strong>Additional Information</strong> to read what the release changes, then go on with <a href="#start">Start the
+	update</a>.</li>
+	<li>For a minor release, you see the <strong>Pre-Update Check for Joomla 6.3.0</strong>. Go on with the next
+	part.</li>
+</ol>
+
+<h3>Read the pre-update check (minor releases)</h3>
+<ol>
+	<li>Click <strong>Required Settings</strong>. <strong>Result:</strong> A list of requirements of the new version,
+	such as the PHP version and the database, each with a green check. A red one means the server is not ready: ask the
+	host to fix it before you update.</li>
+	<li>Click <strong>Recommended Settings</strong>. <strong>Result:</strong> PHP settings that Joomla recommends.
+	Warnings here are common on shared hosting and usually do not stop the update.</li>
+	<li>Click <strong>Extensions</strong>. <strong>Result:</strong> Akeeba Backup and the other extensions you
+	installed, with what their makers say about the new version: <em>No Update Required</em>, <em>Update Required</em>
+	or <em>Update Information Unavailable</em>.</li>
+	<li>Update the extensions under <em>Update Required</em> first (<a href="sm:3.3">3.3</a>). For an extension with
+	<em>Update Information Unavailable</em>, look on the website of its maker whether it works with the new
+	version.</li>
+	<li>If Joomla shows the checkbox <em>Acknowledge the warnings about potentially incompatible extensions and proceed
+	with the update.</em>, tick it once you are sure.</li>
+	<li>Click <strong>Update</strong>. <strong>Result:</strong> The page <em>Update your site to "Joomla! 6.3.0"</em>.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the Pre-Update Check with the tabs Required Settings, Recommended Settings and Extensions</figcaption>
+</figure>
+
+<h3 id="start">Start the update</h3>
+<ol>
+	<li>Tick <em>I'm aware that a backup before any update is highly recommended.</em></li>
+	<li>Click <strong>Start update</strong>. <strong>Result:</strong> A progress bar while Joomla downloads the new
+	version, unpacks it and updates the database. Do not close the page.</li>
+	<li>If Joomla asks you to log in again to finish the update, log in with your Super User account.</li>
+	<li><strong>Result:</strong> The page <strong>Joomla Version Update Status</strong> says <em>Your site has been
+	updated. Your Joomla version is now 6.2.3.</em></li>
+</ol>
+
+<h3>Check the site after the update</h3>
+<ol>
+	<li>Open the front end in a new tab and reload it with <em>Shift</em> held down, so that the browser loads the new
+	files. <strong>Result:</strong> The club site as before: the home page, a ride report, the contact form.</li>
+	<li>In the Administrator, click <strong>System</strong>. <strong>Result:</strong> The System Dashboard. Look for
+	numbers next to the links.</li>
+	<li>In the panel <strong>Maintenance</strong>, click <strong>Database</strong>. <strong>Result:</strong>
+	<em>All database table structures are up to date.</em> If Joomla lists problems instead, tick them and click <strong>Update Structure</strong>
+	in the toolbar.</li>
+	<li>In the panel <strong>Information</strong>, click <strong>Installation Messages</strong> and read the new
+	messages of this version.</li>
+	<li>Click <strong>Home Dashboard</strong>. <strong>Result:</strong> The card <strong>Notifications</strong> says
+	<em>Joomla is up to date.</em></li>
+</ol>
+<p>If something is wrong after the update, look in the log file <em>administrator/logs/joomla_update.php</em> on the
+server: it lists every step of the update. If the site does not work and you cannot fix it, restore the backup you
+made before the update (as in <a href="sb:17.2">17.2</a>, on the host), and ask for help on the Joomla forum.</p>
+
+<h3>View the result</h3>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Information</strong> click <strong>System
+	Information</strong>. <strong>Result:</strong> <strong>Joomla! Version</strong> shows the new version.</li>
+</ol>
+<p>The club site runs the newest Joomla version, and you know that it still works. Do this for every new version;
+for a security release, the same day.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>A tour still has to be made. A Joomla Playground cannot download a real update, so the tour can only show the way
+	without updating. Outline:</p>
+	<ol>
+		<li>Home Dashboard: the card Notifications and the Joomla update button.</li>
+		<li>System Dashboard, panel Update, Joomla: the page Joomla Update (in the Playground it probably says that no
+		update is available, or that it could not check).</li>
+		<li>Options of Joomla Update: Update Channel <em>Default</em> and Minimum Stability <em>Stable</em>.</li>
+		<li>System Dashboard, panel Maintenance, Database: the check after an update.</li>
+		<li>Panel Information, Installation Messages.</li>
+	</ol>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Joomla Update</strong>: the part of the Administrator that downloads and installs a new Joomla version
+	(<strong>System</strong>, panel <strong>Update</strong>, <strong>Joomla</strong>).</li>
+	<li><strong>Pre-update check</strong>: the check of the server and the extensions that Joomla shows before an update
+	to a new minor or major version.</li>
+	<li><strong>A backup first</strong>: the only way back if an update fails.</li>
+	<li><strong>Database structure</strong>: the tables of Joomla, which an update changes; <strong>Update
+	Structure</strong> repairs what an update left undone.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/migration/migration-version-update">User Guide: Version Update</a></li>
+	<li><a href="https://forum.joomla.org/">Joomla forum</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots: Notifications with an update, the page Update your site to "Joomla! ...", the Pre-Update Check,
+		the page Joomla Version Update Status.</li>
+		<li>Check when Joomla 6.2 asks to log in again at the end of an update (the screen <em>Joomla Update is finishing
+		and cleaning up</em>), and what it shows exactly.</li>
+		<li>The internal link to the part <em>Start the update</em> uses <code>href="#start"</code>; check that the
+		importer keeps it.</li>
+		<li>The advice to update extensions before Joomla: check it with the Joomla release team (the User Guide says to
+		fix incompatible extensions first).</li>
+		<li>Make the tour of the outline above, and test it in the Joomla Playground.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>9.2 Choose a scheduler: lazy scheduler, web cron or cron</title>
+	<meta name="description" content="Make the scheduled tasks of the club site run on time, also when nobody visits the site: switch from the Lazy Scheduler to a cron job at the host.">
+	<meta name="tutorial-tour" content="choose-a-scheduler-lazy-scheduler-web-cron-or-cron.json">
+	<meta name="tutorial-tour-steps" content="14">
+</head>
+<body>
+<main>
+<h1>9.2 Choose a scheduler: lazy scheduler, web cron or cron</h1>
+
+<p>In winter the club rides less, and fewer people visit the site. On Monday morning the weekly check-in of
+<a href="sm:9.1">9.1</a> has still not run: it waits for a visitor. In this tutorial you let the host start the tasks
+of the club site every few minutes, so they run on time, with or without visitors.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sm:9.1">9.1 Schedule a task</a></li>
+	<li><a href="sb:17.1">SB 17.1 Choose a host and get a domain</a>: the control panel of the host.</li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the live club site with the tasks of <a href="sm:9.1">9.1</a>, and the control panel of the host. Most
+hosts have cron jobs in their control panel (in cPanel: <strong>Cron Jobs</strong>). If yours has none, you can use an
+online cron service that calls an address of your site every few minutes.</p>
+
+<h2>Steps</h2>
+<h3>How tasks start now: the Lazy Scheduler</h3>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Manage</strong> click <strong>Scheduled
+	Tasks</strong>. If tasks are overdue, a warning says that at least one due task should have already run.</li>
+	<li>Click <strong>Options</strong> in the toolbar. <strong>Result:</strong> The options of Scheduled Tasks, with the
+	tabs <strong>Configure Tasks</strong>, <strong>Lazy Scheduler</strong>, <strong>Web Cron</strong> and
+	<strong>Permissions</strong>.</li>
+	<li>Click the tab <strong>Lazy Scheduler</strong>. <strong>Result:</strong> <strong>Lazy Scheduler</strong> is
+	<em>Enabled</em>, with a <strong>Request Interval (seconds)</strong> of <em>300</em>.</li>
+</ol>
+<p>With the Lazy Scheduler, every page that is opened on the site, in the frontend or in the Administrator, checks
+whether tasks are due. If so, a script in the visitor's browser asks Joomla to run them, and asks again every 300
+seconds as long as the page stays open. No visits, no tasks. That is fine for a busy site and for a site on your own computer, but not for tasks that must run
+at a set time.</p>
+<figure class="image"><img src="images/9.2/lazy-scheduler.png" alt="The options of Scheduled Tasks, tab Lazy Scheduler" width="1280" height="720" loading="lazy">
+<figcaption>Scheduled Tasks: Options, tab Lazy Scheduler.</figcaption></figure>
+
+<h3>Switch on Web Cron</h3>
+<ol>
+	<li>Click the tab <strong>Web Cron</strong>.</li>
+	<li>Set <strong>Web Cron</strong> to <em>Enabled</em>. <strong>Result:</strong> A note says that a key is made when
+	you save.</li>
+	<li>Click <strong>Save</strong>. <strong>Result:</strong> The tab <strong>Web Cron</strong> now shows the
+	<strong>Webcron Link (Base)</strong>, an address of your site that ends with <em>hash=</em> and a long key.</li>
+	<li>Click <strong>Copy</strong> next to the link.</li>
+</ol>
+<p>Anyone who has this link can start the tasks of your site. Keep it private: only paste it into the cron job. If
+it gets out, set <strong>Reset Access Key</strong> to <em>Yes</em> and save: you get a new link, and you put that in
+the cron job.</p>
+<figure class="screenshot-todo"><figcaption>Screenshot: Scheduled Tasks: Options, tab Web Cron, with the Webcron Link
+(Base) and the Copy button (the key blurred)</figcaption></figure>
+
+<h3>Let the host call the link</h3>
+<ol>
+	<li>In the control panel of the host, open <strong>Cron Jobs</strong> (the name differs per host).</li>
+	<li>Add a cron job that runs every five minutes (in cPanel: <em>Once Per Five Minutes</em>), with this command, and
+	the link you copied between the single quotation marks:
+	<pre><code>curl --silent 'https://greenwaycycling.example/...hash=...' &gt; /dev/null</code></pre>
+	</li>
+	<li>Save the cron job.</li>
+	<li>Wait ten minutes, then reload <strong>Scheduled Tasks</strong>. <strong>Result:</strong> No more warning about
+	due tasks, and tasks that were due have a new <strong>Last Run Date</strong>.</li>
+</ol>
+<p>With an online cron service instead of the host, paste the link as the address to call, every five minutes.</p>
+
+<h3>Switch off the Lazy Scheduler</h3>
+<ol>
+	<li>Click <strong>Options</strong> and the tab <strong>Lazy Scheduler</strong>.</li>
+	<li>Set <strong>Lazy Scheduler</strong> to <em>Disabled</em>.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<p>Now only the cron job starts the tasks, and visitors no longer do that work while they read a ride report. Do this
+only when the cron job works: without any scheduler, no task runs.</p>
+
+<h3>Or: a cron job with a command</h3>
+<p>If your host lets you run commands in a cron job, the cron job can start Joomla's scheduler directly, without the
+link and without the time limits of a web page. That is the best choice for long tasks.</p>
+<ol>
+	<li>Add a cron job that runs every five minutes with this command; your host tells you the path to PHP (a version
+	that Joomla 6 supports) and to the site:
+	<pre><code>/usr/bin/php /home/greenway/public_html/cli/joomla.php scheduler:run --all &gt; /dev/null 2&gt;&amp;1</code></pre>
+	</li>
+	<li>In <strong>Scheduled Tasks</strong>, <strong>Options</strong>, set both <strong>Lazy Scheduler</strong> and
+	<strong>Web Cron</strong> to <em>Disabled</em>, and click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<p><em>--all</em> runs all due tasks; without it, every run starts only one. The command runs a task even when the
+previous run of it has not finished, so do not let a cron job run more often than its longest task needs. More about
+the command line in <a href="sm:10.1">10.1</a>.</p>
+
+<h3>View the result</h3>
+<ol>
+	<li>The next morning, open <strong>Scheduled Tasks</strong>. <strong>Result:</strong> The tasks that were due in the
+	night have a <strong>Last Run Date</strong> close to their planned time, for example <em>Check in forgotten ride
+	reports</em> just after 02:00 (UTC).</li>
+	<li>Click <strong>Execution History</strong>. <strong>Result:</strong> The runs of the night, each with
+	<em>Executed</em>.</li>
+</ol>
+<p>The tasks of the club site now run on time: a cron job at the host starts them every five minutes, by calling
+the Webcron Link or by running a command, and the Lazy Scheduler is off.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do the settings of this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser.
+	A Playground has no host and no cron jobs, so the tour shows where you switch the schedulers on and off and where
+	you find the Webcron Link, but nothing calls that link.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Scheduler</strong>: the part of Joomla that runs the tasks that are due, when something starts it.</li>
+	<li><strong>Lazy Scheduler</strong>: visits to the site start the scheduler. On by default; tasks run late on a
+	quiet site.</li>
+	<li><strong>Web Cron</strong>: a cron job or online cron service calls the secret Webcron Link of the site to start
+	the scheduler.</li>
+	<li><strong>Cron job</strong>: a command that the server of the host runs at set times.</li>
+	<li><strong>scheduler:run</strong>: Joomla's command to run due tasks from the command line, without web time
+	limits.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/scheduled-tasks/how-to-choose-a-scheduler">User Guide: How to Choose a Scheduler</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/scheduled-tasks">User Guide: Scheduled Tasks</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots: the tab Web Cron of the options (it shows the link only after a key was saved), and a cron job in a control panel.</li>
+		<li>Test the tour in the Joomla Playground (the blueprint was checked against a local Joomla 6.2.2 copy, not in
+		the Playground itself).</li>
+		<li>Test the curl command and the command line cron job on a real host; the option name <em>Once Per Five
+		Minutes</em> of cPanel is from memory.</li>
+		<li>The User Guide has an article <em>How to Run Scheduled Tasks from the Command Line</em> (alias
+		how-to-run-scheduled-tasks-from-the-command-line); add it under More Information once its URL is known.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>2.2 Back up automatically</title>
+	<meta name="description" content="Let the club site make a backup every week by itself, as a Joomla scheduled task, and keep only the newest backups on the server.">
+</head>
+<body>
+<main>
+<h1>2.2 Back up automatically</h1>
+
+<p>A backup you have to remember is a backup that is sometimes forgotten, especially in the busy weeks of the cycling
+season. In this tutorial you let the club site make a backup every week by itself, in the night from Sunday to
+Monday, after the ride reports of the weekend are in. Old backups are removed automatically, so the server does not
+fill up.</p>
+
+<!--
+	Draft: Akeeba Backup is a third-party extension. Its labels below are written from its documentation
+	and must be checked against the current Akeeba Backup Core for Joomla 6 before publication.
+-->
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sm:2.1">2.1 Make a backup and download it</a></li>
+	<li><a href="sm:9.1">9.1 Schedule a task</a>: how Joomla runs tasks at set times.</li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the live club site with Akeeba Backup Core, and a backup made by hand that works (tutorial 2.1). The
+scheduled tasks of the site must run, also when nobody visits the site at night; see <a href="sm:9.2">9.2 Choose a
+scheduler: lazy scheduler, web cron or cron</a>.</p>
+
+<h2>Steps</h2>
+<h3>Keep only the newest backups</h3>
+<ol>
+	<li>Click <strong>Components &gt; Akeeba Backup</strong>, then <strong>Configuration</strong>.
+	<strong>Result:</strong> The configuration of the <em>Default Backup Profile</em> opens.</li>
+	<li>Go to the part <strong>Quota management</strong> and set:
+		<ul>
+			<li><strong>Enable count quota:</strong> <em>Yes</em></li>
+			<li><strong>Count quota:</strong> <em>4</em></li>
+		</ul>
+	</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<p>From now on, the server keeps the four newest backups, a month of weekly backups. When a fifth backup is made, the
+archive of the oldest one is removed. The copies you downloaded stay where they are.</p>
+
+<h3>Check the task plugin</h3>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Manage</strong> click <strong>Plugins</strong>.</li>
+	<li>Type <em>akeeba</em> in the search field and press Enter. <strong>Result:</strong> The plugins of Akeeba Backup,
+	among them <em>Task - Akeeba Backup</em>.</li>
+	<li>If <em>Task - Akeeba Backup</em> has a grey cross under <strong>Status</strong>, click the cross to enable it.
+	<strong>Result:</strong> A green tick.</li>
+</ol>
+
+<h3>Schedule the backup</h3>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Manage</strong> click <strong>Scheduled
+	Tasks</strong>. <strong>Result:</strong> The list of tasks, with the tasks Joomla made itself, such as <em>Update
+	Notification</em> and <em>Session GC</em>.</li>
+	<li>Click <strong>New</strong>. <strong>Result:</strong> A page with all types of task you can choose from.</li>
+	<li>Click the task type of Akeeba Backup that takes a backup. <strong>Result:</strong> The form <strong>New
+	Task</strong> opens.</li>
+	<li>Fill in:
+		<ul>
+			<li><strong>Title:</strong> <em>Weekly backup</em></li>
+			<li><strong>Execution Rule:</strong> <em>Interval, Days</em></li>
+			<li><strong>Interval in Days:</strong> <em>7</em></li>
+			<li><strong>Execution Time (UTC):</strong> <em>02:00</em> (at night, when few members visit the site)</li>
+		</ul>
+	</li>
+	<li>In the task parameters, choose the backup profile <em>Default Backup Profile</em> and, if there is a field for
+	it, a description such as <em>Weekly backup</em>.</li>
+	<li>Click the tab <strong>Advanced</strong>. Under <strong>Notifications</strong>, check that <strong>Task
+	Failure</strong> and <strong>Fatal Failures/Crashes (Recommended)</strong> are on, so that you get an email when the
+	backup fails.</li>
+	<li>Click <strong>Save &amp; Close</strong>. <strong>Result:</strong> <em>Weekly backup</em> is in the list, with
+	the date of its next run under <strong>Next Run Date</strong>.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the form New Task for the weekly backup, with Execution Rule Interval, Days</figcaption>
+</figure>
+
+<h3>Test it</h3>
+<ol>
+	<li>In the list of scheduled tasks, click <strong>Run Task</strong> in the row of <em>Weekly backup</em>.
+	<strong>Result:</strong> A window <strong>Run Task</strong> shows the progress. A backup takes a few minutes; leave
+	the window open until it says <em>Status: Completed</em>.</li>
+	<li>Close the window. Click <strong>Components &gt; Akeeba Backup</strong>, then <strong>Manage
+	Backups</strong>. <strong>Result:</strong> A new backup at the top of the list.</li>
+</ol>
+<p>Does the run stop with an error about time or memory? Then the host gives a single page too little time for a
+backup. Run the scheduled tasks with web cron or with cron instead of the lazy scheduler (<a href="sm:9.2">9.2</a>), or
+ask the host for more time.</p>
+
+<h3>Keep a copy off the server</h3>
+<p>Akeeba Backup Core stores the automatic backups on the server of the host. That protects you against mistakes and a
+failed update, but not against losing the server. So keep downloading a backup every month as in
+<a href="sm:2.1">2.1</a>. (The paid version of Akeeba Backup can send each backup to remote storage, such as a cloud
+drive, by itself.)</p>
+
+<h3>View the result</h3>
+<ol>
+	<li>Next Monday, click <strong>System</strong>, panel <strong>Manage</strong>, <strong>Scheduled Tasks</strong>.
+	<strong>Result:</strong> <em>Weekly backup</em> ran on Monday night: the date under <strong>Last Run
+	Date</strong> and the next run a week later.</li>
+	<li>In <strong>Manage Backups</strong> of Akeeba Backup, count the backups with files. <strong>Result:</strong> Never
+	more than four.</li>
+</ol>
+<p>The club site now makes a backup every week by itself and keeps the newest four on the server. Your part is to check
+in your weekly check (<a href="sm:1.1">1.1</a>) that it ran, and to download one every month.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>No tour: this uses Akeeba Backup, a third-party extension that is not in a Joomla Playground, and scheduled tasks
+	that run at night on a live site.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Scheduled backup</strong>: a backup made by a scheduled task at a set time, without you.</li>
+	<li><strong>Quota</strong>: the number (or size) of backups the server keeps; older archives are removed
+	automatically.</li>
+	<li><strong>Remote storage</strong>: a place outside the server, such as a cloud drive, where backups are sent
+	automatically or by hand.</li>
+	<li><strong>Task notification</strong>: the email Joomla sends when a scheduled task fails.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/system/system-backup">User Guide: Backup</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/scheduled-tasks/how-to-schedule-a-task">User Guide: How to Schedule a Task</a></li>
+	<li><a href="https://www.akeeba.com/documentation.html">Akeeba Backup documentation</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Check that Akeeba Backup Core (not only the paid version) has the Joomla scheduled task (plugin <em>Task -
+		Akeeba Backup</em>), the exact name of its task type and its task parameters.</li>
+		<li>Check that the quota settings (<strong>Quota management</strong>, <strong>Enable count quota</strong>,
+		<strong>Count quota</strong>) are in Akeeba Backup Core and their exact labels.</li>
+		<li>Check whether a backup started by the lazy scheduler (in the request of a visitor) works on a typical shared
+		host, and what Akeeba recommends: its own command line command for cron could be the better advice (link to
+		chapter 10).</li>
+		<li>Screenshots: Quota management in the Akeeba configuration, the form New Task, the Run Task window.</li>
+		<li>Akeeba Backup is a third-party extension: confirm with the documentation team that a tutorial may name it, and
+		that mentioning its paid version is acceptable.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

@@ -98,6 +98,7 @@ jobs:
                 "plugins/task/tutorialimport/forms/import.xml",
                 "plugins/task/tutorialimport/language/en-GB/plg_task_tutorialimport.ini",
                 "media/plg_task_tutorialimport/series/site-building/series.json",
+                "media/plg_task_tutorialimport/series/site-maintenance/series.json",
             ] as $required) {
                 if (!in_array($required, $names, true)) {
                     fwrite(STDERR, "Package has no {$required}.\n");

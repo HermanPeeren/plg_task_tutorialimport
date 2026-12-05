@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>5.4 Mail all members</title>
+	<meta name="description" content="Send the summer programme to all members of the club site in one email, and a separate message to the ride leaders only.">
+	<meta name="tutorial-tour" content="mail-all-members.json">
+	<meta name="tutorial-tour-steps" content="13">
+</head>
+<body>
+<main>
+<h1>5.4 Mail all members</h1>
+
+<p>The summer programme of the club is ready, and the secretary wants every member to have it before the first ride.
+All members have an account on the club site, so the site already knows their email addresses. In this tutorial you
+send one email to all members, with the club's name in the subject and a short footer, and then a message to the ride
+leaders only.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:11.2">Site Building 11.2 A members-only area</a>: members who log in, in the group
+	<em>Registered</em>.</li>
+	<li><a href="sb:17.4">Site Building 17.4 After going live</a>: the live site sends mail through the club's mail
+	server.</li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the club site with a few members in <em>Registered</em> and the group <em>Ride Leaders</em>
+(<a href="sb:11.3">Site Building 11.3</a>). Try this tutorial on the local copy first, with the mail catcher of
+<a href="sb:4.3">Site Building 4.3</a>: then you see the emails without sending anything to real members.</p>
+
+<h2>Steps</h2>
+<h3>The club's name in every mass mail</h3>
+<ol>
+	<li>Click <strong>Users &gt; Manage</strong>, then <strong>Options</strong>, then the tab <strong>Mass Mail
+	Users</strong>.</li>
+	<li>Fill in:
+		<ul>
+			<li><strong>Subject Prefix:</strong> <em>[Greenway Cycling Club]</em></li>
+			<li><strong>Mailbody Suffix:</strong> <em>You receive this email because you are a member of the Greenway
+			Cycling Club. Questions? Mail the secretary: secretary@greenwaycycling.example</em></li>
+		</ul>
+	</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<p>The prefix and the suffix are added to every mass mail. The mail is sent from the address in the Global
+Configuration, so the footer tells members where to send a reply.</p>
+
+<h3>Write the email to all members</h3>
+<ol>
+	<li>Click <strong>Users &gt; Mass Mail Users</strong>. <strong>Result:</strong> The page <strong>Mass Mail
+	Users</strong>, with the prefix in front of the subject field and the suffix under the message.</li>
+	<li>Fill in:
+		<ul>
+			<li><strong>Subject:</strong> <em>Summer programme</em></li>
+			<li><strong>Message:</strong> <em>Dear members, the summer programme is online in the members' area: every
+			Sunday morning a ride at an easy pace, and on Wednesday evening the fast group. See you on the bike!</em></li>
+		</ul>
+	</li>
+	<li>On the right, set:
+		<ul>
+			<li><strong>Mail to Child User Groups:</strong> ticked</li>
+			<li><strong>Send in HTML Mode:</strong> not ticked</li>
+			<li><strong>Send to Blocked Users:</strong> not ticked</li>
+			<li><strong>Recipients as BCC:</strong> ticked (already set)</li>
+			<li><strong>Group:</strong> <em>Registered</em></li>
+		</ul>
+	</li>
+	<li>Click <strong>Send Email</strong>. <strong>Result:</strong> <em>Email sent to ... users.</em></li>
+</ol>
+<p>With <strong>Mail to Child User Groups</strong>, the mail also goes to the groups under <em>Registered</em>, such as
+<em>Ride Leaders</em>. With <strong>Recipients as BCC</strong>, nobody sees the addresses of the other members: always
+leave it ticked.</p>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: Mass Mail Users with the subject prefix, the message, the mailbody suffix and the options on
+	the right</figcaption>
+</figure>
+
+<h3>A message for the ride leaders only</h3>
+<ol>
+	<li>Click <strong>Users &gt; Mass Mail Users</strong> again.</li>
+	<li>Fill in <strong>Subject:</strong> <em>Ride leaders' meeting</em> and a short <strong>Message</strong>.</li>
+	<li>Choose <strong>Group:</strong> <em>Ride Leaders</em> and untick <strong>Mail to Child User Groups</strong>.</li>
+	<li>Click <strong>Send Email</strong>. <strong>Result:</strong> Only the ride leaders get the message.</li>
+</ol>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open the mail catcher (or, on the live site, the mailbox of a test member). <strong>Result:</strong> The email
+	<em>[Greenway Cycling Club] Summer programme</em>, with the footer under the message. The recipients are not
+	visible.</li>
+	<li>Click <strong>Users &gt; User Actions Log</strong> (<a href="sm:5.3">5.3</a>). <strong>Result:</strong> Nothing
+	about the mass mail: keep your own note of what you sent and when.</li>
+</ol>
+<p>All members of the club got the summer programme in one go, with the club's name in the subject and a footer that
+explains why they got it. The ride leaders got their own message.</p>
+<p>Mass mail is meant for a few dozen members and for club business. Many hosts limit the number of emails per hour,
+and Joomla sends the mail in one go while you wait. For a newsletter with hundreds of readers, sign-up and sign-off,
+use a newsletter extension or service, and ask for consent first (<a href="sb:16.1">Site Building 16.1</a>).</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser. The Playground
+	cannot send mail, so the tour stops just before <strong>Send Email</strong>.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Mass Mail Users</strong>: one email to all users of a user group, sent through the mail settings of the
+	site.</li>
+	<li><strong>User groups as mailing lists</strong>: the group decides who gets the mail; with <em>Mail to Child User
+	Groups</em> also the groups under it.</li>
+	<li><strong>Subject prefix and mailbody suffix</strong>: fixed texts in front of the subject and under the message of
+	every mass mail.</li>
+	<li><strong>BCC</strong>: blind copies, so that members do not see each other's email addresses.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/mail-templates/mass-mail-users">User Guide: Mass Mail Users</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshot of Mass Mail Users with the prefix, suffix and options.</li>
+		<li>Screenshot of the email in the mail catcher.</li>
+		<li>Check how many members a mass mail can reach before hosts or PHP time-outs become a problem; maybe mention
+		<em>Disable Mass Mail</em> in the Global Configuration.</li>
+		<li>The layout of the mass mail can be changed in <strong>System &gt; Mail Templates</strong> (<em>Users: Mass Mail
+		Users</em>); decide whether that belongs here.</li>
+		<li>Test the tour in the Joomla Playground.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

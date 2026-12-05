@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>Site Maintenance</title>
+	<meta name="description" content="Keep a live Joomla site safe, up to date and working: the Greenway Cycling Club site after going live, and a maintenance routine for every week, month and year.">
+</head>
+<body>
+<main>
+<h1>Site Maintenance</h1>
+
+<p>A website is never finished. At the end of the Site Building series the website of the <em>Greenway Cycling
+Club</em> went live on a host. Members log in, ride leaders write their ride reports, and visitors find the next rides.
+From now on the site has to keep working, every week, also when nobody looks at the Administrator.</p>
+<p>In this series you take care of that live site. You make backups and test them, you install updates, you keep the
+site secure, you help members who cannot log in, and you find out what is wrong when the site shows an error. Every
+tutorial uses the same club site, so you can do each step on your own site as well.</p>
+
+<h2>Where this series starts</h2>
+<p>This series starts where <a href="sb:17">17 Going live</a> of the Site Building series ends:</p>
+<ul>
+	<li>The club site runs on a host, at its own domain, for example <code>https://greenwaycycling.example</code>.</li>
+	<li>You still have the local copy on your own computer, at <code>http://localhost/greenway</code>. You use it to
+	test things before you do them on the live site.</li>
+	<li>Akeeba Backup is installed on the site: you installed it in <a href="sb:8.1">8.1 Install an extension</a> and
+	used it to move the site in <a href="sb:17.2">17.2 Move your local site to the host with Akeeba Backup</a>.</li>
+	<li>The site has members, ride leaders who write ride reports in their own category, a contact form, and you as
+	Super User.</li>
+</ul>
+<p>If you built your site in another way, you can still follow along: you need a Joomla site on a host, a Super User
+account and a local server on your computer (<a href="sb:2">2 A web server on your own computer</a>).</p>
+
+<h2>The chapters</h2>
+<p>Do the first three chapters in this order: a routine, backups and updates are what every live site needs. The other
+chapters you can do when you need them.</p>
+<ol start="1">
+	<li><a href="sm:1">A maintenance routine</a>: what to check every week, and a spring cleaning of the site.</li>
+	<li><a href="sm:2">Backups</a>: make a backup, make it automatically, and restore it on your own computer.</li>
+	<li><a href="sm:3">Updates</a>: update Joomla and extensions, and prepare for a new major version.</li>
+	<li><a href="sm:4">Security</a>: best practices, HTTP headers, strong logins, and what to do when the site is
+	hacked.</li>
+	<li><a href="sm:5">Users</a>: help a member, recover a lost Super User password, the user actions log, mail to all
+	members, privacy requests.</li>
+	<li><a href="sm:6">Site health and problems</a>: check the health of the site and solve errors.</li>
+	<li><a href="sm:7">Performance</a>: cache, measuring the site, accessibility, broken links.</li>
+	<li><a href="sm:8">Search engines after going live</a>: a search console, the search index and the sitemap.</li>
+	<li><a href="sm:9">Scheduled tasks</a>: let Joomla do work by itself, at set times.</li>
+	<li><a href="sm:10">The command line</a>: maintenance with commands, for hosts that give you SSH access.</li>
+</ol>
+
+<h2>The maintenance routine</h2>
+<p>This is the routine for the club site. It is a starting point: a busy site needs more, a small site can do with
+less. The links lead to the tutorial that shows how.</p>
+
+<h3>As soon as it happens</h3>
+<ul>
+	<li>A <strong>security release</strong> of Joomla or of an extension you use: update the same day
+	(<a href="sm:3.1">3.1</a>, <a href="sm:3.3">3.3</a>). Make a backup first.</li>
+	<li>The site shows an <strong>error</strong>, or members cannot log in: see <a href="sm:6.2">6.2</a> and
+	<a href="sm:5.1">5.1</a>.</li>
+	<li>You think the site is <strong>hacked</strong>: see <a href="sm:4.4">4.4</a>.</li>
+</ul>
+
+<h3>Every week (ten minutes)</h3>
+<ul>
+	<li>Look at the <strong>Notifications</strong> on the Home Dashboard: is Joomla up to date, are the extensions up
+	to date? (<a href="sm:1.1">1.1</a>)</li>
+	<li>Install the waiting updates, after a backup (<a href="sm:3.1">3.1</a>, <a href="sm:3.3">3.3</a>).</li>
+	<li>Read new <strong>Installation Messages</strong> and look at the numbers on the System Dashboard
+	(<a href="sm:1.1">1.1</a>).</li>
+	<li>Check in items that are still locked (<strong>Global Check-in</strong>) and look through the <strong>User
+	Actions Log</strong> (<a href="sm:1.1">1.1</a>).</li>
+	<li>Check that the automatic backup has run (<a href="sm:2.2">2.2</a>).</li>
+	<li>Look at the front end: home page, a ride report, the contact form.</li>
+</ul>
+
+<h3>Every month</h3>
+<ul>
+	<li>Download a backup and keep it somewhere else than on the host (<a href="sm:2.1">2.1</a>).</li>
+	<li>Check that the scheduled tasks have run (<a href="sm:9.1">9.1</a>).</li>
+	<li>Check the health of the site and the error logs (<a href="sm:6.1">6.1</a>).</li>
+	<li>Look for broken links and pages that are not found (<a href="sm:7.4">7.4</a>), and at the search console
+	(<a href="sm:8.1">8.1</a>).</li>
+	<li>Check who has access to the backend, and remove accounts of people who left
+	(<a href="sm:4.3">4.3</a>, <a href="sm:5.1">5.1</a>).</li>
+</ul>
+
+<h3>Every three to six months</h3>
+<ul>
+	<li>Restore a backup on your own computer, to know for sure that it works (<a href="sm:2.3">2.3</a>).</li>
+	<li>A spring cleaning: empty the trash, remove old versions and extensions you do not use
+	(<a href="sm:1.2">1.2</a>).</li>
+	<li>When a new minor version of Joomla comes out (6.2, 6.3, ...): read what is new and check the pre-update check
+	before you update (<a href="sm:3.1">3.1</a>).</li>
+</ul>
+
+<h3>Every year</h3>
+<ul>
+	<li>Check that the domain name, the hosting plan and the certificate are renewed in time.</li>
+	<li>Check which PHP version the host gives the site, and whether that version is still supported
+	(<a href="sm:6.1">6.1</a>).</li>
+	<li>Go through the security best practices again (<a href="sm:4.1">4.1</a>).</li>
+	<li>Check that every extension you use is still maintained, and that the privacy policy is still right
+	(<a href="sb:16">16 Privacy</a>).</li>
+	<li>When a new major version of Joomla is coming: plan the upgrade and test it on a copy
+	(<a href="sm:3.4">3.4</a>).</li>
+</ul>
+
+<h2>What you need</h2>
+<ul>
+	<li>The live club site and a Super User account on it.</li>
+	<li>Access to the control panel of the host, and FTP or the file manager of the host.</li>
+	<li>Your local server, for testing and for restoring backups (<a href="sb:2">2 A web server on your own
+	computer</a>).</li>
+</ul>
+
+<h2>Site Maintenance and the other series</h2>
+<ul>
+	<li><strong>Site Building</strong> is for the person who builds the site; this series is for the person who looks
+	after it. Often that is the same person. See <a href="sb:0">Site Building</a>.</li>
+	<li><strong>Content Management</strong> is for everyone who writes and manages the content. Some maintenance work,
+	such as deleting and archiving articles, is explained there: see <a href="cm:5">5 Delete, Archive and Filter
+	Articles</a> and <a href="cm:7.5">7.5 Locking an Article</a>.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/tutorials/content-management/introduction">Tutorials: Content Management</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/system/system-top-10-stupidest-administrator-tricks">User Guide: Top 10 Stupid Tricks</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/system/system-backup">User Guide: Backup</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/migration/migration-version-update">User Guide: Version Update</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>The routine is a proposal: check it with experienced site maintainers (is weekly realistic for a small club
+		site, is monthly enough for downloading a backup?).</li>
+		<li>The links in the routine point to tutorials of this series that are still drafts; check the numbers when the
+		series is final.</li>
+		<li>The titles of the cm: links (5 Delete, Archive and Filter Articles, 7.5 Locking an Article) are taken from the
+		link aliases; check them against the published Content Management series.</li>
+		<li>An illustration of the routine (a calendar with weekly, monthly and yearly jobs) would help.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

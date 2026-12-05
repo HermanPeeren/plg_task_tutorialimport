@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Yepr\Plugin\Task\TutorialImport\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
+use Yepr\Plugin\Task\TutorialImport\Run\ImportFactory;
 use Yepr\Plugin\Task\TutorialImport\Series\SeriesReader;
 
 /**
@@ -62,11 +63,22 @@ final class PackageTest extends TestCase
         }
     }
 
-    public function testTheBundledSeriesCanBeRead(): void
+    public function testEveryBundledSeriesCanBeRead(): void
     {
-        $series = (new SeriesReader())->read(self::SRC . '/media/plg_task_tutorialimport/series/site-building');
+        foreach (ImportFactory::BUNDLED as $name => $folder) {
+            $series = (new SeriesReader())->read(self::SRC . '/' . $folder);
 
-        self::assertSame('Site Building', $series->title);
-        self::assertGreaterThan(10, \count($series->items));
+            self::assertSame($name, $series->alias);
+            self::assertGreaterThan(10, \count($series->items));
+        }
+    }
+
+    public function testTheFormOffersEveryBundledSeries(): void
+    {
+        $form = (string) file_get_contents(self::PLUGIN . '/forms/import.xml');
+
+        foreach (array_keys(ImportFactory::BUNDLED) as $name) {
+            self::assertStringContainsString(\sprintf('<option value="%s">', $name), $form);
+        }
     }
 }

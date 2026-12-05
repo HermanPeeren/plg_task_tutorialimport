@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>3.2 Automated core updates and update notifications</title>
+	<meta name="description" content="Let the live club site install new Joomla versions by itself, choose who gets the emails about it, and set up the update notification email.">
+</head>
+<body>
+<main>
+<h1>3.2 Automated core updates and update notifications</h1>
+
+<p>You check the club site every week, but a security release does not wait for Monday. In this tutorial you let the
+site install new Joomla versions by itself, and you make sure that the right people get an email: when an update has
+been installed, when it failed, and when a new version is waiting.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sm:3.1">3.1 Update Joomla</a>: you know what an update does and how to check the site afterwards.</li>
+	<li><a href="sb:17.4">17.4 After going live</a>: the site sends mail through the club's mail server.</li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the live club site, reachable from the internet at its own domain. Automated updates do not work on your
+local copy: the update service of Joomla must be able to reach the site. The site must be able to send mail, and your
+own account must have <strong>Receive System Emails</strong> set to <em>Yes</em> (<strong>Users &gt; Manage</strong>,
+your account, tab <strong>Account Details</strong>).</p>
+
+<h2>Steps</h2>
+<h3>Switch on automated updates</h3>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Update</strong> click <strong>Joomla</strong>.
+	<strong>Result:</strong> The page <strong>Joomla Update</strong>.</li>
+	<li>Click <strong>Options</strong> in the toolbar. <strong>Result:</strong> The page <strong>Joomla Update:
+	Options</strong> opens on the tab <strong>Update Source</strong>.</li>
+	<li>Check that <strong>Update Channel</strong> is <em>Default</em> and <strong>Minimum Stability</strong> is
+	<em>Stable</em>. Automated updates only work with these settings.</li>
+	<li>Click the tab <strong>Automated Updates</strong> and set:
+		<ul>
+			<li><strong>Automated Update:</strong> <em>Yes</em></li>
+			<li><strong>Send Email to User Groups:</strong> <em>Super Users</em></li>
+		</ul>
+	</li>
+	<li>Click <strong>Save &amp; Close</strong>. <strong>Result:</strong> <em>Registered to automated update
+	service.</em> Joomla has registered the site at the automated update service of the Joomla project.</li>
+</ol>
+<p>If Joomla says that <em>The automated update service is unavailable for your site as it's not accessible from the
+internet.</em>, the service could not reach the site. Check that the site is online (<strong>Site Offline</strong>:
+<em>No</em>) and not behind a password.</p>
+<p>Registering sends the address of the site and the versions of PHP, the database and Joomla to the Joomla project.
+You can also switch automated updates on with the button <strong>Activate Automated Updates</strong> in the
+installation message <em>Automated Joomla Updates</em>.</p>
+<figure class="image"><img src="images/3.2/joomla-update-options.png" alt="The options of Joomla Update, tab Automated Updates" width="1280" height="720" loading="lazy">
+<figcaption>Joomla Update: Options, tab Automated Updates.</figcaption></figure>
+
+<h3>Choose who gets the update notification</h3>
+<p>Next to the automated updates, a scheduled task checks once a day whether there is a new Joomla version, and sends
+an email if there is. That is useful when automated updates are off, or when an update needs you, such as a new minor
+version with a pre-update check.</p>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Manage</strong> click <strong>Scheduled
+	Tasks</strong>. <strong>Result:</strong> The list of tasks, with <em>Update Notification</em>.</li>
+	<li>Click <em>Update Notification</em>. <strong>Result:</strong> The task opens. Under <strong>Execution
+	Rule</strong> it runs every 24 hours.</li>
+	<li>In the task parameters, type your own email address in <strong>Super User Emails</strong>. Without an address
+	all Super Users get the email; with one, only that Super User does. Leave <strong>Email Language</strong> on
+	<em>Auto</em>.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<p>The text of the email is a mail template: <strong>System</strong>, panel <strong>Templates</strong>,
+<strong>Mail Templates</strong>, <em>Joomla: Update Notification</em>. You can change it there, for example to add a
+line for the board of the club.</p>
+
+<h3>The plugins behind it</h3>
+<p>Each of these features is a plugin, in <strong>System</strong>, panel <strong>Manage</strong>,
+<strong>Plugins</strong>. Leave them enabled:</p>
+<ul>
+	<li><em>Task - Joomla! Update Notification</em>: the task that sends the email about a new version.</li>
+	<li><em>Quick Icon - Joomla! Update Notification</em>: the update button in the card Notifications.</li>
+	<li><em>Quick Icon - Joomla! Automated Update Status Notification</em>: the status of the automated updates in the
+	card Notifications.</li>
+</ul>
+
+<h3>View the result</h3>
+<ol>
+	<li>Click <strong>Home Dashboard</strong>. <strong>Result:</strong> The card <strong>Notifications</strong> says
+	<em>Automated Updates are enabled.</em></li>
+	<li>Click <strong>System</strong>, panel <strong>Manage</strong>, <strong>Scheduled Tasks</strong>.
+	<strong>Result:</strong> <em>Update Notification</em> with its last and next run.</li>
+	<li>When the next Joomla version comes out, check your mail. <strong>Result:</strong> An email <em>Automated Joomla
+	Update Succeeded</em>, or, when something went wrong, <em>Automated Joomla Update Failed</em>.</li>
+</ol>
+<p>The club site now installs new Joomla versions by itself and tells you about it. You still check the site after an
+update (as in <a href="sm:3.1">3.1</a>), you still make backups, and extensions you still update yourself
+(<a href="sm:3.3">3.3</a>).</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>A tour still has to be made. A Joomla Playground cannot be reached from the internet and cannot send mail, so
+	the tour can only show where the settings are. Outline:</p>
+	<ol>
+		<li>System Dashboard, panel Update, Joomla, Options: the tabs Update Source and Automated Updates (without
+		saving Automated Update <em>Yes</em>).</li>
+		<li>System Dashboard, panel Manage, Scheduled Tasks: the task Update Notification and the field Super User
+		Emails.</li>
+		<li>System Dashboard, panel Templates, Mail Templates: the template Joomla: Update Notification.</li>
+		<li>System Dashboard, panel Manage, Plugins: search <em>update notification</em>.</li>
+	</ol>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Automated core updates</strong>: Joomla updates itself, triggered by the automated update service of
+	the Joomla project; only for sites that can be reached from the internet.</li>
+	<li><strong>Update notification email</strong>: the email of the scheduled task <em>Update Notification</em> when a
+	new Joomla version is available.</li>
+	<li><strong>The plugins behind them</strong>: a task plugin for the email and quick icon plugins for the card
+	Notifications.</li>
+	<li><strong>Mail template</strong>: the text of an email that Joomla sends, which you can change.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/plugins/plugins-plugin-joomla-update-notification">User Guide: Joomla! Update Notification</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/migration/migration-version-update">User Guide: Version Update</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Check which updates the automated update service installs (patch releases only, or also minor releases) and
+		describe it in one sentence.</li>
+		<li>Check on a live site what happens after <strong>Save &amp; Close</strong> with Automated Update <em>Yes</em>
+		(the message, and whether the status in Notifications changes at once).</li>
+		<li>Check where the task parameters of Update Notification are shown (a tab <strong>Task Parameters</strong>?) and
+		the exact labels.</li>
+		<li>The plugin names differ between the language files (<em>Quick Icon - Joomla Update Notification</em> in the
+		.ini, <em>Quick Icon - Joomla! Update Notification</em> in the .sys.ini); check which one the list of plugins
+		shows.</li>
+		<li>Screenshots: the task Update Notification; Notifications with
+		Automated Updates are enabled.</li>
+		<li>Make the tour of the outline above, and test it in the Joomla Playground.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

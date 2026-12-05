@@ -7,7 +7,7 @@ This review is a **release step**: before a version is tagged, go through the ch
 that can be checked automatically are tested in `tests/Unit/Page/PageConverterTest.php` and
 `tests/Unit/Run/ImportFactoryTest.php` (part of `composer test`, so of CI).
 
-Last full review: 0.1.0, 2026-12-05.
+Last full review: 0.2.0, 2026-12-05.
 
 ## What is input here
 
@@ -25,12 +25,13 @@ scheduler or Run Test.
 
 | Input | Filtered / validated | Where |
 |---|---|---|
+| series | one of the bundled series in `ImportFactory::BUNDLED`, or `custom`; anything else is refused | `ImportFactory::folder()` |
 | series folder | must be an existing folder inside the site (realpath, then a prefix check) | `ImportFactory::insideSite()` |
 | menu type | `[A-Za-z0-9_-]{1,24}` | `ImportFactory::settings()` |
 | module positions | `[A-Za-z0-9_-]*` | `ImportFactory::settings()` |
 | language | `*` or a tag like `en-GB` | `ImportFactory`, `SeriesReader` |
 | ids, state, budget | `(int)`, clamped | `ImportFactory::settings()` |
-| series.json | JSON with depth limit; numbers, aliases and languages by pattern; page paths relative, without `..`, `\` or `:` | `SeriesReader` |
+| series.json | JSON with depth limit; numbers, aliases and languages by pattern; `related` prefixes `[a-z]+` pointing to an alias by pattern; page paths relative, without `..`, `\` or `:` | `SeriesReader` |
 | image paths in pages | `images/<path>.<png,jpg,gif,webp,svg>` without `..`; copied only under `images/tutorials/<series alias>/` | `PageConverter::moveImages()` |
 | tour file name | `[a-z0-9-]+\.json` | `PageConverter::fillTour()` |
 

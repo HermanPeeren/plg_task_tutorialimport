@@ -3,7 +3,8 @@
 /**
  * Create (or update) a "Tutorials: import a series" task on a local MySQL site.
  *
- *   php tools/add-import-task.php                                  # the bundled series, into ./joomla
+ *   php tools/add-import-task.php                                  # Site Building, into ./joomla
+ *   php tools/add-import-task.php '{"series":"site-maintenance"}' "Import Site Maintenance tutorials"
  *   php tools/add-import-task.php '{"series_folder":"tmp/test-series"}' "Import test series"
  *
  * The first argument holds the task's parameters as JSON (merged over the defaults), the
@@ -19,6 +20,7 @@ $root   = \dirname(__DIR__);
 $site   = $root . '/joomla';
 $title  = $argv[2] ?? 'Import Site Building tutorials';
 $params = [
+    'series'            => 'site-building',
     'series_folder'     => '',
     'parent_category'   => 0,
     'parent_menuitem'   => 0,
@@ -40,7 +42,14 @@ if (isset($argv[1])) {
         exit(1);
     }
 
-    $params = \is_array($given) ? $given + $params : $params;
+    if (\is_array($given)) {
+        // A folder without a chosen series means a series of your own.
+        if (($given['series_folder'] ?? '') !== '' && !isset($given['series'])) {
+            $given['series'] = 'custom';
+        }
+
+        $params = $given + $params;
+    }
 }
 
 $configuration = $site . '/configuration.php';

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>4 Security</title>
+	<meta name="description" content="Keep the live club site safe: check it against the best practices, send security headers, make every backend login strong, and know what to do when it is hacked.">
+</head>
+<body>
+<main>
+<h1>4 Security</h1>
+
+<p>The Greenway Cycling Club site is live. Members log in, ride leaders write their reports in the backend, and the
+site stores names and email addresses. That makes it worth something, also to people who are not members of the club.
+Most attacks on websites are not aimed at one club: they are automatic, and they try the same weak spots on thousands
+of sites at once.</p>
+
+<p>In this chapter you close those weak spots, and you learn what to do if the club site is hacked after all.</p>
+
+<h2>What you can do after this chapter</h2>
+<ul>
+	<li>Check the club site against a list of security best practices: Super Users, the username <em>admin</em>, error
+	messages, debug information and file permissions.</li>
+	<li>Let the site send HTTP security headers, so browsers protect your visitors against a few common attacks.</li>
+	<li>Make sure that everyone who can log in to the backend has a strong password and a second login step.</li>
+	<li>Act calmly and in the right order when the site is hacked.</li>
+</ul>
+
+<h2>The ideas behind it</h2>
+<ul>
+	<li><strong>Updates first.</strong> Most hacked Joomla sites run an old version of Joomla or of an extension with a
+	known hole. Nothing in this chapter helps as much as installing updates soon after they come out: see
+	<a href="sm:3">3 Updates</a>.</li>
+	<li><strong>Least privilege.</strong> Every user gets only the permissions they need. A ride leader who writes
+	reports does not need to be a Super User; a member who only reads does not need the backend at all. Every account
+	with more power is one more account to steal.</li>
+	<li><strong>Strong logins.</strong> Accounts with access to the backend are the keys of the site. A long password
+	and a second step (a code from an app, or a passkey) stop most attempts to break in.</li>
+	<li><strong>Layers.</strong> No single measure is enough. Security headers, file permissions, hidden error messages
+	and backups each stop a different attack, or limit the damage when another layer fails.</li>
+	<li><strong>Keep an eye on the site.</strong> The User Actions Log (<a href="sm:5.3">5.3</a>), the list of users
+	and the weekly check (<a href="sm:1.1">1.1</a>) show you early when something is wrong.</li>
+</ul>
+<figure class="screenshot-todo">
+	<figcaption>Diagram: the layers that protect the club site, from the outside in: the host (HTTPS, server), the
+	security headers, the logins (passwords, multi-factor authentication), the permissions of the user groups, and up
+	to date software, with backups underneath everything.</figcaption>
+</figure>
+
+<h2>Tutorials in this chapter</h2>
+<ul>
+	<li><a href="sm:4.1">4.1 Check your site against the security best practices</a>: Super Users, the admin username,
+	error reporting, file permissions and <em>.htaccess</em>.</li>
+	<li><a href="sm:4.2">4.2 HTTP headers</a>: the plugin <em>System - HTTP Headers</em>, with HSTS, X-Frame-Options
+	and a Content Security Policy.</li>
+	<li><a href="sm:4.3">4.3 Strong logins for everyone with backend access</a>: password rules, enforced multi-factor
+	authentication and passkeys for every backend user.</li>
+	<li><a href="sm:4.4">4.4 Your site is hacked: what now?</a>: a how-to guide for the day it happens.</li>
+</ul>
+<p>Before you start, make sure Joomla and the extensions are up to date: see <a href="sm:3">3 Updates</a>. Safer
+logins were introduced in <a href="sb:11.5">Site Building 11.5 Safer logins: multi-factor and passkeys</a>.</p>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/security">User Guide: Security</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/security/security-best-practices">User Guide: Best Practices</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Diagram of the layers of security around the club site.</li>
+		<li>Check the titles of the chapters and tutorials in the links (3, 1.1, 5.3) once those pages are written.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

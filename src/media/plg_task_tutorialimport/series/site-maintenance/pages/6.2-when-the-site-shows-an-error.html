@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>6.2 When the site shows an error</title>
+	<meta name="description" content="Find the cause of an error on the club site with Debug System, Error Reporting and the log files, remove it, and switch the debug settings off again.">
+	<meta name="tutorial-tour" content="when-the-site-shows-an-error.json">
+	<meta name="tutorial-tour-steps" content="27">
+</head>
+<body>
+<main>
+<h1>6.2 When the site shows an error</h1>
+
+<p>A member writes that the ride reports no longer open: she only gets an error page. The message on that page
+is short and does not tell you where the problem is. In this tutorial you let Joomla show the details of the error,
+you find them in a log file as well, you remove the cause, and you hide the details again.</p>
+<p>So that you can repeat it, you make the error yourself, on the local copy of the club site: a template override
+of the article page that calls something that does not exist. It is the kind of error you get when an extension is
+removed but a piece of code that uses it stays behind.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sm:6.1">6.1 Check the health of your site</a></li>
+	<li><a href="sb:7.6">SB 7.6 Change the output: a template override</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>Do this tutorial on the local copy of the club site, <em>http://localhost/greenway</em>, not on the live site.
+You need the ride report <em>Spring Ride along the River</em> in the category <em>Ride Reports</em>, and a menu
+item that shows the ride reports.</p>
+<p>Make the error:</p>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Templates</strong> click <strong>Site
+	Templates</strong>.</li>
+	<li>Click <strong>Cassiopeia Details and Files</strong>.</li>
+	<li>Click the tab <strong>Create Overrides</strong>. In the column <strong>Components</strong>, click
+	<strong>com_content</strong>, then <strong>article</strong>. <strong>Result:</strong> The message <em>Override created in</em>,
+	followed by the folder <em>/templates/cassiopeia/html/com_content/article</em>.</li>
+	<li>Click the tab <strong>Editor</strong>. In the folder tree, click <strong>html</strong>, <strong>com_content</strong>,
+	<strong>article</strong> and then the file <strong>default.php</strong>.</li>
+	<li>Find the line <code>defined('_JEXEC') or die;</code> near the top. Under it, add this line:
+	<pre><code>echo greenway_ride_map($this-&gt;item);</code></pre></li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<p>If your site uses a child template of Cassiopeia (<a href="sb:7.5">SB 7.5</a>), make the override in the child
+template instead.</p>
+
+<h2>Steps</h2>
+<h3>See the problem as a visitor sees it</h3>
+<ol>
+	<li>Open the site and click <strong>Rides</strong>, then the ride report <em>Spring Ride along the River</em>.
+	<strong>Result:</strong> An error page in the layout of the site, with the message <em>Call to undefined function
+	greenway_ride_map()</em>. It does not say where the error happened.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the error page of Cassiopeia with the message Call to undefined function
+	greenway_ride_map()</figcaption>
+</figure>
+
+<h3>Show the details of the error</h3>
+<ol>
+	<li>In the Administrator, click <strong>System</strong>, then in the panel <strong>Setup</strong> click
+	<strong>Global Configuration</strong>.</li>
+	<li>Click the tab <strong>System</strong>. In the part <strong>Debug</strong>, set <strong>Debug System</strong> to
+	<em>Yes</em>.</li>
+	<li>Click the tab <strong>Server</strong>. Set <strong>Error Reporting</strong> to <em>Maximum</em>.</li>
+	<li>Click the tab <strong>Logging</strong>. Set <strong>Log Almost Everything</strong> to <em>Yes</em>.</li>
+	<li>Click <strong>Save</strong>. <strong>Result:</strong> The message <em>Configuration saved.</em></li>
+	<li>Reload the ride report on the site. <strong>Result:</strong> Under the message, a table <strong>Call
+	Stack</strong>. Its first row shows the file and the line where the error happened:
+	<em>templates/cassiopeia/html/com_content/article/default.php</em>, the line you added. At the bottom of the page
+	is the debug bar of Joomla.</li>
+</ol>
+<p><strong>Debug System</strong> shows the call stack on the error page and adds the debug bar with information
+about the page. <strong>Error Reporting</strong> <em>Maximum</em> also shows PHP warnings and notices that are
+normally hidden. Both are visible to every visitor, so switch them on only for a short time, preferably on the local
+copy.</p>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the same error page with Debug System on, with the Call Stack table and the debug
+	bar</figcaption>
+</figure>
+
+<h3>Find the error in the log file</h3>
+<ol>
+	<li>Open the folder of the local site on your computer, for example <em>C:\wamp\www\greenway</em>, and go to the
+	folder <em>administrator/logs</em>.</li>
+	<li>Open the file <em>everything.php</em> in a text editor. <strong>Result:</strong> At the end of the file, a line
+	with <em>CRITICAL</em>, the date and time, and the message <em>Uncaught Throwable of type Error thrown with message
+	"Call to undefined function greenway_ride_map()"</em>, followed by the stack trace.</li>
+</ol>
+<p>On the live site you find the same folder with the file manager of the control panel of your host, or with FTP.
+The log file is useful when a member reports an error that you cannot reproduce: it says when the error happened and
+on which page, without showing anything to visitors. If the site only shows a white page, look in the PHP error log of
+the server as well: see <a href="sm:6.3">6.3</a>.</p>
+
+<h3>Remove the cause</h3>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Templates</strong> click <strong>Site
+	Templates</strong>.</li>
+	<li>Click <strong>Cassiopeia Details and Files</strong>. <strong>Result:</strong> The tab <strong>Editor</strong>
+	with the folder tree of the template.</li>
+	<li>In the folder tree, click <strong>html</strong>, <strong>com_content</strong>, <strong>article</strong> and then
+	the file <strong>default.php</strong>.</li>
+	<li>Click <strong>Delete File</strong> in the toolbar. <strong>Result:</strong> A window asks <em>Are you
+	sure?</em></li>
+	<li>Click <strong>Delete</strong>. <strong>Result:</strong> The message <em>File deleted.</em> Without the override,
+	Joomla uses its own layout of the article page again.</li>
+	<li>Reload the ride report on the site. <strong>Result:</strong> The ride report, without an error.</li>
+</ol>
+<p>In real life the cause can also be an extension: the call stack then shows a file in the folder of that
+extension, for example <em>plugins/system/...</em>. Disable that extension (<strong>System</strong>, panel <strong>Manage</strong>,
+<strong>Extensions</strong>) and ask its developer for a fix.</p>
+
+<h3>Switch the details off again</h3>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Setup</strong> click <strong>Global
+	Configuration</strong>.</li>
+	<li>On the tab <strong>System</strong>, set <strong>Debug System</strong> to <em>No</em>.</li>
+	<li>On the tab <strong>Server</strong>, set <strong>Error Reporting</strong> to <em>System Default</em> (on the
+	live site: <em>None</em>, as in <a href="sb:17.4">SB 17.4</a>).</li>
+	<li>On the tab <strong>Logging</strong>, set <strong>Log Almost Everything</strong> to <em>No</em>. It writes much
+	more than errors, and the file keeps growing.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open the ride report on the site. <strong>Result:</strong> The ride report, without a debug bar at the
+	bottom.</li>
+</ol>
+<p>You made Joomla show where an error happened, found the same error in the log file, removed its cause and hid the
+technical details again. On the live site, do the same: switch the details on, reproduce the error, read the call
+stack or the log, fix the cause, and switch the details off.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser. The Playground
+	already has the club site with the faulty override of the article page, so the ride report shows the error from the
+	start. A tour cannot open the log file for you: that part is only in this tutorial.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Error page</strong>: the page Joomla shows when it catches an error; on a live site it shows only a
+	short message.</li>
+	<li><strong>PHP fatal error</strong>: an error that stops PHP; when Joomla cannot show its error page, the visitor
+	gets a white page or an HTTP 500 error.</li>
+	<li><strong>Debug System</strong>: shows the call stack on the error page and the debug bar on every page.</li>
+	<li><strong>Error Reporting</strong>: which PHP errors, warnings and notices are shown on the screen: <em>System
+	Default</em>, <em>None</em>, <em>Simple</em> or <em>Maximum</em>.</li>
+	<li><strong>Call stack</strong>: the list of files and lines that led to the error; the first row is where it
+	happened.</li>
+	<li><strong>Log files</strong>: files in <em>administrator/logs</em> in which Joomla writes errors and other
+	messages; <strong>Log Almost Everything</strong> writes them to <em>everything.php</em>.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/problems/problems-fatalerror">User Guide: Fatal Error</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/problems/problems-assorted-issues">User Guide: Assorted Issues</a></li>
+	<li><a href="sb:7.6">SB 7.6 Change the output: a template override</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots: the error page without and with Debug System; the Logging tab of the Global Configuration;
+		the entry in <em>everything.php</em>.</li>
+		<li>Check the exact text of the log entry in <em>everything.php</em> (taken from the code of Joomla 6.2.2:
+		uncaught errors are logged in the category <em>error</em>, which only <strong>Log Almost Everything</strong>
+		or a custom log category writes to a file).</li>
+		<li>Check the folder shown in the success message of Create Overrides.</li>
+		<li>Test the tour in the Joomla Playground (the selectors were checked against the templates of Joomla 6.2.2,
+		not in the Playground itself).</li>
+		<li>Decide whether the Forum Post Assistant (FPA), mentioned in the old User Guide article, belongs here or in
+		6.3.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

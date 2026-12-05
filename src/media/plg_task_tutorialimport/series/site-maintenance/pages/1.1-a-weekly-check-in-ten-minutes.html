@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>1.1 A weekly check in ten minutes</title>
+	<meta name="description" content="Check the live club site in ten minutes: updates, installation messages, locked articles, the user actions log and the front end.">
+	<meta name="tutorial-tour" content="a-weekly-check-in-ten-minutes.json">
+	<meta name="tutorial-tour-steps" content="12">
+</head>
+<body>
+<main>
+<h1>1.1 A weekly check in ten minutes</h1>
+
+<p>Every Monday morning, before the first ride report of the weekend comes in, you take a quick look at the club
+site. Is everything up to date? Did Joomla leave a message? Is a ride leader stuck because an article is locked? Who
+changed what last week? In this tutorial you go through that check once, so that next week it takes ten minutes.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sm:1">1 A maintenance routine</a></li>
+	<li><a href="sb:3.2">3.2 Find your way in the Administrator</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the live club site and your Super User account. To see a locked article in this tutorial, ask a ride
+leader to open a ride report in the editor and close the browser tab without clicking <strong>Close</strong> (or do it
+yourself with a second account). On your local copy you can do the same: open an article and close the tab.</p>
+
+<h2>Steps</h2>
+<h3>Look at the notifications</h3>
+<ol>
+	<li>Log in to the Administrator of the live site. <strong>Result:</strong> The Home Dashboard opens.</li>
+	<li>Look at the card <strong>Notifications</strong>. <strong>Result:</strong> It shows, among others,
+	<em>Joomla is up to date.</em> and <em>Extensions are up to date.</em>, or a button such as <em>6.2.3 Available -
+	Update now!</em> and <em>Updates are available!</em></li>
+	<li>If there are updates, write them down. You install them after making a backup: see <a href="sm:3.1">3.1 Update
+	Joomla</a> and <a href="sm:3.3">3.3 Update extensions</a>. A security update you install the same day.</li>
+</ol>
+<figure class="image"><img src="images/1.1/home-dashboard.png" alt="The Home Dashboard of the Administrator with the card Notifications" width="1280" height="720" loading="lazy">
+<figcaption>The Home Dashboard, with the card Notifications on the right.</figcaption></figure>
+
+<h3>Read the installation messages</h3>
+<ol>
+	<li>If the header at the top shows a bell, <strong>Post Installation Messages</strong>, with a number, click it.
+	(Without a bell, click <strong>System</strong>, then in the panel <strong>Information</strong> click
+	<strong>Installation Messages</strong>.) <strong>Result:</strong> The page <strong>Post-installation Messages for
+	Joomla CMS</strong> opens with one card per message.</li>
+	<li>Read each message. Some have a button to switch on a feature at once, such as <strong>Activate Automated
+	Updates</strong> (you do that in <a href="sm:3.2">3.2</a>).</li>
+	<li>When you have dealt with a message, click <strong>Hide this message</strong>. <strong>Result:</strong> The
+	message disappears and the number in the header goes down.</li>
+</ol>
+<p>Hidden messages are not lost: <strong>Reset Messages</strong> shows them all again when you have read them all.</p>
+
+<h3>Check the System Dashboard</h3>
+<ol>
+	<li>Click <strong>System</strong> in the menu on the left. <strong>Result:</strong> The System Dashboard opens with
+	the panels <strong>Setup</strong>, <strong>Maintenance</strong>, <strong>Information</strong>,
+	<strong>Install</strong>, <strong>Manage</strong>, <strong>Update</strong>, <strong>Templates</strong> and
+	<strong>User Permissions</strong>.</li>
+	<li>Look for numbers next to the links. <strong>Result:</strong> On a site in good shape there are few. A number
+	next to <strong>Database</strong> or <strong>Warnings</strong> is a reason to look further: see <a href="sm:6.1">6.1
+	Check the health of your site</a>.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the System Dashboard, with a number next to Global Check-in</figcaption>
+</figure>
+
+<h3>Unlock locked items</h3>
+<p>When someone opens an article in the editor, Joomla locks it, so that nobody else can change it at the same time.
+The lock goes away when the editor is closed with <strong>Save &amp; Close</strong> or <strong>Close</strong>. When a
+ride leader closes the browser tab instead, the article stays locked, with a padlock in the list of articles.</p>
+<ol>
+	<li>In the panel <strong>Maintenance</strong> of the System Dashboard, click <strong>Global Check-in</strong>.
+	<strong>Result:</strong> The page <strong>Maintenance: Global Check-in</strong> lists the database tables with
+	locked items, for example the table of the articles with <em>1</em> under <strong>Items to check-in</strong>.</li>
+	<li>Ask yourself if someone may be editing right now. Late at night or on Monday morning, probably not.</li>
+	<li>Tick the table and click <strong>Check-in</strong> in the toolbar. <strong>Result:</strong> <em>Item checked
+	in.</em> The list is empty: <em>There are no tables with checked out items.</em></li>
+</ol>
+<p>To unlock one article only, click the padlock next to its title in <strong>Content &gt; Articles</strong>
+(<a href="cm:7.5">7.5 Locking an Article</a>).</p>
+
+<h3>See who did what</h3>
+<ol>
+	<li>Click <strong>Users &gt; User Actions Log</strong>. <strong>Result:</strong> The page <strong>User Actions
+	Log</strong> lists the latest actions, with the user, the date and the IP address (if that is switched on).</li>
+	<li>Read the actions of the past week. Do you recognise the logins and the changes? A login of an account you do not
+	know, or a change of the Global Configuration that nobody told you about, is a reason to look further (<a
+	href="sm:5.3">5.3 Who did what? The user actions log</a>).</li>
+	<li>Click <strong>Users &gt; Manage</strong> and look at the newest accounts. <strong>Result:</strong> The new
+	members of the club, with real names. Accounts with strange names are probably spam registrations: block or delete
+	them (<a href="sm:5.1">5.1</a>).</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the page User Actions Log with a week of actions on the club site</figcaption>
+</figure>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open the live site in a private browser window. <strong>Result:</strong> The home page with the latest news and
+	the next rides, without error messages.</li>
+	<li>Open a ride report and the <em>Contact</em> page. <strong>Result:</strong> Both work; the contact form is
+	there.</li>
+	<li>Check in the backup tool that last week's backup has been made (<a href="sm:2.2">2.2 Back up
+	automatically</a>).</li>
+</ol>
+<p>You went through the places where Joomla tells you that something needs attention: the notifications, the
+installation messages, the System Dashboard, locked items and the user actions log. Do this every week; write down
+what you found and what you did, so that you see it when something keeps coming back.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser. The Playground
+	already has the club site, with a ride report that ride leader <em>Mark Peters</em> left open. A Playground cannot
+	always reach the update servers, so the card <strong>Notifications</strong> may not say whether Joomla is up to
+	date.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Notifications</strong>: the card on the Home Dashboard that shows whether Joomla and the extensions are
+	up to date.</li>
+	<li><strong>Post-installation messages</strong>: messages about new features and settings after installing or
+	updating Joomla or an extension; called <em>Installation Messages</em> on the System Dashboard.</li>
+	<li><strong>System Dashboard</strong>: the page behind <strong>System</strong>, with all maintenance tools, and
+	numbers next to what needs attention.</li>
+	<li><strong>Check-in</strong>: unlocking an item that is marked as being edited (checked out).</li>
+	<li><strong>Global Check-in</strong>: unlocking all locked items of a database table at once.</li>
+	<li><strong>User Actions Log</strong>: the record of who did what on the site.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/articles/articles-article-check-in">User Guide: Article Check-in</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/system/system-top-10-stupidest-administrator-tricks">User Guide: Top 10 Stupid Tricks</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots: the System Dashboard with a number next to Global Check-in,
+		the User Actions Log.</li>
+		<li>Test the tour in the Joomla Playground (the blueprint was checked against a local Joomla 6.2.2 copy, not in
+		the Playground itself). In particular: is the bell Post Installation Messages shown in the Playground (it only
+		shows when there are unread messages), and is the Global Check-in table of the articles the first row
+		(<em>#cb0</em>)?</li>
+		<li>Check the text of the update button in Notifications (<em>%s Available - Update now!</em> in the language
+		file).</li>
+		<li>Logs on disk (administrator/logs) and the PHP error log are left to <a href="sm:6.1">6.1</a>; decide whether a
+		look at them belongs in the weekly check.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

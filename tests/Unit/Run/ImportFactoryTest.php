@@ -58,6 +58,36 @@ final class ImportFactoryTest extends TestCase
         self::assertTrue($settings->noTranslation);
     }
 
+    public function testImportsTheChosenBundledSeries(): void
+    {
+        $factory = new ImportFactory(new MemoryContentWriter(), new PageConverter(), new FakeClock(), __DIR__ . '/../../../src');
+
+        $settings = $factory->settings((object) ['series' => 'site-maintenance', 'series_folder' => 'ignored']);
+
+        self::assertStringEndsWith(ImportFactory::BUNDLED['site-maintenance'], $settings->folder);
+    }
+
+    public function testImportsItsOwnSeriesFromAFolder(): void
+    {
+        $settings = $this->factory()->settings((object) ['series' => 'custom', 'series_folder' => 'series']);
+
+        self::assertStringEndsWith('Fixtures/series', $settings->folder);
+    }
+
+    public function testNeedsAFolderForItsOwnSeries(): void
+    {
+        $this->expectException(MissingConfiguration::class);
+
+        $this->factory()->settings((object) ['series' => 'custom', 'series_folder' => '']);
+    }
+
+    public function testRefusesASeriesItDoesNotHave(): void
+    {
+        $this->expectException(MissingConfiguration::class);
+
+        $this->factory()->settings((object) ['series' => '../../etc']);
+    }
+
     public function testRefusesAFolderOutsideTheSite(): void
     {
         $this->expectException(MissingConfiguration::class);

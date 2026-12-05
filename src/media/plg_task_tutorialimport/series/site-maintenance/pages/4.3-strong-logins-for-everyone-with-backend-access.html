@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>4.3 Strong logins for everyone with backend access</title>
+	<meta name="description" content="Make sure that every account that can log in to the backend of the club site uses a second login step, starting with your own.">
+	<meta name="tutorial-tour" content="strong-logins-for-everyone-with-backend-access.json">
+	<meta name="tutorial-tour-steps" content="13">
+</head>
+<body>
+<main>
+<h1>4.3 Strong logins for everyone with backend access</h1>
+
+<p>Since the club site went online, the ride leaders have to confirm their login with a code or a passkey. You, the
+webmaster, can do much more than a ride leader, but nothing forces you to do the same. In this tutorial you find out
+who can log in to the backend, who of them still logs in with only a password, and you make the second step
+compulsory for all of them.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:11.5">Site Building 11.5 Safer logins: multi-factor and passkeys</a></li>
+	<li><a href="sm:4.1">4.1 Check your site against the security best practices</a>: you know which groups can log in
+	to the backend.</li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the live club site as it is after Site Building 11.5: the password rules, and multi-factor authentication
+enforced for the group <em>Ride Leaders</em>. You also need an authenticator app on your phone, or a device that
+supports passkeys.</p>
+
+<h2>Steps</h2>
+<h3>Who logs in with only a password?</h3>
+<ol>
+	<li>Click <strong>Users &gt; Manage</strong>. <strong>Result:</strong> The list of users has a column
+	<strong>MFA</strong>: a tick for users who use multi-factor authentication, a cross for users who do not.</li>
+	<li>Click <strong>Filter Options</strong> and choose <em>Disabled</em> in <strong>- Multi-factor Authentication
+	-</strong>. <strong>Result:</strong> Only the users without a second step.</li>
+	<li>Also choose <em>Super Users</em> in <strong>- Select Group -</strong>. Then do the same for the other groups that
+	may log in to the backend (in the club: <em>Ride Leaders</em>; on other sites also <em>Manager</em> and
+	<em>Administrator</em>).</li>
+</ol>
+<p>Ordinary members may log in with only a password: they can change nothing but their own profile. Everyone in these
+groups should have a tick.</p>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the list of users with the filter Multi-factor Authentication and the column MFA</figcaption>
+</figure>
+
+<h3>Your own second step first</h3>
+<ol>
+	<li>Click the user menu at the top right, then <strong>Edit Account</strong>, then the tab
+	<strong>Multi-factor Authentication</strong>.</li>
+	<li>If it says <em>Multi-factor Authentication is <strong>not enabled</strong></em>, add a <em>Verification
+	Code</em> (an authenticator app) or a <em>Passkey</em>, as in <a href="sb:11.5">Site Building 11.5</a>.
+	<strong>Result:</strong> <em>Multi-factor Authentication is enabled.</em></li>
+	<li>Print the <strong>Backup Codes</strong> or keep them in your password manager. If you lose your phone, a backup
+	code is your way back in.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<p>Do this before the next part. Otherwise Joomla asks you to set up a method the next time you log in, and you have
+to do it right then.</p>
+
+<h3>Enforce the second step for every backend group</h3>
+<ol>
+	<li>Click <strong>Users &gt; Manage</strong>, then <strong>Options</strong>, then the tab <strong>Multi-factor
+	Authentication</strong>.</li>
+	<li>At <strong>Enforce Multi-factor Authentication</strong>, <em>Ride Leaders</em> is already chosen. Add
+	<em>Super Users</em>, <em>Administrator</em> and <em>Manager</em>.</li>
+	<li>Leave <strong>Disable Multi-factor Authentication</strong> empty.</li>
+	<li>Leave <strong>Multi-factor Authentication after silent login</strong> on <em>No</em>. A login with a passkey
+	counts as a silent login: the passkey is already a strong login in itself.</li>
+	<li>Leave <strong>Maximum MFA tries</strong> on <em>10</em> and <strong>MFA limit block time (in hours)</strong> on
+	<em>1</em>: after ten wrong codes, the method is blocked for an hour.</li>
+</ol>
+
+<h3>Check the password rules</h3>
+<ol>
+	<li>Click the tab <strong>Password Options</strong>. <strong>Result:</strong> <strong>Minimum Password
+	Length</strong> <em>12</em>, <strong>Minimum Numbers</strong> <em>1</em> and <strong>Minimum Upper Case</strong>
+	<em>1</em>, from Site Building 11.5.</li>
+	<li>Leave them as they are and click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<p>A long password is harder to guess than a short one with symbols. With a second step for everyone in the backend,
+twelve characters are enough. The rules count for new passwords only: they do not force anyone to change an existing
+password.</p>
+
+<h3>Tell the people concerned</h3>
+<ol>
+	<li>Send the ride leaders (and anyone else in a backend group) a short message before their next login: what will
+	happen, which methods they can choose, and that they should keep their backup codes. You can use <a href="sm:5.4">5.4
+	Mail all members</a> with the group <em>Ride Leaders</em>.</li>
+</ol>
+
+<h3>View the result</h3>
+<ol>
+	<li>Log out and log in again. <strong>Result:</strong> After your password, Joomla asks for the code of your app
+	(or you log in with your passkey without a password).</li>
+	<li>In a private browser window, log in as a ride leader who has no second step yet. <strong>Result:</strong>
+	Joomla shows <em>Set up your Multi-factor Authentication</em>; the ride leader cannot go on before adding a
+	method.</li>
+	<li>A week later, click <strong>Users &gt; Manage</strong> and filter on <strong>- Multi-factor Authentication
+	-</strong> <em>Disabled</em> and a backend group again. <strong>Result:</strong> Only people who have not logged in
+	since.</li>
+</ol>
+<p>Every account that can change the club site now needs more than a password: a code from an app, a security key or
+a passkey. A stolen or guessed password alone no longer opens the backend.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do the settings of this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser. The
+	tour covers the filter on multi-factor authentication and the enforcement for the backend groups. Setting up an
+	authenticator app or a passkey for your own account is not part of the tour: do that on your own site.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Backend access</strong>: the groups with the permission <em>Administrator Login</em>; every account in
+	them needs a strong login.</li>
+	<li><strong>Enforce multi-factor authentication for groups</strong>: users in the chosen groups must set up a second
+	step before they can use the site.</li>
+	<li><strong>Password rules</strong>: the minimum length and the numbers, symbols and capitals of a new password.</li>
+	<li><strong>Passkeys</strong>: a login with a key on your device, unlocked with fingerprint, face or PIN; a silent
+	login that does not need a second step.</li>
+	<li><strong>Backup codes</strong>: one-time codes to log in when your usual method does not work.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/users/users-multi-factor-authentication">User Guide: Multi-factor Authentication</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/users/users-user-password-security">User Guide: User Password Security</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/users/users-webauthn-passwordless-login">User Guide: WebAuthn Login</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshot of the list of users with the MFA filter and column.</li>
+		<li>Screenshot of the tab Multi-factor Authentication of the options of Users.</li>
+		<li>Check that the MFA filter shows a user with only a passkey as <em>Enabled</em> (the list counts MFA records;
+		a passkey added under <em>Passkey Login</em> is a different thing from the MFA method <em>Passkey</em>).</li>
+		<li>Check what happens to a Super User who is logged in at the moment the enforcement is saved: by the code, the
+		check only runs at the next login.</li>
+		<li>Test the tour in the Joomla Playground.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

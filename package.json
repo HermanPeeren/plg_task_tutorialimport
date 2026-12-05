@@ -6,7 +6,7 @@
   "scripts": {
     "cypress": "cypress run",
     "cypress:open": "cypress open",
-    "screenshots": "cypress run --spec tests/cypress/capture/site-building.cy.js --config specPattern=tests/cypress/capture/**/*.cy.js"
+    "screenshots": "cypress run --spec tests/cypress/capture/*.cy.js --config specPattern=tests/cypress/capture/**/*.cy.js"
   },
   "devDependencies": {
     "cypress": "^15.21.1"

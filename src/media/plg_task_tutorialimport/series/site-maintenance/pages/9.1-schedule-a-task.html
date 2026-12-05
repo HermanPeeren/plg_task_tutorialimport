@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>9.1 Schedule a task</title>
+	<meta name="description" content="Let Joomla check in forgotten ride reports and delete old action logs every week by itself, and see when the tasks ran.">
+	<meta name="tutorial-tour" content="schedule-a-task.json">
+	<meta name="tutorial-tour-steps" content="25">
+</head>
+<body>
+<main>
+<h1>9.1 Schedule a task</h1>
+
+<p>Rita, one of the ride leaders, opened the report of the spring ride on Saturday and then closed her browser
+without saving. Since then the report is locked: nobody else can edit it until it is released. And the list of
+everything that was done in the Administrator keeps growing. In this tutorial you let Joomla release forgotten ride
+reports and clear out old log entries every week, by itself.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sm:9">9 Scheduled tasks</a></li>
+	<li><a href="cm:7.5">CM 7.5 Locking an article</a>: what a locked (checked out) article is.</li>
+	<li><a href="sm:5.3">5.3 Who did what? The user actions log</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the club site with the category <em>Ride Reports</em> and the ride report <em>Spring Ride along the
+River</em> in it. The report must be checked out by another user, for more than a day. To get that on your local
+copy: log in on the site as a ride leader (or a second Administrator account), open the report for editing, close
+the browser tab without clicking <strong>Save</strong> or <strong>Cancel</strong>, and wait a day. In the Guided Tour
+this is already done for you.</p>
+
+<h2>Steps</h2>
+<h3>The tasks Joomla already has</h3>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Manage</strong> click <strong>Scheduled
+	Tasks</strong>. <strong>Result:</strong> The page <strong>Scheduled Tasks</strong>, with the three tasks of every
+	new site: <em>Rotate Logs</em>, <em>Session GC</em> and <em>Update Notification</em>.</li>
+	<li>Look at the columns. <strong>Result:</strong> For each task its <strong>Task Type</strong>, the <strong>Last Run
+	Date</strong>, the <strong>Next Run Date</strong>, a button <strong>Run Task</strong> and the
+	<strong>Priority</strong>.</li>
+</ol>
+<p>The <em>Next Run Date</em> is the moment a task is due. It runs at the first moment after that when a scheduler
+starts Joomla's tasks; more about that in <a href="sm:9.2">9.2</a>.</p>
+<figure class="screenshot-todo"><figcaption>Screenshot: Scheduled Tasks with the three tasks of a new
+site</figcaption></figure>
+
+<h3>A weekly check-in of forgotten ride reports</h3>
+<ol>
+	<li>Click <strong>New</strong> in the toolbar. <strong>Result:</strong> The page <strong>Select a Task
+	type</strong>, with a card for every task type.</li>
+	<li>Click the card <strong>Global Check-in</strong>. <strong>Result:</strong> The form <strong>New Task</strong>
+	opens, with the title and description of the task type at the top: <em>Check in checked out items.</em></li>
+	<li>Fill in the <strong>Title</strong>: <em>Check in forgotten ride reports</em></li>
+	<li>Under <strong>Basic Fields</strong>, set:
+		<ul>
+			<li><strong>Execution Rule:</strong> <em>Interval, Days</em></li>
+			<li><strong>Interval in Days:</strong> <em>7</em></li>
+			<li><strong>Execution Time (UTC):</strong> <em>02:00</em></li>
+		</ul>
+	</li>
+	<li>Under <strong>Task Parameters</strong>, set <strong>Minimum Period Before Checkin (hours)</strong> to
+	<em>24</em>. Items that someone is still working on stay locked; only items locked for more than a day are
+	released.</li>
+	<li>Check that <strong>Status</strong>, on the right, is <em>Enabled</em>.</li>
+	<li>Click <strong>Save &amp; Close</strong>. <strong>Result:</strong> The new task is in the list, with a
+	<strong>Next Run Date</strong> at 02:00 (UTC).</li>
+</ol>
+<p>The time is in UTC, not in your own time zone. The other execution rules are <em>Interval, Minutes</em>,
+<em>Interval, Hours</em>, <em>Interval, Months</em>, <em>Cron Expression (Advanced)</em> for times such as <em>every
+Monday at 02:00</em>, and <em>Manual Execution</em> for a task that only runs when you click <strong>Run
+Task</strong>.</p>
+<figure class="screenshot-todo"><figcaption>Screenshot: New Task for Global Check-in, with the Basic Fields and the
+Task Parameters filled in</figcaption></figure>
+
+<h3>Test the task</h3>
+<ol>
+	<li>In the row of <em>Check in forgotten ride reports</em>, click <strong>Run Task</strong>.
+	<strong>Result:</strong> A window <strong>Run Task</strong>, with the ID of the task, shows <em>Status:
+	Started</em> and then <em>Status: Completed</em>.</li>
+	<li>Close the window. <strong>Result:</strong> The list reloads; the task has a <strong>Last Run
+	Date</strong>.</li>
+	<li>Click <strong>Content &gt; Articles</strong>. <strong>Result:</strong> <em>Spring Ride along the River</em> no
+	longer has a lock in front of its title.</li>
+</ol>
+<p><strong>Run Task</strong> runs a task at once, whether it is due or not. Use it to test a new task; the schedule
+does not change.</p>
+
+<h3>Delete old action logs every week</h3>
+<ol>
+	<li>Click <strong>System</strong>, then <strong>Scheduled Tasks</strong>, then <strong>New</strong>.</li>
+	<li>Click the card <strong>Delete ActionLogs</strong>.</li>
+	<li>Fill in the <strong>Title</strong>: <em>Delete old action logs</em></li>
+	<li>Under <strong>Basic Fields</strong>, set <strong>Execution Rule</strong> to <em>Interval, Days</em>,
+	<strong>Interval in Days</strong> to <em>7</em> and <strong>Execution Time (UTC)</strong> to <em>02:30</em>.</li>
+	<li>Under <strong>Task Parameters</strong>, set <strong>Days to delete action logs after</strong> to
+	<em>180</em>.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<p>The User Actions Log (<a href="sm:5.3">5.3</a>) records every login and every change in the Administrator, with
+the name of the user. Keep those records as long as you need them to find out who did what, and not longer: they are
+personal data. The board decides how long; here it is half a year.</p>
+
+<h3>See when the tasks ran</h3>
+<ol>
+	<li>Click <strong>Execution History</strong> in the toolbar. <strong>Result:</strong> The page
+	<strong>Execution History</strong>, with a line for every run of a task: the run of <em>Check in forgotten ride
+	reports</em>, with its duration and <em>Executed</em>.</li>
+	<li>Click <strong>Back</strong>.</li>
+	<li>Click the title <em>Check in forgotten ride reports</em> and then the tab <strong>Execution
+	History</strong>. <strong>Result:</strong> <strong>Last Exit Code</strong> <em>0</em> (all went well),
+	<strong>Last Executed</strong>, <strong>Times Executed</strong> <em>1</em> and <strong>Times Failed</strong>
+	<em>0</em>.</li>
+	<li>Click <strong>Close</strong>.</li>
+</ol>
+<p>Every run is also written to the log file <em>joomla_scheduler.php</em> in the folder <em>administrator/logs</em>.
+On the tab <strong>Advanced</strong> of a task you can give it its own log file (<strong>Individual Task
+Logs</strong>) and choose who gets mail when the task fails (<strong>Notifications</strong>).</p>
+
+<h3>And the Smart Search index?</h3>
+<p>Joomla 6 has no task type for the Smart Search index: there is no card for it under <strong>New</strong>. Keep the
+index up to date with the command <em>finder:index</em> in a cron job, as in <a href="sm:8.2">8.2</a>, or with an
+extension that adds such a task type.</p>
+
+<h3>View the result</h3>
+<ol>
+	<li>Click <strong>System</strong>, then <strong>Scheduled Tasks</strong>. <strong>Result:</strong> Five tasks,
+	among them <em>Check in forgotten ride reports</em> and <em>Delete old action logs</em>, each with its next run in
+	a week.</li>
+</ol>
+<p>Joomla now releases forgotten ride reports and deletes old action logs every week. You tested the check-in with
+<strong>Run Task</strong> and saw the run in the Execution History. Whether the tasks really run on time depends on
+the scheduler: that is the next tutorial.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser. The playground
+	already has the club site, with the ride report <em>Spring Ride along the River</em> locked by the ride leader Rita
+	since two days.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Scheduled task</strong>: a job that Joomla runs by itself, with a title, a task type, a schedule and
+	its own settings.</li>
+	<li><strong>Task type</strong>: what a task does, supplied by a task plugin, such as <em>Global Check-in</em> or
+	<em>Delete ActionLogs</em>.</li>
+	<li><strong>Execution rule</strong>: when a task is due: every so many minutes, hours, days or months, by a cron
+	expression, or only by hand.</li>
+	<li><strong>Global check-in</strong>: releasing items that are locked because someone opened them and did not
+	close them properly.</li>
+	<li><strong>Run Task</strong>: run a task at once, to test it.</li>
+	<li><strong>Execution History</strong>: the list of runs of the tasks, with their result; the task log.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/scheduled-tasks/how-to-schedule-a-task">User Guide: How to Schedule a Task</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/scheduled-tasks">User Guide: Scheduled Tasks</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots: the list of Scheduled Tasks, the form New Task for Global Check-in.</li>
+		<li>Test the tour in the Joomla Playground (the blueprint was checked against a local Joomla 6.2.2 copy, not in
+		the Playground itself). In particular: whether the tour goes on well after the Run Task window, which reloads
+		the page when you close it.</li>
+		<li>Check on a real form that the <strong>Task Parameters</strong> appear on the tab <strong>New Task</strong>
+		under <strong>Basic Fields</strong> (the template of Joomla 6.2.2 renders them there, through the params layout),
+		and the exact Next Run Date that a new task with <em>Interval, Days</em> gets.</li>
+		<li>Decide on the retention of action logs for the example (180 days here); keep it in line with
+		<a href="sm:5.3">5.3</a> and <a href="sm:5.5">5.5</a>.</li>
+		<li>The concepts of the item list name <em>Smart Search index</em> as a task type; Joomla 6.2 has none, so this
+		tutorial says so and points to 8.2.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

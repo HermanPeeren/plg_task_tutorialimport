@@ -64,20 +64,20 @@ final class ImporterTest extends TestCase
         $outcome = $this->importer()->run($this->series(), new ImportSettings(self::FIXTURE));
 
         self::assertTrue($outcome->finished);
-        self::assertCount(2, $this->writer->records['category']);
+        self::assertCount(1, $this->writer->records['category']);
         self::assertCount(4, $this->writer->records['article']);
         self::assertCount(4, $this->writer->records['menu']);
         self::assertCount(2, $this->writer->records['module']);
         self::assertSame(['mainmenu'], $this->writer->menuTypes);
 
         $root    = $this->record('category', 'tutorialimport:test-series:0:category');
-        $chapter = $this->record('category', 'tutorialimport:test-series:1:category');
+        $chapter = $this->record('article', 'tutorialimport:test-series:1');
         $tab     = $this->record('article', 'tutorialimport:test-series:1.1a');
 
         self::assertSame(1, $root['parent_id']);
-        self::assertSame($root['id'], $chapter['parent_id']);
-        self::assertSame('1 Getting Started', $chapter['title']);
-        self::assertSame($chapter['id'], $tab['catid']);
+        self::assertSame('Test Series', $root['title']);
+        self::assertSame($root['id'], $chapter['catid']);
+        self::assertSame($root['id'], $tab['catid']);
         self::assertSame('1.1a Windows', $tab['title']);
         self::assertSame('en-GB', $tab['language']);
         self::assertSame(['images/tutorials/test-series/1.1/form.png'], array_keys($this->writer->files));
@@ -150,6 +150,18 @@ final class ImporterTest extends TestCase
         self::assertStringContainsString(\sprintf('href="index.php?Itemid=%d"', $chapterMenu['id']), (string) $intro['introtext']);
         self::assertStringContainsString('href="https://guide.example/tutorials/category"', (string) $chapter['introtext']);
         self::assertStringNotContainsString('cm:9.9', (string) $chapter['introtext']);
+    }
+
+    public function testLinksToARelatedSeriesOnTheSameSiteOrElseToItsUrl(): void
+    {
+        $other = $this->writer->saveMenuItem(null, ['title' => 'OS 2', 'note' => 'tutorialimport:other-series:2:menu'], true);
+
+        $this->importer()->run($this->series(), new ImportSettings(self::FIXTURE));
+
+        $chapter = (string) $this->record('article', 'tutorialimport:test-series:1')['introtext'];
+
+        self::assertStringContainsString(\sprintf('href="index.php?Itemid=%d"', $other), $chapter);
+        self::assertStringContainsString('href="https://other.example/3"', $chapter);
     }
 
     public function testASecondRunChangesNothing(): void

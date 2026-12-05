@@ -68,7 +68,8 @@ final class SeriesReader
 		}
 
 		$items = $this->items(\is_array($data['items'] ?? null) ? $data['items'] : [], $folder, $errors);
-		$links = $this->links(\is_array($data['links'] ?? null) ? $data['links'] : [], $errors);
+		$links   = $this->links(\is_array($data['links'] ?? null) ? $data['links'] : [], $errors);
+		$related = $this->related(\is_array($data['related'] ?? null) ? $data['related'] : [], $errors);
 
 		if ($errors !== []) {
 			throw new InvalidSeries(implode("\n", $errors));
@@ -83,7 +84,8 @@ final class SeriesReader
 			$this->string($data, 'description'),
 			$this->string($data, 'tourBaseUrl'),
 			$items,
-			$links
+			$links,
+			$related
 		);
 	}
 
@@ -233,6 +235,29 @@ final class SeriesReader
 		}
 
 		return $links;
+	}
+
+	/**
+	 * @param   array<mixed>  $data
+	 * @param   list<string>  $errors
+	 *
+	 * @return  array<string, string>
+	 */
+	private function related(array $data, array &$errors): array
+	{
+		$related = [];
+
+		foreach ($data as $prefix => $alias) {
+			if (!\is_string($prefix) || !preg_match('/^[a-z]+$/', $prefix) || !\is_string($alias) || !preg_match(self::ALIAS, $alias)) {
+				$errors[] = 'related: every key is a lower case prefix with the alias of another series.';
+
+				continue;
+			}
+
+			$related[$prefix] = $alias;
+		}
+
+		return $related;
 	}
 
 	private function safeRelativePath(string $path): bool

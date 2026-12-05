@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>3.4 Plan a major upgrade and test it on a copy</title>
+	<meta name="description" content="Prepare the club site for the next major version of Joomla: check the server and the extensions, and try the upgrade on a local copy before you do it on the live site.">
+</head>
+<body>
+<main>
+<h1>3.4 Plan a major upgrade and test it on a copy</h1>
+
+<p>A new major version of Joomla, Joomla 7, is coming. For the club site that is not just another update: Joomla 7
+may no longer run code that Akeeba Backup or another extension still uses, and it may need a newer PHP version than
+the host gives you. In this tutorial you find that out in advance, and you try the upgrade on a copy of the live site,
+so that the real upgrade is a quiet half hour instead of a weekend of repairs.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sm:3.1">3.1 Update Joomla</a></li>
+	<li><a href="sm:2.3">2.3 Restore a backup on your local computer</a>: you need a fresh copy of the live site.</li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the live club site on the newest Joomla 6 version, a fresh backup of it, and your local server. You can
+only try the upgrade itself when Joomla 7 (or a test version of it) is available; the planning you can do earlier.
+Give yourself time: start the planning when the first test versions of Joomla 7 come out, and upgrade the live site
+some weeks after Joomla 7.0 is released, when your extensions are ready.</p>
+
+<h2>Steps</h2>
+<h3>Can you do it yourself?</h3>
+<ol>
+	<li>Read the <a href="https://guide.joomla.org/user-guide/migration/migration-and-upgrade-self-assessment">Migration and
+	Upgrade Self Assessment</a> and answer its questions. <strong>Result:</strong> You know whether you can do the
+	upgrade yourself, or want help.</li>
+	<li>Read the planning page of this upgrade in the User Guide: <a
+	href="https://guide.joomla.org/user-guide/migration/joomla-6-to-7-step-by-step">Joomla 6 to 7
+	Planning and Upgrade Step by Step</a>. It lists the requirements and the known issues of the new version.</li>
+</ol>
+
+<h3>Check the server</h3>
+<ol>
+	<li>On the live site, click <strong>System</strong>, then in the panel <strong>Information</strong> click
+	<strong>System Information</strong>. <strong>Result:</strong> The versions of PHP and of the database on the
+	host.</li>
+	<li>Compare them with the technical requirements of Joomla 7. If PHP or the database is too old, ask the host to
+	change it, or change the PHP version yourself in the control panel of the host. Joomla does not even offer the
+	upgrade on a server that is too old.</li>
+</ol>
+
+<h3>Make a list of the extensions</h3>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Manage</strong> click <strong>Extensions</strong>, and
+	filter on <em>Non-core Extensions</em>. <strong>Result:</strong> Akeeba Backup and the other extensions you
+	installed.</li>
+	<li>Write them down, with their versions. Uninstall the ones you do not use any more (<a href="sm:1.2">1.2</a>):
+	every extension less is one less to check.</li>
+	<li>For each extension, look on the website of its maker, or at its page in the Joomla Extensions Directory, whether
+	it supports Joomla 7.</li>
+	<li>Write down your own changes too: the child template and the template overrides of Site Building chapter 7, and
+	the language overrides.</li>
+</ol>
+
+<h3>Look at the pre-update check</h3>
+<ol>
+	<li>Update Joomla 6 and all extensions to their newest versions first (<a href="sm:3.1">3.1</a>,
+	<a href="sm:3.3">3.3</a>).</li>
+	<li>Click <strong>System</strong>, then in the panel <strong>Update</strong> click <strong>Joomla</strong>, then
+	<strong>Options</strong>.</li>
+	<li>Set <strong>Update Channel</strong> to <em>Joomla Next</em> and click <strong>Save &amp; Close</strong>.
+	<strong>Result:</strong> When Joomla 7 is available, the page shows <strong>Pre-Update Check for Joomla
+	7.0.0</strong>. Do not click <strong>Update</strong> on the live site yet.</li>
+	<li>Click <strong>Required Settings</strong>, <strong>Recommended Settings</strong> and <strong>Extensions</strong>,
+	and add what you see to your list. Under <strong>Extensions</strong>, an extension with <em>Update Information
+	Unavailable</em> does not tell whether it is ready: check its website.</li>
+	<li>Set <strong>Update Channel</strong> back to <em>Default</em> and click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: Pre-Update Check for the next major version, tab Extensions</figcaption>
+</figure>
+
+<h3>Try the upgrade on a copy</h3>
+<ol>
+	<li>Make a fresh backup of the live site and restore it on your computer, as in <a href="sm:2.3">2.3</a>, at
+	<em>http://localhost/greenway-live</em>.</li>
+	<li>On the copy, click <strong>System</strong>, then in the panel <strong>Setup</strong> click <strong>Global
+	Configuration</strong>. On the tab <strong>System</strong>, set <strong>Debug System</strong> to <em>Yes</em>, and
+	click <strong>Save &amp; Close</strong>. You now see more about errors.</li>
+	<li>Click <strong>System</strong>, then in the panel <strong>Manage</strong> click <strong>Plugins</strong>. Search
+	for <em>Backward Compatibility</em>. If <em>Behaviour - Backward Compatibility 6</em> is enabled, disable it and
+	click through the copy: front end, the forms, Akeeba Backup. <strong>Result:</strong> Everything still works, or you
+	see which extension needs the plugin. Write it down: such an extension may not work in Joomla 7.</li>
+	<li>Set <strong>Update Channel</strong> to <em>Joomla Next</em> in the options of Joomla Update, as above.</li>
+	<li>Do the upgrade on the copy as in <a href="sm:3.1">3.1</a>: read the pre-update check, tick the checkboxes and
+	click <strong>Update</strong>, then <strong>Start update</strong>. <strong>Result:</strong> <em>Your site has been
+	updated. Your Joomla version is now 7.0.0.</em>, and <em>The update channel has been reset from "Joomla Next" to
+	"Default".</em></li>
+	<li>Check the copy as after every update: the front end, the System Dashboard, <strong>Database</strong>, the
+	<strong>Installation Messages</strong>. Then click through everything the club uses: log in as a member, write a
+	ride report as a ride leader, send the contact form (to the mail catcher), make a backup with Akeeba Backup, look at
+	the Dutch version.</li>
+	<li>Write down every problem and what you did about it.</li>
+</ol>
+<p>Before Joomla 7.0 is released, you can already try a test version on the copy (never on the live site): set
+<strong>Minimum Stability</strong> to <em>Beta</em> or <em>Release Candidate</em> in the options of Joomla Update on
+the copy.</p>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open <em>http://localhost/greenway-live/administrator</em>. <strong>Result:</strong> The copy runs Joomla 7;
+	<strong>System Information</strong> shows the new version.</li>
+	<li>Look at your list. <strong>Result:</strong> For every extension and every change of your own, you know whether
+	it works in Joomla 7, and what you have to do first.</li>
+</ol>
+<p>You have a plan for the major upgrade of the club site and you tried it on a copy. When everything on your list is
+solved, do the same on the live site: a backup first, the upgrade, the checks. Keep the copy until the live site has
+run well on Joomla 7 for a few weeks.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>A tour still has to be made. A Joomla Playground cannot download a new major version, so the tour can only show
+	the planning. Outline:</p>
+	<ol>
+		<li>System Dashboard, panel Information, System Information: the PHP and database versions.</li>
+		<li>Panel Manage, Extensions, filter Non-core Extensions.</li>
+		<li>Panel Manage, Plugins, search Backward Compatibility.</li>
+		<li>Panel Update, Joomla, Options: Update Channel <em>Joomla Next</em> and Minimum Stability (without saving).</li>
+	</ol>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Major upgrade</strong>: the update to a new major version (6 to 7), which may break extensions that use
+	old code.</li>
+	<li><strong>Pre-update check for the next major version</strong>: the check of the server and the extensions,
+	shown with the update channel <em>Joomla Next</em>.</li>
+	<li><strong>Compatibility of extensions</strong>: whether an extension works with the new version, according to its
+	maker and to your own test.</li>
+	<li><strong>Backward Compatibility plugin</strong>: a plugin that lets extensions written for the previous major
+	version keep working for a while.</li>
+	<li><strong>Test on a copy</strong>: trying the upgrade on a restored backup on your own computer before doing it on
+	the live site.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/migration/migration-migration-basics">User Guide: Migration Basics</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/migration/migration-and-upgrade-self-assessment">User Guide: Migration and Upgrade Self Assessment</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/migration/joomla-5-to-6-step-by-step">User Guide: Joomla 5 to 6 Planning and Upgrade Step by Step</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/migration/joomla-6-to-7-step-by-step">User Guide: Joomla 6 to 7 Planning and Upgrade Step by Step</a></li>
+	<li><a href="https://manual.joomla.org/docs/next/get-started/technical-requirements/">Joomla technical requirements</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Joomla 7 does not exist yet: check the release plan (date, last Joomla 6 minor version from which you can
+		upgrade, technical requirements) when it is known, and adjust the text.</li>
+		<li>Check what the backward compatibility plugins will be at the time of the 6 to 7 upgrade (for 5 to 6, the old
+		plugin had to be disabled and <em>Behaviour - Backward Compatibility 6</em> was added); the step on the copy follows
+		that pattern.</li>
+		<li>Check the label of the checkbox in the pre-update check for a major version
+		(<em>Acknowledge the warnings about potentially incompatible extensions and proceed with the update.</em>).</li>
+		<li>Screenshots: Pre-Update Check for the next major version, the plugin Behaviour - Backward Compatibility 6.</li>
+		<li>Make the tour of the outline above, and test it in the Joomla Playground.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

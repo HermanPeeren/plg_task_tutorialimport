@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>1.2 Spring cleaning: trash, versions and unused extensions</title>
+	<meta name="description" content="Clean up the club site: empty the trash, keep fewer old versions of articles, uninstall an extension you no longer use and clear the expired cache.">
+	<meta name="tutorial-tour" content="spring-cleaning-trash-versions-and-unused-extensions.json">
+	<meta name="tutorial-tour-steps" content="25">
+</head>
+<body>
+<main>
+<h1>1.2 Spring cleaning: trash, versions and unused extensions</h1>
+
+<p>Before the new cycling season starts, the club site gets a spring cleaning. Over the winter, test articles and
+cancelled rides went into the trash, every ride report collected a long row of old versions, and the countdown module
+you tried while building the site is still installed. In this tutorial you clear all of that away, so that the site is
+smaller, faster to back up and easier to keep safe.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sm:1.1">1.1 A weekly check in ten minutes</a></li>
+	<li><a href="cm:5.2">5.2 Delete Articles</a>: how articles go to the trash.</li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the club site with a few articles in the trash, an article that has been saved several times (a ride
+report or the <em>Sunday Morning Ride to the Lakes</em>), and an extension you no longer use. On the club site that is
+the module <em>Club Countdown</em>, which you tried in chapter 8 of Site Building; use any extension on your own site
+that you are sure you do not need.</p>
+<p>Deleting from the trash and uninstalling cannot be undone. Make a backup first (<a href="sm:2.1">2.1 Make a backup
+and download it</a>), or do this tutorial on your local copy first.</p>
+
+<h2>Steps</h2>
+<h3>Keep fewer old versions</h3>
+<p>Every time someone saves an article, Joomla keeps the old text as a version, so that you can go back to it. That is
+useful for a while, not for ever.</p>
+<ol>
+	<li>Click <strong>Content &gt; Articles</strong>, then the title <em>Sunday Morning Ride to the Lakes</em>.
+	<strong>Result:</strong> The article opens in the editor.</li>
+	<li>Click <strong>Versions</strong> in the toolbar. <strong>Result:</strong> The window <strong>Item Version
+	History</strong> lists all versions, newest first, with the date, the version note, the author and the number of
+	characters.</li>
+	<li>Tick the old versions you do not need. Leave the newest ones, and every version with <em>Yes</em> under
+	<strong>Keep Forever</strong>: those are meant to stay.</li>
+	<li>Click <strong>Delete</strong>. <strong>Result:</strong> The versions are removed from the list.</li>
+	<li>Close the window, then click <strong>Close</strong> in the toolbar of the article.</li>
+	<li>Click <strong>Options</strong> in the toolbar of the articles and open the tab <strong>Editing
+	Layout</strong>.</li>
+	<li>Check that <strong>Enable Versions</strong> is <em>Yes</em>, and set <strong>Maximum Versions</strong> to
+	<em>5</em> (the default is 10).</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<p>From now on Joomla keeps the five newest versions of every article; the oldest one goes away when an article is
+saved again. To keep one version for ever, select it in the window and click <strong>Keep On/Off</strong>.</p>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the window Item Version History of an article, with old versions ticked</figcaption>
+</figure>
+
+<h3>Empty the trash</h3>
+<p>An article in the trash is not on the site any more, but it is still in the database. Only <strong>Delete</strong>
+removes it.</p>
+<ol>
+	<li>In <strong>Content &gt; Articles</strong>, click <strong>Filter Options</strong>. <strong>Result:</strong> A row
+	of filters appears.</li>
+	<li>In <strong>- Select Status -</strong>, choose <em>Trashed</em>. <strong>Result:</strong> Only the articles in
+	the trash are listed, and the toolbar has a button <strong>Delete</strong>.</li>
+	<li>Look at every article in the list: is there one you still need? Then change its status back to
+	<em>Unpublished</em> instead.</li>
+	<li>Tick the box in the head of the table to select all articles in the trash.</li>
+	<li>Click <strong>Delete</strong> and confirm. <strong>Result:</strong> A message such as <em>2 articles
+	deleted.</em> The list is empty.</li>
+	<li>Click <strong>Clear</strong> next to the search field to show all articles again.</li>
+</ol>
+<p>Categories, menu items, modules and contacts have a trash of their own, with the same filter and the same
+<strong>Delete</strong> button. A category can only be deleted when no articles are left in it, not even in the
+trash.</p>
+
+<h3>Uninstall an extension you do not use</h3>
+<p>An extension you do not use still has to be updated, and its files are still on the server, also when it is
+disabled. If it has a security hole, your site has one too.</p>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Manage</strong> click <strong>Extensions</strong>.
+	<strong>Result:</strong> The page <strong>Extensions: Manage</strong> lists all installed extensions.</li>
+	<li>Click <strong>Filter Options</strong> and choose <em>Non-core Extensions</em> in <strong>- Select Extensions
+	-</strong>. <strong>Result:</strong> Only the extensions that you installed yourself are listed, such as Akeeba
+	Backup and <em>Club Countdown</em>.</li>
+	<li>For each extension in the list, ask: does the site still use it? Keep Akeeba Backup.</li>
+	<li>Tick <em>Club Countdown</em>. Click <strong>Actions</strong>, then <strong>Uninstall</strong>, and confirm.
+	<strong>Result:</strong> A message that the module was uninstalled successfully.</li>
+</ol>
+<p>Some extensions leave tables or folders behind after uninstalling. Their documentation tells you what to remove by
+hand.</p>
+
+<h3>Clear the expired cache</h3>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Maintenance</strong> click <strong>Clear
+	Cache</strong>. <strong>Result:</strong> The page <strong>Maintenance: Clear Cache</strong> lists the cache groups
+	and their sizes.</li>
+	<li>Click <strong>Clear Expired Cache</strong> in the toolbar and confirm. <strong>Result:</strong> <em>Expired
+	cached items have been cleared.</em></li>
+</ol>
+<p><strong>Clear Expired Cache</strong> only removes cache files that are out of date; Joomla makes the others again
+when it needs them. <strong>Delete All</strong> removes all cache files; the site is a little slower for a moment
+after that.</p>
+
+<h3>Clean up the media</h3>
+<ol>
+	<li>Click <strong>Content &gt; Media</strong> and look through the folders, for example the photos of old ride
+	reports.</li>
+	<li>Delete only files you are sure are not used any more: Joomla does not tell you whether an image is still in an
+	article. When in doubt, leave it.</li>
+</ol>
+
+<h3>View the result</h3>
+<ol>
+	<li>In <strong>Content &gt; Articles</strong>, filter on <em>Trashed</em> again. <strong>Result:</strong> No
+	articles.</li>
+	<li>In <strong>System</strong>, panel <strong>Manage</strong>, <strong>Extensions</strong>, filter on
+	<em>Non-core Extensions</em>. <strong>Result:</strong> Only the extensions the site really uses.</li>
+	<li>Open the front end. <strong>Result:</strong> The club site works as before; the countdown module is gone from
+	the page where it was.</li>
+</ol>
+<p>The club site has had its spring cleaning: no deleted articles in the database, fewer old versions, one extension
+less to update and an emptier cache. Do this every three to six months, or before a major upgrade
+(<a href="sm:3.4">3.4</a>).</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser. The Playground
+	already has the club site with two articles in the trash, a ride with four versions and the module <em>Club
+	Countdown</em>. The part about media is not in the tour.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Trash</strong>: the status <em>Trashed</em>; the item is off the site but still in the database until
+	you delete it.</li>
+	<li><strong>Content history (versions)</strong>: the old versions of an item that Joomla keeps when it is saved,
+	with <strong>Maximum Versions</strong> as the limit and <strong>Keep Forever</strong> for exceptions.</li>
+	<li><strong>Uninstall</strong>: removing an extension and its files from the site, which is safer than only
+	disabling it.</li>
+	<li><strong>Non-core extensions</strong>: the extensions that are not part of Joomla itself.</li>
+	<li><strong>Expired cache</strong>: cache files that are out of date and can be removed safely.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/system/system-purging-expired-cache-files">User Guide: Purge Expired Cache</a></li>
+	<li><a href="https://guide.joomla.org/tutorials/content-management/delete-archive-and-filter-articles/delete-articles">Tutorial: Delete Articles</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshot of the window Item Version History.</li>
+		<li>Screenshot of Extensions: Manage filtered on Non-core Extensions.</li>
+		<li>Test the tour in the Joomla Playground (the blueprint was checked against a local Joomla 6.2.2 copy, not in
+		the Playground itself). Check especially the step inside the version window (a dialog with an iframe), the
+		confirm dialogs of Delete and Clear Expired Cache, and whether the setup really creates four versions of the
+		article.</li>
+		<li><em>Club Countdown</em> is not in the Site Building series; either add it to chapter 8 of Site Building as
+		an extension that was tried and not used, or name another extension here.</li>
+		<li>Check that the old versions are removed when Maximum Versions is lowered only at the next save (and not at
+		once).</li>
+		<li>Unused media files: Joomla has no core tool to find images that are no longer used; decide whether to name a
+		third-party tool or leave it as it is.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

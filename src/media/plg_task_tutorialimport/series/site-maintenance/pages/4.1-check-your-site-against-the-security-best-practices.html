@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>4.1 Check your site against the security best practices</title>
+	<meta name="description" content="Go through the club site with a security checklist: only the Super Users you need, no username admin, no error messages for visitors, safe file permissions and Joomla's .htaccess.">
+	<meta name="tutorial-tour" content="check-your-site-against-the-security-best-practices.json">
+	<meta name="tutorial-tour-steps" content="22">
+</head>
+<body>
+<main>
+<h1>4.1 Check your site against the security best practices</h1>
+
+<p>When the club site went live, it got the settings of a live site. Since then, people have come and gone: Jack, who
+built the first version of the site, still has an account, and you once switched on error messages to find a problem.
+In this tutorial you go through the club site with a short checklist and close what is open.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sm:4">4 Security</a></li>
+	<li><a href="sm:3.1">3.1 Update Joomla</a> and <a href="sm:3.3">3.3 Update extensions</a>: the checklist
+	assumes that the site is up to date.</li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the live club site and a Super User account on it. You also need access to the files of the site: the
+file manager in the control panel of the host, or an SFTP program (<a href="sb:17.1">Site Building 17.1</a>). In the
+examples, Jack Carter (username <em>jack</em>) is the former webmaster who is still a Super User, and the ride leaders
+can log in to the backend (<a href="sb:11.4">Site Building 11.4</a>).</p>
+
+<h2>Steps</h2>
+<h3>Only the Super Users you need</h3>
+<ol>
+	<li>Click <strong>Users &gt; Manage</strong>.</li>
+	<li>Click <strong>Filter Options</strong> and choose <em>Super Users</em> in <strong>- Select Group -</strong>.
+	<strong>Result:</strong> The list shows only the Super Users.</li>
+	<li>Look at the columns <strong>Username</strong> and <strong>Last Visit</strong>. <strong>Result:</strong> You, and
+	<em>Jack Carter</em>, who has not logged in for more than a year.</li>
+	<li>Click <strong>Jack Carter</strong>, then the tab <strong>Assigned User Groups</strong>.</li>
+	<li>Untick <strong>Super Users</strong> and tick <strong>Registered</strong>: Jack is still a member of the club,
+	but no longer the webmaster.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<p>Every Super User can change everything, including the other Super Users. Keep that group small: you, and perhaps
+one board member who can take over in an emergency. Someone who only writes or publishes content needs a group with
+fewer permissions (see <a href="sb:11.3">Site Building 11.3</a>).</p>
+
+<h3>No username admin</h3>
+<ol>
+	<li>In the list of Super Users, look at your own <strong>Username</strong>. If it is <em>admin</em>,
+	<em>administrator</em>, <em>webmaster</em> or the name of the club, click your name.</li>
+	<li>Change <strong>Login Name (Username)</strong> into something that is not easy to guess, for example your first
+	name with a few letters of your surname.</li>
+	<li>Click <strong>Save &amp; Close</strong>. <strong>Result:</strong> From now on you log in with the new
+	username; the password stays the same.</li>
+</ol>
+<p>Automatic attacks try <em>admin</em> first. With another username, they have to guess two things instead of one.</p>
+
+<h3>Who can log in to the backend?</h3>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Setup</strong> click <strong>Global
+	Configuration</strong>, then the tab <strong>Permissions</strong>.</li>
+	<li>Click the groups one by one and look at <strong>Administrator Login</strong> in the column
+	<strong>Calculated Setting</strong>. <strong>Result:</strong> <em>Allowed</em> for <em>Manager</em>,
+	<em>Administrator</em> and <em>Super Users</em> (Joomla's default), and for <em>Ride Leaders</em> (Site Building
+	11.4). All other groups: <em>Not Allowed</em>.</li>
+	<li>If a group has <em>Allowed</em> that should not have it, set <strong>Administrator Login</strong> for that
+	group back to <em>Inherited</em>.</li>
+</ol>
+
+<h3>No error messages and debug information for visitors</h3>
+<ol>
+	<li>Still in the Global Configuration, click the tab <strong>Server</strong>.</li>
+	<li>Set <strong>Error Reporting</strong> to <em>None</em>.</li>
+	<li>Click the tab <strong>System</strong> and check that <strong>Debug System</strong> and <strong>Debug
+	Language</strong> are <em>No</em>.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<p>Error messages and debug information show file paths, database names and versions: exactly what an attacker wants to
+know. Switch them on only for a short time to find a problem, preferably on the local copy of the site
+(<a href="sm:6.2">6.2</a>).</p>
+<figure class="image"><img src="images/4.1/global-configuration-server.png" alt="Global Configuration, tab Server, with Error Reporting" width="1280" height="720" loading="lazy">
+<figcaption>Global Configuration, tab Server: Error Reporting set to None.</figcaption></figure>
+
+<h3>File permissions</h3>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Information</strong> click <strong>System
+	Information</strong>, then the tab <strong>Folder Permissions</strong>. <strong>Result:</strong> All folders are
+	<em>Writable</em>: Joomla can install updates.</li>
+	<li>Open the file manager in the control panel of the host and go to the folder of the site.</li>
+	<li>Check the permissions: <em>755</em> for folders, <em>644</em> for files, and <em>444</em> (read-only) for
+	<em>configuration.php</em>. Change any folder or file with <em>777</em> to 755 or 644.</li>
+</ol>
+<p>With 777, every user on the server may change the file: on shared hosting, that can include other websites. Joomla
+never needs it. An extension that asks for 777 is a reason to look for another extension.</p>
+
+<h3>Joomla's .htaccess</h3>
+<ol>
+	<li>In the file manager, check that the folder of the site has a file <em>.htaccess</em> (you may have to switch on
+	<em>show hidden files</em>). You made it in <a href="sb:4.2">Site Building 4.2</a> by renaming
+	<em>htaccess.txt</em>.</li>
+	<li>Open <em>.htaccess</em> and check that it starts with the lines of Joomla's <em>htaccess.txt</em>, such as
+	<em>Options -Indexes</em> (no lists of the files in a folder) and the header <em>X-Content-Type-Options</em>.</li>
+</ol>
+<p>A Joomla update can bring a new <em>htaccess.txt</em>, but never changes your <em>.htaccess</em>. After a major
+update, compare the two and copy the new lines into <em>.htaccess</em>, below your own redirects.</p>
+
+<h3>Read the installation messages</h3>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Information</strong> click <strong>Installation
+	Messages</strong>. <strong>Result:</strong> Messages from Joomla about settings that an update cannot change for
+	you, such as <em>HTTP Security Headers</em>.</li>
+	<li>Read every message. Do what it asks, or click <strong>Hide this message</strong> when you have decided.</li>
+</ol>
+
+<h3>View the result</h3>
+<ol>
+	<li>Click <strong>Users &gt; Manage</strong> and filter on <em>Super Users</em> again. <strong>Result:</strong> Only
+	the people who really need it, and none of them is called <em>admin</em>.</li>
+	<li>Log out and log in again with your new username. <strong>Result:</strong> It works; the old username no
+	longer does.</li>
+	<li>Open an address of the site that does not exist, such as <em>/rides/no-such-page</em>. <strong>Result:</strong>
+	The error page of the template, without file paths or technical details.</li>
+</ol>
+<p>The club site now has only the Super Users it needs, no easy username, no technical messages for visitors, safe file
+permissions and Joomla's own <em>.htaccess</em>. Do this check again after every major update and whenever someone
+leaves the board.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do the checks of this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser. The
+	tour covers the Super Users, the backend permissions, error reporting and the folder permissions. The Playground has
+	no host, so you check the file permissions and <em>.htaccess</em> on your own site.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Super Users</strong>: the group that may do everything, including changing other Super Users; keep it
+	as small as possible.</li>
+	<li><strong>Least privilege</strong>: every user gets only the groups and permissions their task needs.</li>
+	<li><strong>The admin username</strong>: the first username that automatic attacks try; use another one.</li>
+	<li><strong>Error reporting off on a live site</strong>: error messages and debug information help attackers, so
+	visitors must not see them.</li>
+	<li><strong>File permissions</strong>: who may read, write and run a file on the server; 755 for folders, 644 for
+	files, 444 for <em>configuration.php</em>, never 777.</li>
+	<li><strong>.htaccess</strong>: the settings file of the Apache web server in the folder of the site; Joomla's
+	version also blocks a few attacks.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/security/security-best-practices">User Guide: Best Practices</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/test-installations/test-installations-permissions-linux">User Guide: File Permissions: Linux</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/users/users-changing-user-groups">User Guide: Changing User's Groups</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshot of the users list filtered on Super Users, with the columns Username and Last Visit.</li>
+		<li>Screenshot of the permissions of a file manager of a control panel (differs per host; maybe leave out).</li>
+		<li>Test the tour in the Joomla Playground (the blueprint was checked against the templates of a local Joomla 6.2.2
+		copy, not in the Playground itself).</li>
+		<li>Check that changing a username does not log you out, and what the error page shows with Error Reporting
+		<em>None</em> on Joomla 6.2.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

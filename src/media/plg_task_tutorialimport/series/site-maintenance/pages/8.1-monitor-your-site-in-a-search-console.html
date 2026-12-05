@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>8.1 Monitor your site in a search console</title>
+	<meta name="description" content="Connect the live club site to Google Search Console, see which pages Google has found, and ask it to look at a new ride report.">
+</head>
+<body>
+<main>
+<h1>8.1 Monitor your site in a search console</h1>
+
+<p>A week after going live, the secretary of the Greenway Cycling Club searches for the club and finds the home page,
+but not the report of last Sunday's ride. Is the report missing, or is it just new? In this tutorial you connect the
+club site to Google Search Console, a free service that shows you what Google knows about your site, and you ask
+Google to look at the new ride report.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sm:8">8 Search engines after going live</a></li>
+	<li><a href="sb:15.1">SB 15.1 Robots and site metadata</a> and <a href="sb:17.4">SB 17.4 After going live</a>:
+	the live site is open to robots (<strong>Robots</strong> <em>index, follow</em>).</li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the live club site on its own domain, for example <em>https://greenwaycycling.example</em>, with a new
+ride report published, such as <em>Autumn Ride to the Old Mill</em>. You need a Google account for the club (not
+your personal one, so that the next webmaster can take it over) and access to the DNS settings of the domain, in the
+control panel of the host or of the domain registrar (<a href="sb:17.1">SB 17.1</a>).</p>
+
+<h2>Steps</h2>
+<h3>Add the club site to Search Console</h3>
+<ol>
+	<li>Go to <em>https://search.google.com/search-console</em> and sign in with the club's Google account.</li>
+	<li>Click <strong>Add property</strong> (in the list of properties at the top left).</li>
+	<li>Choose <strong>Domain</strong> and type the domain without <em>https://</em> and without <em>www</em>:
+	<em>greenwaycycling.example</em>. Click <strong>Continue</strong>. <strong>Result:</strong> Google shows a TXT
+	record, a line of text that starts with <em>google-site-verification=</em>.</li>
+	<li>Click <strong>Copy</strong> to copy the TXT record.</li>
+</ol>
+<p>A <em>Domain</em> property covers all forms of the address at once: with and without <em>www</em>, with
+<em>http://</em> and <em>https://</em>. That is why Google wants proof in the DNS of the domain itself.</p>
+
+<h3>Prove that the domain is yours</h3>
+<ol>
+	<li>In another browser tab, open the control panel of your host (or of your domain registrar) and go to the DNS
+	settings of <em>greenwaycycling.example</em>. In cPanel this is <strong>Zone Editor</strong>.</li>
+	<li>Add a record of the type <em>TXT</em> for the domain itself (the name is the domain, or <em>@</em>), and paste
+	the text from Google as its value. Save the record.</li>
+	<li>Go back to Search Console and click <strong>Verify</strong>. <strong>Result:</strong> <em>Ownership
+	verified</em>. If Google cannot find the record yet, wait an hour and click <strong>Verify</strong> again: a change
+	in the DNS can take a while.</li>
+</ol>
+<p>Leave the TXT record in place: if you remove it, Google no longer accepts you as the owner.</p>
+<figure class="screenshot-todo"><figcaption>Screenshot: Search Console, Add property, with the choice between Domain
+and URL prefix</figcaption></figure>
+<p>If you cannot change the DNS, choose <strong>URL prefix</strong> instead and type
+<em>https://greenwaycycling.example</em>. Download the HTML verification file that Google offers and upload it with
+the file manager of the host to the root folder of the site, the folder with Joomla's <em>index.php</em>. Joomla
+leaves files that exist alone, so the address of the file works at once.</p>
+
+<h3>Check a page: the new ride report</h3>
+<ol>
+	<li>Open the ride report on the club site and copy its address, for example
+	<em>https://greenwaycycling.example/rides/ride-reports/autumn-ride-to-the-old-mill</em>.</li>
+	<li>In Search Console, paste the address in the search field at the top: <strong>Inspect any URL</strong>, and
+	press Enter. <strong>Result:</strong> After a few seconds: <em>URL is not on Google</em> (Google has not seen it
+	yet) or <em>URL is on Google</em>.</li>
+	<li>If the page is not on Google, click <strong>Request indexing</strong>. <strong>Result:</strong> Google checks
+	the live page and says that the URL was added to a priority crawl queue.</li>
+</ol>
+<p>Requesting indexing is a request, not a promise: Google usually visits within a few days. You do not need to do
+this for every report: a new report is linked from the Ride Reports page, and with a sitemap (<a href="sm:8.2">8.2</a>)
+Google finds it by itself.</p>
+<figure class="screenshot-todo"><figcaption>Screenshot: URL inspection of a ride report, with the button Request
+indexing</figcaption></figure>
+
+<h3>Which pages are indexed, and which are not</h3>
+<ol>
+	<li>In the menu on the left, click <strong>Pages</strong> (under <strong>Indexing</strong>).
+	<strong>Result:</strong> A chart with the number of pages that are <em>Indexed</em> and <em>Not indexed</em>. For a
+	new site this report can take a few days to fill.</li>
+	<li>Scroll down to <strong>Why pages aren't indexed</strong>. Click a reason to see the pages it is about.</li>
+	<li>Look at the reasons with the club site in mind:
+		<ul>
+			<li><em>Excluded by 'noindex' tag</em>: pages where you set <strong>Robots</strong> to <em>noindex</em>,
+			such as the members' pages or the privacy page. That is what you wanted.</li>
+			<li><em>Not found (404)</em>: addresses that no longer exist, for example a renamed ride report. Make a
+			redirect for them (<a href="sm:7.4">7.4</a>).</li>
+			<li><em>Page with redirect</em>: for example the <em>http://</em> and <em>www</em> addresses that go to
+			the one secure address (<a href="sb:17.4">SB 17.4</a>). That is fine.</li>
+			<li><em>Duplicate without user-selected canonical</em> or <em>Alternate page with proper canonical
+			tag</em>: the same article under two addresses, for example on the blog page and on its own page.
+			Usually fine; Google chooses one.</li>
+			<li><em>Discovered - currently not indexed</em> and <em>Crawled - currently not indexed</em>: Google knows
+			the page but has not taken it into its index (yet). Wait, and make sure the page has real content.</li>
+		</ul>
+	</li>
+</ol>
+
+<h3>What people search for</h3>
+<ol>
+	<li>Click <strong>Performance</strong> in the menu on the left. <strong>Result:</strong> A chart of the last three
+	months with <strong>Total clicks</strong> and <strong>Total impressions</strong> (how often a page of the site
+	was shown in the results).</li>
+	<li>Click <strong>Average CTR</strong> and <strong>Average position</strong> to add them to the chart.</li>
+	<li>Below the chart, on the tab <strong>Queries</strong>, read the searches that showed the club site. Click the tab
+	<strong>Pages</strong> to see which pages they led to.</li>
+</ol>
+<p>A page with many impressions but few clicks may need a better title or meta description (<a href="cm:12.1">CM
+12.1</a>): that is what people see in the search results.</p>
+<figure class="screenshot-todo"><figcaption>Screenshot: the Performance report of the club site, tab
+Queries</figcaption></figure>
+
+<h3>Mail about problems</h3>
+<ol>
+	<li>Click <strong>Settings</strong> at the bottom of the menu on the left, then <strong>Users and
+	permissions</strong>.</li>
+	<li>Add the secretary (or a second board member) with <strong>Add user</strong>, with the permission
+	<em>Full</em>, so that the club does not depend on one person.</li>
+</ol>
+<p>Google sends mail to the owners and full users when it finds a serious problem, such as a page that is hacked or
+a sharp rise in errors. Read those mails.</p>
+
+<h3>View the result</h3>
+<ol>
+	<li>Click <strong>Overview</strong> in the menu on the left. <strong>Result:</strong> The summary of the club site:
+	performance, indexing and experience in one page.</li>
+	<li>A few days later, inspect the address of the ride report again. <strong>Result:</strong> <em>URL is on
+	Google</em>.</li>
+</ol>
+<p>The club site is connected to Google Search Console: you can see which pages Google knows and why it skips some,
+what people searched for, and you can ask Google to look at a new page. Look at it once a month, and after big
+changes to the site.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>No tour: this happens outside Joomla, in Google Search Console and in the DNS settings of the domain of a live
+	site.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Search console</strong>: a free service of a search engine (Google Search Console, Bing Webmaster
+	Tools) that shows how it sees your site.</li>
+	<li><strong>Property</strong>: a site in Search Console. A <em>Domain</em> property covers all addresses of a
+	domain; a <em>URL prefix</em> property covers only addresses that start with one prefix.</li>
+	<li><strong>Verification</strong>: proof that you own the site, with a TXT record in the DNS or a file on the
+	site.</li>
+	<li><strong>Indexing</strong>: the search engine takes a page into its index, so it can show it in its results. A
+	page can be known (crawled) and still not indexed.</li>
+	<li><strong>URL inspection</strong>: what the search engine knows about one address, with the option to request
+	indexing.</li>
+	<li><strong>Performance report</strong>: clicks, impressions, click-through rate (CTR) and average position of the
+	pages of your site in the search results, per search query and per page.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/seo/seo-monitoring-seo">User Guide: Monitoring SEO</a></li>
+	<li><a href="https://support.google.com/webmasters/answer/9128668">Google Search Console Help: Add a website
+	property</a></li>
+	<li><a href="https://www.bing.com/webmasters">Bing Webmaster Tools</a>: can import a verified site from Google
+	Search Console.</li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots of Search Console: Add property, URL inspection, the Performance report.</li>
+		<li>Check all labels of Google Search Console against its current interface (Add property, Domain, URL prefix,
+		Verify, Inspect any URL, Request indexing, Pages, Why pages aren't indexed and its reasons, Performance, Total
+		clicks, Total impressions, Average CTR, Average position, Settings, Users and permissions, Full). They are
+		written from knowledge of the interface, not checked in this draft.</li>
+		<li>Check the Help URL of Google (answer 9128668) and whether the guide wants links to Google at all.</li>
+		<li>The ride report <em>Autumn Ride to the Old Mill</em> is new in the example; check it against the names used
+		in the other Site Maintenance tutorials.</li>
+		<li>Decide whether Bing Webmaster Tools gets its own short part.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

@@ -36,15 +36,12 @@ final class SeriesReaderTest extends TestCase
         self::assertSame('https://guide.example/tutorials/category', $series->links['cm']['2.2']);
     }
 
-    public function testKnowsChaptersAndTheChapterOfAnItem(): void
+    public function testKnowsTheTitleAndKeyOfAnItem(): void
     {
         $series = (new SeriesReader())->read(self::FIXTURE);
         $tab    = $series->item('1.1a');
 
         self::assertNotNull($tab);
-        self::assertSame(['1'], array_map(static fn ($item) => $item->number, $series->chapters()));
-        self::assertSame('1', $series->chapterOf($tab)->number);
-        self::assertSame('0', $series->chapterOf($series->root())->number);
         self::assertSame('1.1a Windows', $tab->displayTitle());
         self::assertSame('tutorialimport:test-series:1.1a:menu', $series->key($tab, 'menu'));
     }

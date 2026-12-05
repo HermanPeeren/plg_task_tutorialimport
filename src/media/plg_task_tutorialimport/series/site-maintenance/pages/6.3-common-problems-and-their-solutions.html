@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>6.3 Common problems and their solutions</title>
+	<meta name="description" content="Solutions for the problems that occur most often on a Joomla site: an unsupported PHP version, no database connection, mail that does not arrive, a white page and more.">
+</head>
+<body>
+<main>
+<h1>6.3 Common problems and their solutions</h1>
+
+<h2>Goal</h2>
+<p>Find the solution for a problem that occurs on many Joomla sites, such as the club site. Each part below starts
+with what you see, then says what usually causes it and what to do. Look for the part that matches your problem; you
+do not need to read the others.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sm:6.2">6.2 When the site shows an error</a>: how to show the details of an error and where the log
+	files are.</li>
+	<li>Access to the control panel of your host, with its file manager (or FTP) and phpMyAdmin (or another database
+	tool).</li>
+	<li>A recent backup of the site (<a href="sm:2.1">2.1</a>). Make one before you change anything, if the site still
+	allows it.</li>
+</ul>
+
+<h2>Steps</h2>
+<h3>"Sorry, your PHP version is not supported"</h3>
+<p>The site shows only this message. The server runs a PHP version that is older than this Joomla version needs:
+Joomla 6.2 needs PHP 8.3 or newer. This often happens after you updated Joomla, or after you moved the site to another
+host.</p>
+<ol>
+	<li>Log in to the control panel of your host and look for the PHP settings, often called <em>PHP version</em> or
+	<em>PHP selector</em>.</li>
+	<li>Choose a PHP version that Joomla supports (see the technical requirements under More Information) for the
+	domain of the site.</li>
+	<li>Reload the site. <strong>Result:</strong> The site works again.</li>
+	<li>In the Administrator, click <strong>System</strong>, then in the panel <strong>Information</strong> click
+	<strong>System Information</strong>, and check the <strong>PHP Version</strong>.</li>
+</ol>
+<p>If the control panel has no PHP settings, ask your host. A host that offers no supported PHP version at all is a
+reason to look for another host. On your own computer, update the local server package (<a href="sb:2.1">SB
+2.1</a>).</p>
+
+<h3>No connection to the database</h3>
+<p>The site shows an error page that says Joomla could not connect to the database. Joomla cannot work without its
+database. The cause is one of these: the database server is down for a moment, the details in
+<em>configuration.php</em> are wrong (often after a move), or the database user was changed or removed.</p>
+<ol>
+	<li>Wait a few minutes and reload the site. Hosts sometimes restart the database server. If the site works again,
+	you are done.</li>
+	<li>In the control panel of your host, look up the database of the site: its name, its user, and the database
+	host (often <em>localhost</em>).</li>
+	<li>Open the file <em>configuration.php</em> in the folder of the site with the editor of the file manager.</li>
+	<li>Compare <em>public $host</em>, <em>public $user</em>, <em>public $db</em> and <em>public $dbprefix</em> with
+	what the control panel shows. The prefix must match the beginning of the names of the tables, which you see in
+	phpMyAdmin.</li>
+	<li>If you do not know whether <em>public $password</em> is right: give the database user a new password in the
+	control panel and type that password in <em>configuration.php</em>.</li>
+	<li>Check in the control panel that the database user has all privileges on the database.</li>
+	<li>Save <em>configuration.php</em> and reload the site. <strong>Result:</strong> The site works again.</li>
+</ol>
+<p>If the details are right and the site still has no connection, the database server itself has a problem: contact
+your host.</p>
+
+<h3>Mail from the site does not arrive</h3>
+<p>Members who register get no activation mail, or the secretary gets no messages from the contact form. Either the
+site does not send the mail, or the receiving mail server refuses it or files it as spam.</p>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Setup</strong> click <strong>Global
+	Configuration</strong>.</li>
+	<li>Click the tab <strong>Server</strong>. In the part <strong>Mail</strong>, check that <strong>Send Mail</strong> is <em>Yes</em>.</li>
+	<li>Check that <strong>From Email</strong> is an address of the domain of the site itself, such as
+	<em>secretary@greenwaycycling.example</em>. Mail that claims to come from another domain is often refused.</li>
+	<li>Set <strong>Mailer</strong> to <em>SMTP</em> and fill in the details of the mail server of the domain, as in
+	<a href="sb:17.4">SB 17.4</a>.</li>
+	<li>Click <strong>Save</strong>, then <strong>Send Test Mail</strong>. <strong>Result:</strong> A message that the
+	email was sent, and the test mail in the mailbox of your account.</li>
+	<li>If the test mail does not arrive, look in the spam folder.</li>
+	<li>If it is in the spam folder, ask your host whether the domain has SPF and DKIM records for the mail server you
+	use.</li>
+	<li>If the test mail arrives but contact form messages do not, open the contact (<strong>Components &gt; Contacts</strong>)
+	and check its <strong>Email</strong> address.</li>
+</ol>
+<p>On your own computer, mail usually cannot leave at all; catch it with a mail catcher, as in <a href="sb:4.3">SB
+4.3</a>.</p>
+
+<h3>A white page or an HTTP 500 error</h3>
+<p>The site, or the Administrator, shows an empty white page or a page from the server with <em>500</em>. The error
+happened before Joomla could show its own error page. Common causes: an extension that does not work with the PHP
+version or the Joomla version, too little memory or time for PHP, or a broken file after an update that did not
+finish. Think about what changed just before the problem started.</p>
+<ol>
+	<li>Open the PHP error log of the server: in the control panel of your host, often under <em>Logs</em> or
+	<em>Errors</em>, or a file <em>error_log</em> in the folder of the site. <strong>Result:</strong> At the end, the
+	last error, with a file and a line.</li>
+	<li>If the file is in the folder of an extension (for example <em>plugins/system/...</em>), disable that extension.
+	If you can still reach the Administrator: <strong>System</strong>, panel <strong>Manage</strong>,
+	<strong>Extensions</strong>.</li>
+	<li>If you cannot reach the Administrator: open phpMyAdmin, open the table that ends in <em>_extensions</em>, find
+	the row of the extension (column <em>element</em>), and set its <em>enabled</em> to <em>0</em>.</li>
+	<li>If the log says <em>Allowed memory size exhausted</em> or <em>Maximum execution time exceeded</em>, ask your
+	host to raise the memory limit or the time limit of PHP.</li>
+	<li>If there is no PHP error log: open <em>configuration.php</em> with the editor of the file manager and set
+	<em>public $debug = true;</em> and <em>public $error_reporting = 'maximum';</em>. Reload the page to see the
+	error.</li>
+	<li>When the site works again, set <em>$debug</em> back to <em>false</em> and <em>$error_reporting</em> back to
+	<em>'none'</em>.</li>
+</ol>
+<p>If <em>configuration.php</em> cannot be saved, its permissions are probably 444 (read-only). Change them to 644
+with the file manager, save, and set them back to 444. If nothing helps, restore the last backup from before the
+problem (<a href="sm:2.3">2.3</a>).</p>
+
+<h3>The site looks unstyled</h3>
+<p>The pages show text and links, but no layout, colours or menus: the browser does not load the CSS. This often
+starts after you renamed <em>htaccess.txt</em> to <em>.htaccess</em> (<a href="sb:4.2">SB 4.2</a>). The server
+compresses CSS and JavaScript itself, and the section <em>GZIP &amp; BROTLI</em> in <em>.htaccess</em> compresses them
+a second time.</p>
+<ol>
+	<li>Open the developer tools of your browser (<kbd>F12</kbd>) and reload the page. On the tab <em>Console</em> or
+	<em>Network</em>, look for <em>ERR_CONTENT_DECODING_FAILED</em>.</li>
+	<li>Open <em>.htaccess</em> in the folder of the site with the editor of the file manager.</li>
+	<li>Find the part that starts with <em>## GZIP &amp; BROTLI</em> and put a <em>#</em> in front of every line of
+	the block <em>&lt;IfModule mod_headers.c&gt;</em> ... <em>&lt;/IfModule&gt;</em> under it.</li>
+	<li>Save the file and reload the page. <strong>Result:</strong> The site has its layout again.</li>
+</ol>
+
+<h3>"The most recent request was denied because it had an invalid security token"</h3>
+<p>You see this message after logging in or saving a form. Every Joomla form carries a security token that belongs to
+the session; the message means the token did not match. Usually the session expired because the form was open for a
+long time, or the browser did not keep the cookie of the site.</p>
+<ol>
+	<li>Reload the page and try again.</li>
+	<li>If it happens often while editing long ride reports: click <strong>System</strong>, then in the panel
+	<strong>Setup</strong> click <strong>Global Configuration</strong>.</li>
+	<li>On the tab <strong>System</strong>, raise <strong>Session Lifetime (minutes)</strong>, for example to
+	<em>60</em>.</li>
+	<li>On the tab <strong>Site</strong>, check that <strong>Cookie Domain</strong> and <strong>Cookie Path</strong>
+	are empty, unless you know why they are set.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+	<li>If visitors get the message on a page with a form, such as the contact page or <em>Join the Club</em>, exclude
+	that page from the page cache (<a href="sm:7.1">7.1</a>).</li>
+</ol>
+
+<h3>Changes do not show on the site</h3>
+<p>You changed a ride report, but visitors still see the old version. The site or the browser shows a stored copy of
+the page.</p>
+<ol>
+	<li>Reload the page in your browser while you bypass its cache: <kbd>Ctrl</kbd>+<kbd>F5</kbd> (on a Mac:
+	<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>).</li>
+	<li>If you use caching on the site (<a href="sm:7.1">7.1</a>): click <strong>System</strong>, then in the panel
+	<strong>Maintenance</strong> click <strong>Clear Cache</strong>.</li>
+	<li>Click <strong>Delete All</strong>. <strong>Result:</strong> The message <em>All cache group(s) have been
+	cleared.</em></li>
+</ol>
+
+<h3>Other problems</h3>
+<ul>
+	<li>An article or module cannot be edited and shows a padlock: see <a href="sm:6.1">6.1</a>, Global Check-in.</li>
+	<li>A page that used to exist gives <em>404</em>: see <a href="sm:7.4">7.4 Broken links and redirects</a>.</li>
+	<li>You cannot log in to the Administrator any more: see <a href="sm:5.2">5.2 Locked out: recover the Super User
+	password</a>.</li>
+	<li>The site was hacked: see <a href="sm:4.4">4.4 Your site is hacked: what now?</a></li>
+	<li>The list of site modules stays empty while the site does show modules: the database server may have too little
+	memory for sorting (the MySQL setting <em>sort_buffer_size</em>). Ask your host to raise it to at least 256K.</li>
+</ul>
+<p>Still stuck? Ask on the Joomla forum, and include the versions from System Information and the exact error
+message.</p>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/problems/problems-unsupported-php-version">User Guide: Unsupported PHP Version Installation Error</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/problems/problems-unable-to-connect-to-the-database">User Guide: Database Connection</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/problems/problems-get-locally-hosted-joomla-website-e-mail-functions-to-work">User Guide: Local Host Email</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/problems/problems-assorted-issues">User Guide: Assorted Issues</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/problems/problems-fatalerror">User Guide: Fatal Error</a></li>
+	<li><a href="https://downloads.joomla.org/technical-requirements">Joomla technical requirements</a></li>
+	<li><a href="https://forum.joomla.org/">Joomla forum</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Check the exact text of the database connection error in Joomla 6.2 on a site whose database is not
+		reachable (the language files have <em>Could not connect to database.</em>; what the visitor sees depends on
+		Debug System).</li>
+		<li>Screenshot of the page <em>Sorry, your PHP version is not supported</em>.</li>
+		<li>Check that the order of the parts matches how often the problems occur (ask the forum moderators).</li>
+		<li>Decide whether the Forum Post Assistant (FPA) gets a part of its own.</li>
+		<li>The old User Guide also has parts that are not taken over here (a redirect bug of Joomla 4.0.6, an update
+		problem of 4.0.4, articles imported directly into the database): check that they are no longer needed.</li>
+		<li>Check the URL of the technical requirements page.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

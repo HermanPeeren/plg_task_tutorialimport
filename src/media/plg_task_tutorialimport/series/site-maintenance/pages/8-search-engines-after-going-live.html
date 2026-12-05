@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>8 Search engines after going live</title>
+	<meta name="description" content="Check how search engines see the live club site, and keep the search index and the list of pages up to date.">
+</head>
+<body>
+<main>
+<h1>8 Search engines after going live</h1>
+
+<p>The Greenway Cycling Club site is live. Every week a ride leader writes a new ride report, and the club hopes that
+people who search for <em>cycling club</em> and the name of the town find those reports. In this chapter you look at
+the club site through the eyes of a search engine: which pages it knows, which ones it skips and why, and what people
+searched for before they clicked. You also keep the club's own site search and the list of pages for search engines
+up to date.</p>
+
+<h2>What you will be able to do</h2>
+<ul>
+	<li>Connect the club site to a search console and read its reports: which pages are indexed, which are not, and
+	which searches bring visitors.</li>
+	<li>Ask a search engine to look at a new ride report.</li>
+	<li>Keep the Smart Search index of the site up to date, by hand and automatically.</li>
+	<li>Decide how search engines get a list of all pages of the site: a sitemap extension, a feed, or the links of
+	your menus.</li>
+</ul>
+
+<h2>Two kinds of search, two indexes</h2>
+<p>In Site Building you prepared the club site for search engines (<a href="sb:15">SB 15</a>) and gave it its own
+search box with Smart Search (<a href="sb:9.2">SB 9.2</a>). Both work with an <em>index</em>: a list of words and the
+pages they are on, made in advance so that searching is fast.</p>
+<ul>
+	<li><strong>A search engine</strong> such as Google or Bing keeps its index on its own servers. Its robot visits the
+	club site, follows the links and reads the pages. You cannot change that index directly, but a <em>search
+	console</em> shows you what is in it and lets you ask for a new visit.</li>
+	<li><strong>Smart Search</strong> keeps its index in the database of the club site. Joomla updates it when you save
+	an article, but not always after other changes. You can rebuild it in the Administrator or with a command on the
+	server.</li>
+</ul>
+<p>After going live, the work is mostly checking: once a week or once a month you look at the reports, fix what is
+wrong (a page that is missing, a page that should not be found) and keep the indexes fresh.</p>
+<figure class="screenshot-todo"><figcaption>Diagram: on the left a search engine robot that reads the live club site
+(pages, robots.txt, sitemap) into the index of the search engine, with the search console as a window on that index;
+on the right Smart Search, which reads the articles of the database into its own index for the search box of the
+site.</figcaption></figure>
+
+<h2>The tutorials of this chapter</h2>
+<ul>
+	<li><a href="sm:8.1">8.1 Monitor your site in a search console</a></li>
+	<li><a href="sm:8.2">8.2 Keep the search index and the sitemap up to date</a></li>
+</ul>
+<p>To rebuild the Smart Search index automatically, you need a scheduler or the command line: see
+<a href="sm:9">9 Scheduled tasks</a> and <a href="sm:10">10 The command line</a>. Pages that search engines report as
+<em>not found</em> are handled in <a href="sm:7.4">7.4 Broken links and redirects</a>.</p>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/seo/seo-seo-basics">User Guide: SEO Basics</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/seo/seo-monitoring-seo">User Guide: Monitoring SEO</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>The diagram of the two indexes (see the placeholder).</li>
+		<li>The User Guide URLs use <em>/user-guide/</em> (as in the item list); the Site Building pages use
+		<em>/user-manual/</em>. Check which form is current.</li>
+		<li>The old article <em>Monitoring SEO</em> is mostly about Google Analytics; check whether it still fits as
+		More Information.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

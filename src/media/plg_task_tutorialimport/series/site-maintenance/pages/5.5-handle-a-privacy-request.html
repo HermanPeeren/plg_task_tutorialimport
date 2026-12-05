@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>5.5 Handle a privacy request</title>
+	<meta name="description" content="Send a member a copy of the data the club site keeps about him, remove the data of a former member, and do both within the legal time limit.">
+	<meta name="tutorial-tour" content="handle-a-privacy-request.json">
+	<meta name="tutorial-tour-steps" content="13">
+</head>
+<body>
+<main>
+<h1>5.5 Handle a privacy request</h1>
+
+<p>Two requests came in through the page <em>Your data</em> in the footer of the club site. Peter Jones, a member,
+wants to know which data the club keeps about him. Jan de Vries left the club last year and wants his data removed.
+The law gives the club a month to answer. In this tutorial you handle both requests from start to finish.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:16.1">Site Building 16.1 Privacy policy and consent</a>: the privacy policy, the consent and the menu
+	item <em>Your data</em> with the request form.</li>
+	<li><a href="sb:17.4">Site Building 17.4 After going live</a>: the site sends mail.</li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the club site with two users: <em>Peter Jones</em> (username <em>peter</em>) and <em>Jan de Vries</em>
+(username <em>jan</em>), both in <em>Registered</em>. To make the requests yourself: open <em>Your data</em> in the
+footer, fill in Peter's email address with <strong>Request Type</strong> <em>Export</em>, and confirm the request with
+the link in the email (use the mail catcher of <a href="sb:4.3">Site Building 4.3</a> on the local copy). Do the same
+for Jan with <em>Remove</em>.</p>
+
+<h2>Steps</h2>
+<h3>How a request comes in</h3>
+<ol>
+	<li>Someone fills in the form <em>Your data</em>: an email address and a <strong>Request Type</strong>,
+	<em>Export</em> or <em>Remove</em>. <strong>Result:</strong> Joomla sends an email with a confirmation link to that
+	address. The link is valid for 24 hours.</li>
+	<li>The person clicks the link. <strong>Result:</strong> The request is <em>Confirmed</em>, and the Super Users get
+	the email <em>Information Request Confirmed By User</em>.</li>
+</ol>
+<p>The confirmation proves that the request comes from the owner of the email address. A request that is not confirmed
+stays <em>Pending</em>; you cannot export or remove anything for it. When someone asks by letter or phone, click
+<strong>New</strong> on the page with requests, fill in <strong>Email</strong> and <strong>Request Type</strong>, and
+click <strong>Save &amp; Close</strong>: Joomla then sends the confirmation email.</p>
+
+<h3>The list of requests</h3>
+<ol>
+	<li>Click <strong>Users &gt; Privacy &gt; Requests</strong>. <strong>Result:</strong> The page <strong>Privacy:
+	Information Requests</strong>, with the email address, the <strong>Status</strong>, the <strong>Request Type</strong>
+	and the date <strong>Requested</strong> of each request.</li>
+	<li>Look for the badge <em>Urgent</em>. <strong>Result:</strong> It appears on confirmed requests that are older than 14
+	days and not completed yet.</li>
+</ol>
+<p>Within the European Union, the club must answer a request within one month. Joomla calls a request urgent after 14
+days (<strong>Options</strong>, <strong>Days To Consider Request Urgent</strong>), so that you still have time.</p>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: Privacy: Information Requests with a confirmed export request and an urgent removal
+	request</figcaption>
+</figure>
+
+<h3>An export request</h3>
+<ol>
+	<li>Click Peter's email address. <strong>Result:</strong> <strong>Privacy: Review Information Request</strong>,
+	with the request on the left and its history (<strong>Action Log</strong>) on the right.</li>
+	<li>Click <strong>Export Data</strong>. <strong>Result:</strong> Your browser downloads an XML file with everything
+	the extensions of the site know about Peter: his account, his profile fields, his consents, his actions in the log,
+	his contact messages.</li>
+	<li>Open the file and read it. Add by hand what is not in it, for example data in an extension without privacy
+	support, or the member list of the secretary.</li>
+	<li>Click <strong>Email Data Export</strong>. <strong>Result:</strong> <em>The data export has been emailed.</em>
+	Peter receives the XML file as an attachment.</li>
+	<li>Click <strong>Complete</strong>. <strong>Result:</strong> <em>The request has been completed.</em> The status is
+	<em>Completed</em>.</li>
+</ol>
+
+<h3>A removal request</h3>
+<ol>
+	<li>Click Jan's email address.</li>
+	<li>Before you remove anything, check whether the club must keep some of the data, for example for the accounts of
+	the membership fees. Removing cannot be undone.</li>
+	<li>Click <strong>Delete Data</strong>. <strong>Result:</strong> <em>Data removed</em>. Joomla replaced Jan's name with
+	<em>User ID</em> and a number, his username with random characters and his email address with an address that does
+	not exist, and blocked the account.</li>
+	<li>Click Jan's request again, and click <strong>Complete</strong>.</li>
+	<li>Click <strong>Users &gt; User Actions Log</strong>, search for <em>jan</em>, tick the entries and click
+	<strong>Delete</strong>: the log keeps the old username otherwise.</li>
+</ol>
+<p>Joomla only removes what extensions with privacy support know about. Remove the rest by hand: Jan's name in ride
+reports he wrote, emails in the mailbox of the secretary, a spreadsheet of members.</p>
+
+<h3>View the result</h3>
+<ol>
+	<li>Click <strong>Users &gt; Privacy &gt; Requests</strong>. <strong>Result:</strong> Both requests have the status
+	<em>Completed</em>, and none is urgent.</li>
+	<li>Click <strong>Users &gt; Manage</strong>. <strong>Result:</strong> Jan's account is now called <em>User ID</em>
+	with a number, and is blocked.</li>
+	<li>In the menu on the left, click the dashboard icon next to <strong>Privacy</strong>. <strong>Result:</strong> The
+	<strong>Privacy: Dashboard</strong>, with no active requests and no <em>Outstanding Urgent Requests</em>.</li>
+</ol>
+<p>Peter has a copy of his data and Jan's data is gone, both well within the month. Each request keeps its own history,
+so the club can show later what it did and when.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser. The Playground
+	cannot send mail, so it already has Peter's and Jan's confirmed requests; the email with the export is not sent.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Export request</strong>: a person asks for a copy of their personal data; Joomla collects it from all
+	extensions with privacy support into one XML file.</li>
+	<li><strong>Removal request</strong>: a person asks to have their data removed; Joomla anonymises the account and the
+	data that extensions with privacy support know about.</li>
+	<li><strong>Privacy Dashboard</strong>: the overview of the requests and the status check of the privacy
+	settings.</li>
+	<li><strong>Deadlines</strong>: a month to answer in the EU; Joomla marks requests as urgent after 14 days.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/privacy/privacy-privacy-workflow">User Guide: Privacy Workflow</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshot of the list of requests with the badge Urgent.</li>
+		<li>Screenshot of Privacy: Review Information Request with the toolbar buttons.</li>
+		<li>Check what the XML export of a member of the club site contains on Joomla 6.2 (which privacy plugins add
+		data). By the code of 6.2.2, <em>Delete Data</em> renames the account to <em>User ID n</em>, and the plugin
+		Privacy - Action Logs exports but does not remove log entries: check this on a real site.</li>
+		<li>Check the legal facts (one month, extendable; what may be kept) with someone who knows the law, or link to an
+		official page; the club may not be in the EU.</li>
+		<li>Test the tour in the Joomla Playground.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

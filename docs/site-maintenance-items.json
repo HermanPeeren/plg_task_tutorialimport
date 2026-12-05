@@ -1,0 +1,667 @@
+[
+  {
+    "number": "0",
+    "title": "Site Maintenance",
+    "alias": "site-maintenance",
+    "parent": null,
+    "type": "overview + reference",
+    "file": "pages/0-site-maintenance.html",
+    "prerequisites": [
+      "SB 17"
+    ],
+    "concepts": "keeping a live site safe, up to date and working; a maintenance routine; order of the series",
+    "existingArticles": [],
+    "comment": "Series intro. Continues the running example of Site Building: the Greenway Cycling Club site is live (SB 17) and now has to be kept in shape."
+  },
+  {
+    "number": "1",
+    "title": "A maintenance routine",
+    "alias": "a-maintenance-routine",
+    "parent": "0",
+    "type": "overview",
+    "file": "pages/1-a-maintenance-routine.html",
+    "prerequisites": [
+      "0"
+    ],
+    "concepts": "what to check every week, month and year; System Dashboard; post-installation messages",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/system/system-top-10-stupidest-administrator-tricks"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "1.1",
+    "title": "A weekly check in ten minutes",
+    "alias": "a-weekly-check-in-ten-minutes",
+    "parent": "1",
+    "type": "tutorial",
+    "file": "pages/1.1-a-weekly-check-in-ten-minutes.html",
+    "prerequisites": [
+      "1"
+    ],
+    "concepts": "System Dashboard, update notices, post-installation messages, Global Check-in, messages and logs",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/system/system-top-10-stupidest-administrator-tricks",
+      "https://guide.joomla.org/user-guide/articles/articles-article-check-in"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "1.2",
+    "title": "Spring cleaning: trash, versions and unused extensions",
+    "alias": "spring-cleaning-trash-versions-and-unused-extensions",
+    "parent": "1",
+    "type": "tutorial",
+    "file": "pages/1.2-spring-cleaning-trash-versions-and-unused-extensions.html",
+    "prerequisites": [
+      "1.1"
+    ],
+    "concepts": "empty the trash, content history (versions), uninstall unused extensions, unused media files, expired cache",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/system/system-purging-expired-cache-files"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "2",
+    "title": "Backups",
+    "alias": "backups",
+    "parent": "0",
+    "type": "overview",
+    "file": "pages/2-backups.html",
+    "prerequisites": [
+      "1"
+    ],
+    "concepts": "backup strategy: files and database, how often, keep copies off the server, test a restore",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/system/system-backup"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "2.1",
+    "title": "Make a backup and download it",
+    "alias": "make-a-backup-and-download-it",
+    "parent": "2",
+    "type": "tutorial",
+    "file": "pages/2.1-make-a-backup-and-download-it.html",
+    "prerequisites": [
+      "SB 17.2"
+    ],
+    "concepts": "backup profile, backup archive, storing backups off the server",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/system/system-backup"
+    ],
+    "comment": "Uses Akeeba Backup, installed in SB 17.2."
+  },
+  {
+    "number": "2.2",
+    "title": "Back up automatically",
+    "alias": "back-up-automatically",
+    "parent": "2",
+    "type": "tutorial",
+    "file": "pages/2.2-back-up-automatically.html",
+    "prerequisites": [
+      "2.1",
+      "9.1"
+    ],
+    "concepts": "scheduled backups, how many backups to keep, backups to remote storage",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/system/system-backup",
+      "https://guide.joomla.org/user-guide/scheduled-tasks/how-to-schedule-a-task"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "2.3",
+    "title": "Restore a backup on your local computer",
+    "alias": "restore-a-backup-on-your-local-computer",
+    "parent": "2",
+    "type": "tutorial",
+    "file": "pages/2.3-restore-a-backup-on-your-local-computer.html",
+    "prerequisites": [
+      "2.1",
+      "SB 2"
+    ],
+    "concepts": "restore with Kickstart, a test copy of the live site, settings that differ on a copy",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/system/system-backup"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "3",
+    "title": "Updates",
+    "alias": "updates",
+    "parent": "0",
+    "type": "overview",
+    "file": "pages/3-updates.html",
+    "prerequisites": [
+      "2"
+    ],
+    "concepts": "minor update vs major upgrade, update notifications, automated core updates, update sites",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/migration",
+      "https://guide.joomla.org/user-guide/migration/migration-version-update"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "3.1",
+    "title": "Update Joomla",
+    "alias": "update-joomla",
+    "parent": "3",
+    "type": "tutorial",
+    "file": "pages/3.1-update-joomla.html",
+    "prerequisites": [
+      "2.1"
+    ],
+    "concepts": "Joomla Update, pre-update check, a backup first",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/migration/migration-version-update"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "3.2",
+    "title": "Automated core updates and update notifications",
+    "alias": "automated-core-updates-and-update-notifications",
+    "parent": "3",
+    "type": "tutorial",
+    "file": "pages/3.2-automated-core-updates-and-update-notifications.html",
+    "prerequisites": [
+      "3.1"
+    ],
+    "concepts": "automated core updates, update notification e-mail, the plugins behind them",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/plugins/plugins-plugin-joomla-update-notification",
+      "https://guide.joomla.org/user-guide/migration/migration-version-update"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "3.3",
+    "title": "Update extensions",
+    "alias": "update-extensions",
+    "parent": "3",
+    "type": "tutorial",
+    "file": "pages/3.3-update-extensions.html",
+    "prerequisites": [
+      "3.1"
+    ],
+    "concepts": "Extensions: Update, update sites, download keys, vulnerable extensions",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/extensions/extensions-installing-an-extension",
+      "https://guide.joomla.org/user-guide/extensions/extensions-vulnerable-extensions"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "3.4",
+    "title": "Plan a major upgrade and test it on a copy",
+    "alias": "plan-a-major-upgrade-and-test-it-on-a-copy",
+    "parent": "3",
+    "type": "tutorial",
+    "file": "pages/3.4-plan-a-major-upgrade-and-test-it-on-a-copy.html",
+    "prerequisites": [
+      "3.1",
+      "2.3"
+    ],
+    "concepts": "pre-update check for the next major version, compatibility of extensions, Backward Compatibility plugin, test on a copy",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/migration/migration-migration-basics",
+      "https://guide.joomla.org/user-guide/migration/migration-and-upgrade-self-assessment",
+      "https://guide.joomla.org/user-guide/migration/joomla-5-to-6-step-by-step",
+      "https://guide.joomla.org/user-guide/migration/joomla-6-to-7-step-by-step"
+    ],
+    "comment": "The older migration pages (3 to 4, 2.5 to 3, 1.5 to 4, 1.0 to 1.5) stay reference only, linked from 3."
+  },
+  {
+    "number": "4",
+    "title": "Security",
+    "alias": "security",
+    "parent": "0",
+    "type": "overview",
+    "file": "pages/4-security.html",
+    "prerequisites": [
+      "3"
+    ],
+    "concepts": "updates first, least privilege, strong logins, HTTP headers, keep an eye on the site",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/security",
+      "https://guide.joomla.org/user-guide/security/security-best-practices"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "4.1",
+    "title": "Check your site against the security best practices",
+    "alias": "check-your-site-against-the-security-best-practices",
+    "parent": "4",
+    "type": "tutorial",
+    "file": "pages/4.1-check-your-site-against-the-security-best-practices.html",
+    "prerequisites": [
+      "4"
+    ],
+    "concepts": "Super Users, the admin username, file permissions, error reporting off on a live site, .htaccess",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/security/security-best-practices",
+      "https://guide.joomla.org/user-guide/test-installations/test-installations-permissions-linux"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "4.2",
+    "title": "HTTP headers",
+    "alias": "http-headers",
+    "parent": "4",
+    "type": "tutorial",
+    "file": "pages/4.2-http-headers.html",
+    "prerequisites": [
+      "4.1"
+    ],
+    "concepts": "HTTP Headers plugin, HSTS, Content Security Policy, X-Frame-Options",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/security/security-http-headers"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "4.3",
+    "title": "Strong logins for everyone with backend access",
+    "alias": "strong-logins-for-everyone-with-backend-access",
+    "parent": "4",
+    "type": "tutorial",
+    "file": "pages/4.3-strong-logins-for-everyone-with-backend-access.html",
+    "prerequisites": [
+      "SB 11.5"
+    ],
+    "concepts": "enforce multi-factor authentication for groups, password rules, passkeys",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/users/users-multi-factor-authentication",
+      "https://guide.joomla.org/user-guide/users/users-user-password-security",
+      "https://guide.joomla.org/user-guide/users/users-webauthn-passwordless-login"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "4.4",
+    "title": "Your site is hacked: what now?",
+    "alias": "your-site-is-hacked-what-now",
+    "parent": "4",
+    "type": "how-to guide",
+    "file": "pages/4.4-your-site-is-hacked-what-now.html",
+    "prerequisites": [
+      "2.3"
+    ],
+    "concepts": "take the site offline, restore a clean backup, change all passwords, find the cause",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/security/security-best-practices"
+    ],
+    "comment": "How-to guide, not a tutorial: there is no example to repeat."
+  },
+  {
+    "number": "5",
+    "title": "Users",
+    "alias": "users",
+    "parent": "0",
+    "type": "overview",
+    "file": "pages/5-users.html",
+    "prerequisites": [],
+    "concepts": "user management, user actions log, mass mail, privacy requests",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/users"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "5.1",
+    "title": "Help a user: block, reset a password, change groups",
+    "alias": "help-a-user-block-reset-a-password-change-groups",
+    "parent": "5",
+    "type": "tutorial",
+    "file": "pages/5.1-help-a-user-block-reset-a-password-change-groups.html",
+    "prerequisites": [
+      "SB 11.1"
+    ],
+    "concepts": "block a user, password reset, user groups, user notes",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/users/users-changing-user-groups",
+      "https://guide.joomla.org/user-guide/users/users-user-password-reset"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "5.2",
+    "title": "Locked out: recover the Super User password",
+    "alias": "locked-out-recover-the-super-user-password",
+    "parent": "5",
+    "type": "how-to guide",
+    "file": "pages/5.2-locked-out-recover-the-super-user-password.html",
+    "prerequisites": [],
+    "concepts": "admin password recovery: through the database or the command line",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/users/users-admin-password-recovery"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "5.3",
+    "title": "Who did what? The user actions log",
+    "alias": "who-did-what-the-user-actions-log",
+    "parent": "5",
+    "type": "tutorial",
+    "file": "pages/5.3-who-did-what-the-user-actions-log.html",
+    "prerequisites": [],
+    "concepts": "action logs, filters, export, deleting old logs",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/users/users-user-actions-log"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "5.4",
+    "title": "Mail all members",
+    "alias": "mail-all-members",
+    "parent": "5",
+    "type": "tutorial",
+    "file": "pages/5.4-mail-all-members.html",
+    "prerequisites": [
+      "SB 11.2"
+    ],
+    "concepts": "Mass Mail Users, user groups",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/mail-templates/mass-mail-users"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "5.5",
+    "title": "Handle a privacy request",
+    "alias": "handle-a-privacy-request",
+    "parent": "5",
+    "type": "tutorial",
+    "file": "pages/5.5-handle-a-privacy-request.html",
+    "prerequisites": [
+      "SB 16.1"
+    ],
+    "concepts": "export request, removal request, Privacy Dashboard, deadlines",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/privacy/privacy-privacy-workflow"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "6",
+    "title": "Site health and problems",
+    "alias": "site-health-and-problems",
+    "parent": "0",
+    "type": "overview",
+    "file": "pages/6-site-health-and-problems.html",
+    "prerequisites": [],
+    "concepts": "System Information, database check, error reporting, log files",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/problems",
+      "https://guide.joomla.org/user-guide/problems/problems-assorted-issues"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "6.1",
+    "title": "Check the health of your site",
+    "alias": "check-the-health-of-your-site",
+    "parent": "6",
+    "type": "tutorial",
+    "file": "pages/6.1-check-the-health-of-your-site.html",
+    "prerequisites": [
+      "1.1"
+    ],
+    "concepts": "System Information, Database: fix the table structure, folder permissions, Global Check-in",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/problems/problems-database-table-structure",
+      "https://guide.joomla.org/user-guide/articles/articles-article-check-in"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "6.2",
+    "title": "When the site shows an error",
+    "alias": "when-the-site-shows-an-error",
+    "parent": "6",
+    "type": "tutorial",
+    "file": "pages/6.2-when-the-site-shows-an-error.html",
+    "prerequisites": [
+      "6.1"
+    ],
+    "concepts": "error reporting, debug mode, log files, the error page vs a PHP fatal error",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/problems/problems-fatalerror",
+      "https://guide.joomla.org/user-guide/problems/problems-assorted-issues"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "6.3",
+    "title": "Common problems and their solutions",
+    "alias": "common-problems-and-their-solutions",
+    "parent": "6",
+    "type": "how-to guide",
+    "file": "pages/6.3-common-problems-and-their-solutions.html",
+    "prerequisites": [
+      "6.2"
+    ],
+    "concepts": "unsupported PHP version, no database connection, mail does not arrive, a white page",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/problems/problems-unsupported-php-version",
+      "https://guide.joomla.org/user-guide/problems/problems-unable-to-connect-to-the-database",
+      "https://guide.joomla.org/user-guide/problems/problems-get-locally-hosted-joomla-website-e-mail-functions-to-work",
+      "https://guide.joomla.org/user-guide/problems/problems-assorted-issues"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "7",
+    "title": "Performance",
+    "alias": "performance",
+    "parent": "0",
+    "type": "overview",
+    "file": "pages/7-performance.html",
+    "prerequisites": [],
+    "concepts": "cache, page speed, server health, accessibility, broken links",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/performance",
+      "https://guide.joomla.org/user-guide/system/system-cache"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "7.1",
+    "title": "Cache",
+    "alias": "cache",
+    "parent": "7",
+    "type": "tutorial",
+    "file": "pages/7.1-cache.html",
+    "prerequisites": [],
+    "concepts": "System Cache, the Page Cache plugin, conservative and progressive caching, clear and purge the cache",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/system/system-cache",
+      "https://guide.joomla.org/user-guide/system/system-purging-expired-cache-files"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "7.2",
+    "title": "Measure your site",
+    "alias": "measure-your-site",
+    "parent": "7",
+    "type": "tutorial",
+    "file": "pages/7.2-measure-your-site.html",
+    "prerequisites": [
+      "7.1"
+    ],
+    "concepts": "page analysis, site speed, server health",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/performance/performance-page-analysis",
+      "https://guide.joomla.org/user-guide/performance/performance-monitoring-site-speed",
+      "https://guide.joomla.org/user-guide/performance/performance-monitoring-server-health"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "7.3",
+    "title": "Check the accessibility of your pages",
+    "alias": "check-the-accessibility-of-your-pages",
+    "parent": "7",
+    "type": "tutorial",
+    "file": "pages/7.3-check-the-accessibility-of-your-pages.html",
+    "prerequisites": [],
+    "concepts": "the accessibility checker on the frontend, common accessibility errors",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/performance/performance-accessibility-checker"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "7.4",
+    "title": "Broken links and redirects",
+    "alias": "broken-links-and-redirects",
+    "parent": "7",
+    "type": "tutorial",
+    "file": "pages/7.4-broken-links-and-redirects.html",
+    "prerequisites": [],
+    "concepts": "404 errors, the Redirects component, collecting broken URLs",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/performance/performance-managing-404-errors"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "8",
+    "title": "Search engines after going live",
+    "alias": "search-engines-after-going-live",
+    "parent": "0",
+    "type": "overview",
+    "file": "pages/8-search-engines-after-going-live.html",
+    "prerequisites": [
+      "SB 15"
+    ],
+    "concepts": "monitoring how search engines see the site",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/seo/seo-seo-basics",
+      "https://guide.joomla.org/user-guide/seo/seo-monitoring-seo"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "8.1",
+    "title": "Monitor your site in a search console",
+    "alias": "monitor-your-site-in-a-search-console",
+    "parent": "8",
+    "type": "tutorial",
+    "file": "pages/8.1-monitor-your-site-in-a-search-console.html",
+    "prerequisites": [
+      "8"
+    ],
+    "concepts": "Google Search Console, verifying the site, indexing and performance reports",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/seo/seo-monitoring-seo"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "8.2",
+    "title": "Keep the search index and the sitemap up to date",
+    "alias": "keep-the-search-index-and-the-sitemap-up-to-date",
+    "parent": "8",
+    "type": "tutorial",
+    "file": "pages/8.2-keep-the-search-index-and-the-sitemap-up-to-date.html",
+    "prerequisites": [
+      "8.1",
+      "9.1"
+    ],
+    "concepts": "Smart Search index as a scheduled task, the sitemap",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/seo/seo-using-a-sitemap",
+      "https://guide.joomla.org/user-guide/smart-search/smart-search-setting-up-automatic-smart-search-indexing",
+      "https://guide.joomla.org/user-guide/smart-search/smart-search-smart-search-on-large-sites"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "9",
+    "title": "Scheduled tasks",
+    "alias": "scheduled-tasks",
+    "parent": "0",
+    "type": "overview",
+    "file": "pages/9-scheduled-tasks.html",
+    "prerequisites": [],
+    "concepts": "Task Scheduler, lazy scheduler, web cron, cron",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/scheduled-tasks"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "9.1",
+    "title": "Schedule a task",
+    "alias": "schedule-a-task",
+    "parent": "9",
+    "type": "tutorial",
+    "file": "pages/9.1-schedule-a-task.html",
+    "prerequisites": [
+      "9"
+    ],
+    "concepts": "task types (Global Check-in, delete action logs, Smart Search index), interval, the task log",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/scheduled-tasks/how-to-schedule-a-task"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "9.2",
+    "title": "Choose a scheduler: lazy scheduler, web cron or cron",
+    "alias": "choose-a-scheduler-lazy-scheduler-web-cron-or-cron",
+    "parent": "9",
+    "type": "tutorial",
+    "file": "pages/9.2-choose-a-scheduler-lazy-scheduler-web-cron-or-cron.html",
+    "prerequisites": [
+      "9.1"
+    ],
+    "concepts": "lazy scheduler, web cron, cron on the server",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/scheduled-tasks/how-to-choose-a-scheduler"
+    ],
+    "comment": ""
+  },
+  {
+    "number": "10",
+    "title": "The command line",
+    "alias": "the-command-line",
+    "parent": "0",
+    "type": "overview",
+    "file": "pages/10-the-command-line.html",
+    "prerequisites": [],
+    "concepts": "Joomla CLI, SSH access at a host",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/command-line-interface"
+    ],
+    "comment": "Optional chapter: not every host gives SSH access."
+  },
+  {
+    "number": "10.1",
+    "title": "Use the Joomla command line",
+    "alias": "use-the-joomla-command-line",
+    "parent": "10",
+    "type": "tutorial",
+    "file": "pages/10.1-use-the-joomla-command-line.html",
+    "prerequisites": [
+      "10"
+    ],
+    "concepts": "joomla.php: site:down and site:up, cache:clean, extension:list, core:check-updates, user:reset-password",
+    "existingArticles": [
+      "https://guide.joomla.org/user-guide/command-line-interface/command-line-interface-using-the-cli",
+      "https://guide.joomla.org/user-guide/command-line-interface/command-line-interface-joomla-cli-installation"
+    ],
+    "comment": ""
+  }
+]

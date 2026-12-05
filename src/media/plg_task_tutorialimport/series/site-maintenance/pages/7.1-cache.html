@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>7.1 Cache</title>
+	<meta name="description" content="Let Joomla store parts of pages and whole pages of the club site, keep the pages with forms out of the cache, and clear the cache when you need to.">
+	<meta name="tutorial-tour" content="cache.json">
+	<meta name="tutorial-tour-steps" content="19">
+</head>
+<body>
+<main>
+<h1>7.1 Cache</h1>
+
+<p>On a Saturday morning many members look at the club site at the same time, to check where the ride starts. For
+every one of them, Joomla builds the home page again: the latest news, the next rides, the menus. The page is the
+same for all of them. In this tutorial you let Joomla keep a copy of what it has built and give that copy to the next
+visitor.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sb:11.1">SB 11.1 Let visitors register and log in</a>: the <em>Join the Club</em> page.</li>
+	<li><a href="sb:9.1">SB 9.1 A contact page with a contact form</a>: the <em>Contact</em> page.</li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the club site with its modules (<a href="sb:6.2">SB 6.2</a>), the <em>Join the Club</em> page and the
+<em>Contact</em> page. Try it on the local copy first; then do the same on the live site. If you want to see the
+difference in numbers, measure the home page first, as in <a href="sm:7.2">7.2</a>.</p>
+
+<h2>Steps</h2>
+<h3>Switch on the system cache</h3>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Setup</strong> click <strong>Global
+	Configuration</strong>.</li>
+	<li>Click the tab <strong>System</strong>. <strong>Result:</strong> The parts <strong>Debug</strong>,
+	<strong>Cache</strong> and <strong>Session</strong>.</li>
+	<li>In the part <strong>Cache</strong>, set <strong>System Cache</strong> to <em>ON - Conservative caching</em>.
+	<strong>Result:</strong> More fields appear: <strong>Cache Handler</strong>, <strong>Platform Specific
+	Caching</strong> and <strong>Cache Time (minutes)</strong>.</li>
+	<li>Leave <strong>Cache Handler</strong> at <em>File</em> and <strong>Cache Time (minutes)</strong> at
+	<em>15</em>.</li>
+	<li>Click <strong>Save &amp; Close</strong>. <strong>Result:</strong> The message <em>Configuration
+	saved.</em></li>
+</ol>
+<p>With the system cache on, Joomla stores the output of modules and of the component (the main content of a page)
+for visitors who are not logged in. Members who are logged in always get fresh pages.</p>
+<p><em>Conservative caching</em> caches only the modules whose own <strong>Caching</strong> setting allows it.
+<em>Progressive caching</em> caches all modules for visitors who are not logged in, whatever their own setting
+says. Start with conservative caching.</p>
+<figure class="image"><img src="images/7.1/cache-settings.png" alt="The part Cache of the Global Configuration" width="1280" height="720" loading="lazy">
+<figcaption>Global Configuration, tab System, part Cache: System Cache set to ON - Conservative caching.</figcaption></figure>
+
+<h3>Check a module</h3>
+<ol>
+	<li>Click <strong>Content &gt; Site Modules</strong>, then <strong>Latest News</strong>.</li>
+	<li>Click the tab <strong>Advanced</strong>. <strong>Result:</strong> <strong>Caching</strong> is <em>Use
+	Global</em> and <strong>Cache Time</strong> is <em>900</em>.</li>
+	<li>Click <strong>Close</strong>.</li>
+</ol>
+<p><em>Use Global</em> means that the module follows the System Cache. Set <strong>Caching</strong> to <em>No
+caching</em> for a module that must be different for every visitor or every visit. Note that the <strong>Cache
+Time</strong> of a module is in seconds; the one in the Global Configuration is in minutes.</p>
+
+<h3>Switch on the page cache</h3>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Manage</strong> click <strong>Plugins</strong>.</li>
+	<li>Type <em>page cache</em> in the search field and press <kbd>Enter</kbd>. <strong>Result:</strong> One plugin:
+	<strong>System - Page Cache</strong>, with a grey cross: it is disabled.</li>
+	<li>Click <strong>System - Page Cache</strong>.</li>
+	<li>Set <strong>Status</strong> to <em>Enabled</em>.</li>
+	<li>Leave <strong>Use Browser Caching</strong> at <em>No</em>.</li>
+	<li>At <strong>Exclude Menu Items</strong>, choose <em>Join the Club</em> and <em>Contact</em>.</li>
+	<li>Click <strong>Save &amp; Close</strong>. <strong>Result:</strong> <strong>System - Page Cache</strong> has a
+	green tick.</li>
+</ol>
+<p>The page cache stores whole pages, by their address, for visitors who are not logged in. It is the fastest kind of
+cache, but a stored page is the same for everyone. A page with a form, such as <em>Join the Club</em> and the contact
+form, carries a security token that must be different for every visitor: a stored copy of it gives errors. That is
+why you exclude those pages.</p>
+<p>With <strong>Use Browser Caching</strong> on, browsers also keep the page. Then even clearing the cache on the
+server does not show visitors a change until their browser copy expires. Leave it off.</p>
+
+<h3>View the result</h3>
+<ol>
+	<li>Open the home page in a private browser window, so that you are not logged in.</li>
+	<li>Reload the page. <strong>Result:</strong> The page appears faster than the first time; with the measurements
+	of <a href="sm:7.2">7.2</a> you see the difference in the time the server needs.</li>
+	<li>In the Administrator, open the latest ride report, change a word in it, and click <strong>Save &amp;
+	Close</strong>.</li>
+	<li>Reload the home page in the private window. <strong>Result:</strong> You still see the old text: the visitor
+	gets the stored page.</li>
+</ol>
+
+<h3>Clear the cache</h3>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Maintenance</strong> click <strong>Clear
+	Cache</strong>. <strong>Result:</strong> The page <strong>Maintenance: Clear Cache</strong> lists the cache groups,
+	such as <em>page</em>, <em>com_content</em> and <em>com_modules</em>, with their <strong>Number of Files</strong>
+	and <strong>Size</strong>.</li>
+	<li>Tick the checkbox in front of <em>page</em>.</li>
+	<li>Click <strong>Delete</strong>. <strong>Result:</strong> The message <em>The selected cache group(s) have been
+	cleared.</em></li>
+	<li>Reload the home page in the private window. <strong>Result:</strong> The changed text.</li>
+</ol>
+<p>Saving an article clears the stored output of the articles (the group <em>com_content</em>), but not the stored
+whole pages of the page cache. After an important change, clear the group <em>page</em>, or all groups with <strong>Delete All</strong>.
+<strong>Clear Expired Cache</strong> removes only the files that are out of date; do that now and then, so the cache
+folder does not keep growing (or let the command line do it, see <a href="sm:10.1">10.1</a>).</p>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: Maintenance: Clear Cache with the cache groups page, com_content and
+	com_modules</figcaption>
+</figure>
+<p>The club site now builds a page once and gives the stored copy to the next visitors, except the pages with forms.
+After a change that visitors must see at once, you clear the cache.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>Do this tutorial step by step in a Joomla Playground: a Joomla site that runs in your browser. The Playground
+	already has the club site with a <em>Join the Club</em> page. It has no contact page, so in the tour you exclude
+	only <em>Join the Club</em> from the page cache.</p>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Cache</strong>: a stored copy of something Joomla has built, given to the next visitor instead of
+	building it again.</li>
+	<li><strong>System Cache</strong>: caches the output of modules and components; <em>Conservative caching</em>
+	follows the setting of each module, <em>Progressive caching</em> caches all modules for visitors who are not logged
+	in.</li>
+	<li><strong>Page cache</strong>: the plugin <strong>System - Page Cache</strong> stores whole pages for visitors who
+	are not logged in.</li>
+	<li><strong>Exclude Menu Items</strong>: pages that the page cache must not store, such as pages with forms.</li>
+	<li><strong>Clear and purge the cache</strong>: <strong>Delete</strong> and <strong>Delete All</strong> remove
+	cache groups; <strong>Clear Expired Cache</strong> removes only the files that are out of date.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/system/system-cache">User Guide: Cache</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/system/system-purging-expired-cache-files">User Guide: Purge Expired Cache</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots: the plugin System - Page Cache; Maintenance: Clear
+		Cache.</li>
+		<li>The Latest News module of <a href="sb:6.2">SB 6.2</a> is an <em>Articles</em> module (defaults checked in
+		Joomla 6.2.2: <strong>Caching</strong> <em>Use Global</em>, <strong>Cache Time</strong> <em>900</em>); check
+		that SB 6.2 still uses that module type.</li>
+		<li>Check that the result of the private window is reproducible: the page cache stores a page only when the
+		visitor gets no messages and the request is a GET; describe it if it confuses readers.</li>
+		<li>Test the tour in the Joomla Playground (the selectors were checked against the templates of Joomla 6.2.2,
+		not in the Playground itself); check that the file cache works in the Playground.</li>
+		<li>Decide whether a word about other cache handlers (for example Redis or Memcached on a larger host)
+		belongs here.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>

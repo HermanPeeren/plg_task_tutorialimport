@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>7.2 Measure your site</title>
+	<meta name="description" content="Measure how fast the home page of the club site loads, find out what makes it slow, fix the heaviest part and keep an eye on the server.">
+</head>
+<body>
+<main>
+<h1>7.2 Measure your site</h1>
+
+<p>Members say that the home page of the club site is slow on their phones. Is it? And if so, why? In this tutorial
+you measure the home page with your own browser and with an online test, you fix what weighs most, the photos of the
+rides, and you measure again. You also set up a check that tells you when the site is down.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+	<li><a href="sm:7.1">7.1 Cache</a></li>
+</ul>
+
+<h2>Setup</h2>
+<p>You need the live club site: online tests cannot reach the local copy on your computer. You also need a browser with
+developer tools; all common desktop browsers have them. The home page should show the latest ride reports with their
+photos (<a href="sb:6.2">SB 6.2</a>).</p>
+
+<h2>Steps</h2>
+<h3>Look at the page with the developer tools of your browser</h3>
+<ol>
+	<li>Open the home page of the live site, <em>https://greenwaycycling.example</em>, in a private window.</li>
+	<li>Press <kbd>F12</kbd> (on a Mac: <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>I</kbd>). <strong>Result:</strong> The
+	developer tools open next to or under the page.</li>
+	<li>Click the tab <em>Network</em>.</li>
+	<li>Tick <em>Disable cache</em>, so that the browser loads everything again, as a first-time visitor does.</li>
+	<li>Reload the page. <strong>Result:</strong> A row for every file of the page: the page itself, CSS, JavaScript,
+	fonts and images. At the bottom, the number of requests, the amount of data transferred and the time until the
+	page was loaded.</li>
+	<li>Write down the amount of data and the load time.</li>
+	<li>Click the heading of the size column to sort by size. <strong>Result:</strong> The largest files come first:
+	usually the photos of the rides, straight from a phone camera, several megabytes each.</li>
+</ol>
+<figure class="screenshot-todo">
+	<figcaption>Screenshot: the Network tab of the developer tools, sorted by size, with the ride photos at the
+	top</figcaption>
+</figure>
+
+<h3>Run an online test</h3>
+<ol>
+	<li>Open <em>PageSpeed Insights</em> (<em>https://pagespeed.web.dev</em>), a free test of Google.</li>
+	<li>Type the address of the home page and start the analysis. <strong>Result:</strong> After a minute, scores for
+	mobile and desktop for performance, accessibility, best practices and SEO, with measurements of how fast the main
+	content appears.</li>
+	<li>Scroll to the suggestions under the performance score. <strong>Result:</strong> Suggestions such as images that
+	are larger than needed, text that is not compressed, and files that browsers are not told to keep.</li>
+</ol>
+<p>The test uses <em>Lighthouse</em>, which is also built into the developer tools of Chromium-based browsers.
+Other online tests show the same kind of information. Not every suggestion is worth the work: start with the ones that
+promise the largest saving.</p>
+
+<h3>Make the photos smaller</h3>
+<ol>
+	<li>Click <strong>System</strong>, then in the panel <strong>Manage</strong> click <strong>Plugins</strong>.</li>
+	<li>Search for <em>resize</em> and click <strong>Media Action - Resize</strong>.</li>
+	<li>Click the tab <strong>Automatic Processing</strong>.</li>
+	<li>Set <strong>Image Max Width</strong> and <strong>Image Max Height</strong> to <em>1600</em>.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+<p>From now on, Joomla makes every photo that is uploaded in <strong>Content &gt; Media</strong> no larger than 1600
+pixels. Photos that are already on the site stay as they are: make them smaller on your computer and upload them
+again with the same name, starting with the photos on the home page. Ask the ride leaders to do the same before they
+upload.</p>
+
+<h3>Compress the pages</h3>
+<ol>
+	<li>In the developer tools, click the first row of the list: the page itself. Look at the response headers.
+	<strong>Result:</strong> If there is a header <em>Content-Encoding</em> with <em>gzip</em> or <em>br</em>, the
+	server already compresses the pages, and you are done with this part.</li>
+	<li>If not: click <strong>System</strong>, then in the panel <strong>Setup</strong> click <strong>Global
+	Configuration</strong>.</li>
+	<li>On the tab <strong>Server</strong>, set <strong>Gzip Page Compression</strong> to <em>Yes</em>.</li>
+	<li>Click <strong>Save &amp; Close</strong>.</li>
+</ol>
+
+<h3>How fast does the server answer?</h3>
+<ol>
+	<li>In the developer tools, click the first row again and open its timing. <strong>Result:</strong> The time the
+	browser waited for the server before the first byte of the page arrived.</li>
+	<li>Reload a few times and note the usual value.</li>
+</ol>
+<p>If the server takes much longer than half a second, the cause is on the server: Joomla itself, an extension, or the
+hosting plan. With the cache of <a href="sm:7.1">7.1</a> the waiting time drops for visitors who are not logged in. On
+the local copy, <strong>Debug System</strong> (<a href="sm:6.2">6.2</a>) shows how long Joomla took to make the page:
+point at the clock in the debug bar for the <em>Request Duration</em>.</p>
+
+<h3>Keep an eye on the server</h3>
+<ol>
+	<li>Sign up with an uptime monitoring service. Several offer a free plan for one or a few sites.</li>
+	<li>Add a check for <em>https://greenwaycycling.example</em>, every five minutes.</li>
+	<li>Enter your email address for alerts. <strong>Result:</strong> You get a mail when the site is down or answers
+	very slowly, and the service keeps a history of the response time.</li>
+</ol>
+<p>Look at that history now and then, and at the statistics in the control panel of your host. A response time that
+slowly gets worse, or a site that is down every night at the same hour, is something to discuss with your host.</p>
+
+<h3>View the result</h3>
+<ol>
+	<li>Reload the home page with the developer tools open and <em>Disable cache</em> ticked. <strong>Result:</strong>
+	Less data and a shorter load time than the values you wrote down.</li>
+	<li>Run the online test again. <strong>Result:</strong> A higher performance score, and fewer suggestions about
+	images and compression.</li>
+</ol>
+<p>You measured the home page, found that the ride photos weighed most, made them smaller, compressed the pages and
+measured again. Measure again after every larger change to the site, and keep your notes, so you can compare.</p>
+
+<div class="playground-tour">
+	<h2>Play the Guided Tour of this tutorial</h2>
+	<p>No tour of the measuring: the online test cannot reach a site in your browser, and the developer tools are part
+	of the browser, not of Joomla. A short tour of the Joomla settings could be made. Its outline:</p>
+	<ol>
+		<li>Setup: the club site with a ride report whose photo is large (in <em>images/greenway</em>).</li>
+		<li>System, Manage: Plugins; search <em>resize</em>; Media Action - Resize; tab Automatic Processing; Image Max
+		Width and Image Max Height 1600; Save &amp; Close.</li>
+		<li>Global Configuration, tab Server: Gzip Page Compression Yes; Save &amp; Close.</li>
+		<li>Global Configuration, tab System: Debug System Yes; look at the clock in the debug bar of the site; Debug
+		System No again.</li>
+	</ol>
+</div>
+
+<h2>Concepts</h2>
+<ul>
+	<li><strong>Page weight</strong>: the amount of data a browser downloads for a page; large images are the usual
+	cause of a heavy page.</li>
+	<li><strong>Load time</strong>: how long it takes until the page is fully shown.</li>
+	<li><strong>Server response time</strong>: how long the browser waits for the first byte of the page; it shows how
+	fast the server and Joomla are.</li>
+	<li><strong>Page analysis</strong>: an online test or the developer tools that score a page and suggest
+	improvements.</li>
+	<li><strong>Compression</strong>: the server sends pages, CSS and JavaScript packed (gzip or Brotli) and the
+	browser unpacks them.</li>
+	<li><strong>Uptime monitoring</strong>: a service that checks the site regularly and warns you when it is down or
+	slow.</li>
+</ul>
+
+<h2>More Information</h2>
+<ul>
+	<li><a href="https://guide.joomla.org/user-guide/performance/performance-page-analysis">User Guide: Page Analysis</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/performance/performance-monitoring-site-speed">User Guide: Monitoring Site Speed</a></li>
+	<li><a href="https://guide.joomla.org/user-guide/performance/performance-monitoring-server-health">User Guide: Monitoring Server Health</a></li>
+	<li><a href="https://developer.chrome.com/docs/lighthouse/overview">Lighthouse documentation</a></li>
+</ul>
+
+<div class="tutorial-todo">
+	<h2>Still missing</h2>
+	<ul>
+		<li>Screenshots: the Network tab sorted by size; the result of the online test; the tab Automatic Processing of
+		Media Action - Resize.</li>
+		<li>The names in the developer tools (<em>Network</em>, <em>Disable cache</em>, the timing) differ a little per
+		browser: check them in a current Firefox and a current Chromium-based browser.</li>
+		<li>Check whether Media Action - Resize also applies to images uploaded through the editor (it should: they
+		go through the media manager).</li>
+		<li>Decide with the documentation team whether a tutorial may name PageSpeed Insights, and whether to name an
+		uptime monitoring service (here none is named).</li>
+		<li>The old User Guide articles describe reports in Google Analytics; they are left out here, as the club site has
+		no analytics (SB 16 privacy). Decide whether a word about analytics belongs here.</li>
+		<li>A short tour of the Joomla settings, see the outline above.</li>
+	</ul>
+</div>
+</main>
+</body>
+</html>
